@@ -6,20 +6,18 @@
         </div>
     </div>
     <div class="login col-md-6">
+        <div class="login-wrapper">
+            <h1>Login</h1>
             <form [formGroup]="loginForm" (ngSubmit)="login()">
-                <div class="login-wrapper">
-                    <h1>Login</h1>
-
-                    <label for="email">Email</label>
-                    <input formControlName="email" type="email" id="email" placeholder="Enter email"/>
-                    <label for="password">Password</label>
-                    <input formControlName="password" type="password" id="password" placeholder="Password"/>
-
-                    <button class="btn btn-primary submit-btn" type="submit">Login</button>
-                </div>
+                <label for="email">Email</label><br/>
+                <input formControlName="email" type="email" id="email" placeholder="Enter email"/><br/>
+                <label for="password">Password</label><br/>
+                <input formControlName="password" type="password" id="password" placeholder="Password"/><br/>
+                <button class="btn btn-primary submit-btn" type="submit">Login</button>
             </form>
-
-            <a routerLink="/signup">New User? Register here</a>
-
+            <div class="new-user-link">
+                New User? <a routerLink="/signup">Register here</a>
+            </div>
+        </div>
     </div>
 </div>

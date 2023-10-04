@@ -15,21 +15,5 @@ export class LoginComponent {
     });
   }
 
-  login(){
-  //   this.http.get<any>("")
-  //   .subscribe(res=>{
-  //     const user = res.find((a:any)=>{
-  //       return a.username === this.loginForm.value.username && a.password === this.loginForm.value.password
-  //     });
-  //     if(user){
-  //       alert("Logged In")
-  //       this.loginForm.reset();
-  //       this.router.navigate(['dashboard'])
-  //     }
-  //     else{
-  //       alert("User not found")
-  //     }
-  //   },err=>{
-  //     alert("Something went wrong")
-    }
+  login() { }
 }
