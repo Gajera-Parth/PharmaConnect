@@ -1,0 +1,44 @@
+<div class="wrapper col-md-12">
+    <div class="website-title col-md-6">
+        <div class="website-title-wrapper">
+            <h1 class="main-title">PharmaConnect</h1>
+            <h4 class="sub-title">Your one-stop drug solution</h4>
+        </div>
+    </div>
+    <div class="signup col-md-6">
+        <div class="signup-wrapper">
+            <h1>Register</h1>
+            
+            <form [formGroup]="signupForm" (ngSubmit)="signUp()"> 
+                <div class="form-group mb-3">
+                    <label for="fullname">Full Name</label>
+                    <input formControlName="fullname" type="text" class="form-control" id="fullname" placeholder="Enter your name">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="email">Email address</label>
+                    <input formControlName="email" type="email" class="form-control" id="email" placeholder="Enter email">
+                    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="password">Password</label>
+                    <input formControlName="password" type="password" class="form-control" id="password" placeholder="Password">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="mobile">Mobile Number</label>
+                    <input formControlName="mobile" type="text" class="form-control" id="mobile" placeholder="Enter phone">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="address">Address</label>
+                    <input formControlName="address" type="text" class="form-control" id="address" placeholder="Your Address">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="zip">Zipcode</label>
+                    <input formControlName="zip" type="text" class="form-control" id="zip" placeholder="Zipcode">
+                </div>
+                <button type="submit" class="btn btn-primary submit-btn" routerLink="/login">Sign Up</button>
+            </form>
+
+            <a routerLink="/login">Already registered? Click to login</a>
+        </div>
+    </div>
+</div>
