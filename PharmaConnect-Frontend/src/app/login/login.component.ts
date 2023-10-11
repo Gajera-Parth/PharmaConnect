@@ -1,19 +1,49 @@
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.sass']
 })
-export class LoginComponent {
-  public loginForm: FormGroup;
-  constructor(private formBuilder: FormBuilder) {
-    this.loginForm = this.formBuilder.group({
-      email: ['', Validators.required, Validators.email],
-      password: ['', Validators.required, Validators.minLength(6), Validators.maxLength(15)]
+export class LoginComponent implements OnInit {
+  public loginForm!: FormGroup;
+  public submitted: boolean = false;
+  public role: string = 'customer';
+  constructor(private authService: AuthenticationService) { }
+
+  ngOnInit() {
+    this.loginForm = new FormGroup({
+      email: new FormControl('', [
+        Validators.required,
+        Validators.email
+      ]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.minLength(6),
+        Validators.maxLength(15)
+      ])
     });
   }
 
-  login() { }
+  login() {
+    this.submitted = true;
+    const credentials = {
+      email: this.loginForm.get('email'),
+      password: this.loginForm.get('password'),
+      role: this.role
+    };
+    this.authService.login(credentials)
+      .subscribe((data: any) => {
+        alert("Successfully logged in");
+        this.loginForm.reset();
+      }, (error) => {
+        alert("An error has occured");
+      });
+  }
+
+  changeRole(event: any) {
+    this.role = event.value;
+  }
 }
