@@ -20,7 +20,7 @@ export class SignupComponent implements OnInit {
       fullname: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
       password: new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(15)]),
-      mobile: new FormControl('', [Validators.required, Validators.pattern("^[0-9]*$"), Validators.minLength(10), Validators.maxLength(10)]),
+      mobile: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(8), Validators.maxLength(16)]),
       dob: new FormControl('', [Validators.required]),
       address: new FormControl('', [Validators.required]),
       zip: new FormControl('', [Validators.required])
