@@ -25,6 +25,11 @@ import { CardComponent } from './agent/dashboard/card/card.component';
 import { AnnualSaleChartComponent } from './agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
 import { CustomerInformationComponent } from './agent/dashboard/charts/customer-information/customer-information.component';
 import { BestSellingProductsComponent } from './agent/dashboard/charts/best-selling-products/best-selling-products.component';
+import { DashcopyComponent } from './dashcopy/dashcopy.component';
+import { NewMedComponent } from './dialog/new-med/new-med.component';
+import { DeleteMedComponent } from './dialog/delete-med/delete-med.component';
+import { UpdateMedComponent } from './dialog/update-med/update-med.component';
+import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -37,7 +42,11 @@ import { BestSellingProductsComponent } from './agent/dashboard/charts/best-sell
     CardComponent,
     AnnualSaleChartComponent,
     CustomerInformationComponent,
-    BestSellingProductsComponent
+    BestSellingProductsComponent,
+    DashcopyComponent,
+    NewMedComponent,
+    DeleteMedComponent,
+    UpdateMedComponent
   ],
   imports: [
     BrowserModule,
@@ -56,9 +65,11 @@ import { BestSellingProductsComponent } from './agent/dashboard/charts/best-sell
     MatListModule,
     MatGridListModule,
     MatCardModule,
-    MatMenuModule
+    MatMenuModule,
+    MatDialogModule,
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers: [    {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
+  ],
+  bootstrap: [AppComponent],
 })
 export class AppModule { }

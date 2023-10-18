@@ -4,6 +4,7 @@ import { LoginComponent } from './login/login.component';
 import { SignupComponent } from './signup/signup.component';
 import { AgentComponent } from './agent/agent.component';
 import { DashboardComponent } from './agent/dashboard/dashboard.component';
+import { DashcopyComponent } from './dashcopy/dashcopy.component';
 
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
@@ -12,6 +13,7 @@ const routes: Routes = [
   {path: 'agent', component: AgentComponent, children: [
     {path: 'dashboard', component: DashboardComponent}
   ]},
+  {path: 'dashcopy', component: DashcopyComponent}
 ];
 
 @NgModule({
