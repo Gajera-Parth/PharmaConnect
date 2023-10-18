@@ -22,4 +22,8 @@ export class AgentComponent {
     onDashboardClick() {
       this.router.navigate(['dashboard'], {relativeTo:this.route});
     }
+
+    onProductsClick() {
+      this.router.navigate(['products'], {relativeTo:this.route});
+    }
 }

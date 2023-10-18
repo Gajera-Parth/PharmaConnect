@@ -31,16 +31,4 @@ export class DashboardComponent {
       };
     })
   );
-
-  public pieChartOptions: ChartOptions = {
-    responsive: true,
-  };
-  @Input() chartData: ChartData<'pie'> | undefined;
-  public pieChartLabels = [['SciFi'], ['Drama'], 'Comedy'];
-  public pieChartData = [ {
-    data: [ 300, 500, 100 ]
-  } ];
-  public pieChartType = 'pie';
-  public pieChartLegend = true;
-  public pieChartPlugins = [];
 }

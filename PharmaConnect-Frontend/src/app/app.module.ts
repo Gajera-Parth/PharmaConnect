@@ -16,7 +16,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-import { ProductsComponent } from './agent/products/products.component';
 import { DashboardComponent } from './agent/dashboard/dashboard.component';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
@@ -25,10 +24,10 @@ import { CardComponent } from './agent/dashboard/card/card.component';
 import { AnnualSaleChartComponent } from './agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
 import { CustomerInformationComponent } from './agent/dashboard/charts/customer-information/customer-information.component';
 import { BestSellingProductsComponent } from './agent/dashboard/charts/best-selling-products/best-selling-products.component';
-import { DashcopyComponent } from './dashcopy/dashcopy.component';
-import { NewMedComponent } from './dialog/new-med/new-med.component';
-import { DeleteMedComponent } from './dialog/delete-med/delete-med.component';
-import { UpdateMedComponent } from './dialog/update-med/update-med.component';
+import { ProductsComponent } from './agent/products/products.component';
+import { NewMedComponent } from './agent/products/dialog/new-med/new-med.component';
+import { DeleteMedComponent } from './agent/products/dialog/delete-med/delete-med.component';
+import { UpdateMedComponent } from './agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
@@ -43,7 +42,7 @@ import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/d
     AnnualSaleChartComponent,
     CustomerInformationComponent,
     BestSellingProductsComponent,
-    DashcopyComponent,
+    ProductsComponent,
     NewMedComponent,
     DeleteMedComponent,
     UpdateMedComponent
