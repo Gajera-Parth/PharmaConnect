@@ -41,32 +41,44 @@ export class SignupComponent implements OnInit {
 
   signUp(){
     this.submitted = true;
-    const userInfo = this.role === "customer" ? {
-      fullname: this.customerSignupForm.get('fullname'),
-      email: this.customerSignupForm.get('email'),
-      password: this.customerSignupForm.get('password'),
-      mobile: this.customerSignupForm.get('mobile'),
-      dob: this.customerSignupForm.get('dob'),
-      address: this.customerSignupForm.get('address'),
-      zip: this.customerSignupForm.get('zip'),
-      role: this.role
-    } : {
-      storeName: this.storeSignupForm.get('storeName'),
-      managerName: this.storeSignupForm.get('managerName'),
-      email: this.storeSignupForm.get('email'),
-      password: this.storeSignupForm.get('password'),
-      mobile: this.storeSignupForm.get('mobile'),
-      address: this.storeSignupForm.get('address'),
-      zip: this.storeSignupForm.get('zip'),
-      registrationNumber: this.storeSignupForm.get('registrationNumber'),
-      role: this.role
+    // const userInfo = this.role === "customer" ? {
+    //   fullname: this.customerSignupForm.get('fullname'),
+    //   email: this.customerSignupForm.get('email'),
+    //   password: this.customerSignupForm.get('password'),
+    //   mobile: this.customerSignupForm.get('mobile'),
+    //   dob: this.customerSignupForm.get('dob'),
+    //   address: this.customerSignupForm.get('address'),
+    //   zip: this.customerSignupForm.get('zip'),
+    //   role: this.role
+    // } : {
+    //   storeName: this.storeSignupForm.get('storeName'),
+    //   managerName: this.storeSignupForm.get('managerName'),
+    //   email: this.storeSignupForm.get('email'),
+    //   password: this.storeSignupForm.get('password'),
+    //   mobile: this.storeSignupForm.get('mobile'),
+    //   address: this.storeSignupForm.get('address'),
+    //   zip: this.storeSignupForm.get('zip'),
+    //   registrationNumber: this.storeSignupForm.get('registrationNumber'),
+    //   role: this.role
+    // };
+    const userInfo = {
+      name: this.customerSignupForm.get('fullname')?.value,
+      email: this.customerSignupForm.get('email')?.value,
+      password: this.customerSignupForm.get('password')?.value,
+      address: this.customerSignupForm.get('address')?.value,
+      zipcode: this.customerSignupForm.get('zip')?.value,
+      updatedAt: Date.now(),
+      createdAt: Date.now(),
+      date_Of_Birth: this.customerSignupForm.get('dob')?.value,
+      phone: this.customerSignupForm.get('mobile')?.value
     };
+    console.log(userInfo);
     this.authService.signup(userInfo)
       .subscribe((data: any) => {
         alert("Successfully signed up");
         this.customerSignupForm.reset();
       }, (error) => {
-        alert("An error has occured");
+        alert(`An error has occured ${error}`);
       });
     // this.http.post<any>("",this.signupForm.value)
     // .subscribe(res=>{
