@@ -6,17 +6,16 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
             "name": "PharmaApplication",
             "request": "launch",
             "mainClass": "com.pharmaconnect.pharma.PharmaApplication",
             "projectName": "pharma"
-        },
-        {
-            "type": "java",
-            "name": "Debug (Attach)",
-            "request": "attach",
-            "hostName": "localhost",
-            "port": 8080
         }
     ]
 }

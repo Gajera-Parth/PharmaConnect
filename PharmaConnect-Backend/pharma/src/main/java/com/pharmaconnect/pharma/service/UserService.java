@@ -1,12 +1,42 @@
 package com.pharmaconnect.pharma.service;
 
+import java.time.LocalDateTime;
 
-import com.pharmaconnect.pharma.dto.UserDto;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.pharmaconnect.pharma.dao.UserDao;
+import com.pharmaconnect.pharma.entity.Role;
 import com.pharmaconnect.pharma.entity.User;
 
-public interface UserService {
+import lombok.RequiredArgsConstructor;
 
-    User findByEmail(String email);
-    void saveUser(UserDto userDto);
-  
+@Service
+@RequiredArgsConstructor
+public class UserService {
+    
+    private final UserDao userRepository;
+
+    public UserDetailsService userDetailsService() {
+      return new UserDetailsService() {
+            @Override
+            public UserDetails loadUserByUsername(String username) {
+                return userRepository.findByEmail(username)
+                        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+            }
+        };
+    }
+
+
+    public User save(User newUser) {
+        if (newUser.getId() == null) {
+        newUser.setCreatedAt(LocalDateTime.now());
+        }
+
+        newUser.setUpdatedAt(LocalDateTime.now());
+        return userRepository.save(newUser);
+  }
+
 }
