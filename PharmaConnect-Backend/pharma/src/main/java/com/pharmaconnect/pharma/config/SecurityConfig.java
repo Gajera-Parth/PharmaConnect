@@ -1,5 +1,6 @@
 package com.pharmaconnect.pharma.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -25,11 +26,14 @@ import lombok.RequiredArgsConstructor;
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
-    
+
 
     private final JwtAuthenticationFilter JwtAuthenticationFilter;
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private final CorsConfig corsConfig;
 
     @Bean
     public AuthenticationProvider authenticationProvider(){
@@ -48,7 +52,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
       http
-      .csrf(csrf -> csrf 
+      .addFilterBefore(corsConfig.corsFilter(), UsernamePasswordAuthenticationFilter.class)
+      .csrf(csrf -> csrf
         .disable()
       )
       .sessionManagement(session -> session
@@ -60,7 +65,7 @@ public class SecurityConfig {
         .anyRequest().authenticated()
       )
       .authenticationProvider(authenticationProvider()).addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-  
+
       return http.build();
     }
 }

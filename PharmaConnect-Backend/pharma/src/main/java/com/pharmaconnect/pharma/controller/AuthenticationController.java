@@ -17,17 +17,11 @@ public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
 
-    @CrossOrigin(origins = {
-            "http://localhost:4200",
-    })
     @PostMapping("/signup")
     public JwtAuthenticationResponse signup(@RequestBody SignUpRequest request) {
         return authenticationService.signup(request);
     }
 
-    @CrossOrigin(origins = {
-            "http://localhost:4200",
-    })
     @PostMapping("/signin")
     public JwtAuthenticationResponse signin(@RequestBody SignInRequest request) {
         return authenticationService.signin(request);

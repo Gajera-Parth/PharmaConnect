@@ -67,8 +67,8 @@ export class SignupComponent implements OnInit {
       password: this.customerSignupForm.get('password')?.value,
       address: this.customerSignupForm.get('address')?.value,
       zipcode: this.customerSignupForm.get('zip')?.value,
-      updatedAt: Date.now(),
-      createdAt: Date.now(),
+      updatedAt: new Date(Date.now()).toISOString(),
+      createdAt: new Date(Date.now()).toISOString(),
       date_Of_Birth: this.customerSignupForm.get('dob')?.value,
       phone: this.customerSignupForm.get('mobile')?.value
     };

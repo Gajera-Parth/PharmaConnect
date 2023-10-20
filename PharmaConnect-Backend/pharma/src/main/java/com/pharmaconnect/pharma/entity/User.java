@@ -51,7 +51,7 @@ public class User implements UserDetails{
     private Date date_Of_Birth;
 
     @Column(nullable = false)
-    private Integer phone;  
+    private String phone;
 
     @Column(nullable = false)
     private String address;

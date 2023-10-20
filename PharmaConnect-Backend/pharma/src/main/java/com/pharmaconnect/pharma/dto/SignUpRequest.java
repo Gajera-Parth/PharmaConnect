@@ -18,7 +18,7 @@ public class SignUpRequest {
   String email;
   String password;
   Date date_Of_Birth;
-  Integer phone;  
+  String phone;
   String address;
   String zipcode;
   LocalDateTime createdAt;
