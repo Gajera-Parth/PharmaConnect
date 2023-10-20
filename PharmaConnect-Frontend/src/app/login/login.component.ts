@@ -38,6 +38,7 @@ export class LoginComponent implements OnInit {
       .subscribe((data: any) => {
         alert("Successfully logged in");
         this.loginForm.reset();
+        this.submitted = false;
       }, (error) => {
         alert("An error has occured");
       });

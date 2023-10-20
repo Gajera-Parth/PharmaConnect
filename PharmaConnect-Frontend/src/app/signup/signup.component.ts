@@ -77,6 +77,7 @@ export class SignupComponent implements OnInit {
       .subscribe((data: any) => {
         alert("Successfully signed up");
         this.customerSignupForm.reset();
+        this.submitted = false;
       }, (error) => {
         alert(`An error has occured ${error}`);
       });
