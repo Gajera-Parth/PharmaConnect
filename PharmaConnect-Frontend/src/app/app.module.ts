@@ -16,10 +16,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
+import { MatTableModule } from  '@angular/material/table';
 import { DashboardComponent } from './agent/dashboard/dashboard.component';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { CardComponent } from './agent/dashboard/card/card.component';
 import { AnnualSaleChartComponent } from './agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
 import { CustomerInformationComponent } from './agent/dashboard/charts/customer-information/customer-information.component';
@@ -29,6 +31,9 @@ import { NewMedComponent } from './agent/products/dialog/new-med/new-med.compone
 import { DeleteMedComponent } from './agent/products/dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
+import { UserComponent } from './user/user.component';
+import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
+import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +50,10 @@ import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/d
     ProductsComponent,
     NewMedComponent,
     DeleteMedComponent,
-    UpdateMedComponent
+    UpdateMedComponent,
+    UserComponent,
+    PreviousOrdersComponent,
+    UserDashboardComponent
   ],
   imports: [
     BrowserModule,
@@ -66,6 +74,8 @@ import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/d
     MatCardModule,
     MatMenuModule,
     MatDialogModule,
+    MatExpansionModule,
+    MatTableModule
   ],
   providers: [    {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
   ],

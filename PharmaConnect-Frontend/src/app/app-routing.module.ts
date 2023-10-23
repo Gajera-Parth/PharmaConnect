@@ -5,6 +5,9 @@ import { SignupComponent } from './signup/signup.component';
 import { AgentComponent } from './agent/agent.component';
 import { DashboardComponent } from './agent/dashboard/dashboard.component';
 import { ProductsComponent } from './agent/products/products.component';
+import { UserComponent } from './user/user.component';
+import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
+import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
 
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
@@ -14,6 +17,11 @@ const routes: Routes = [
     {path: 'dashboard', component: DashboardComponent},
     {path: 'products', component: ProductsComponent}
   ]},
+  {path: 'user', component: UserComponent,  children: [
+    {path: 'user-dashboard', component: UserDashboardComponent},
+    {path: 'previousorders', component: PreviousOrdersComponent},
+    {path: 'aboutmedicine', component: PreviousOrdersComponent}
+  ]}
 ];
 
 @NgModule({

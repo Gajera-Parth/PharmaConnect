@@ -1,0 +1,20 @@
+<div class="grid-container">
+    <h1 class="mat-h1">Order History</h1>
+</div>
+<div *ngFor="let order of orders,index as i" class="list">
+    <mat-expansion-panel hideToggle>
+        <mat-expansion-panel-header>
+        <mat-panel-title>
+            {{order.name}}
+        </mat-panel-title>
+        <mat-panel-description>
+            Date - {{order.date}}
+        </mat-panel-description>
+        </mat-expansion-panel-header>
+        <p>Order ID : {{order.bookingID}}</p>
+        <p>Quantity : {{order.quantity}}</p>
+        <p>Unit Price : {{order.price}}</p>
+        <p>Total Price : {{order.price * order.quantity}}</p>
+        <p>Store : {{order.store}}</p>
+    </mat-expansion-panel>
+</div>
