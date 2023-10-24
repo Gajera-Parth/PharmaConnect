@@ -1,0 +1,21 @@
+<div class="searchbar">
+    <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearch()">
+</div>
+
+<div class="board">
+    <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
+        <mat-card-header>
+            <mat-card-title class="dashboard-card-title">
+                <h2>{{drug.DRUG_NAME}}</h2>
+                <button *ngIf="drug.PRESCRIPTION==1">Prescription required</button>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="dashboard-card-content">
+            <ul>
+                <li>Company: {{drug.COMPANY_NAME}}</li>
+                <li>Price: {{drug.UNIT_PRICE}}</li>
+                <li><a href="#">Learn More</a></li>
+            </ul>
+        </mat-card-content>
+    </mat-card>
+</div>

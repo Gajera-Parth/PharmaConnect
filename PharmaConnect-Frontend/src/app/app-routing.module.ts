@@ -8,7 +8,7 @@ import { ProductsComponent } from './agent/products/products.component';
 import { UserComponent } from './user/user.component';
 import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
-
+import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
@@ -20,7 +20,7 @@ const routes: Routes = [
   {path: 'user', component: UserComponent,  children: [
     {path: 'user-dashboard', component: UserDashboardComponent},
     {path: 'previousorders', component: PreviousOrdersComponent},
-    {path: 'aboutmedicine', component: PreviousOrdersComponent}
+    {path: 'aboutmedicine', component: AboutMedicineComponent}
   ]}
 ];
 

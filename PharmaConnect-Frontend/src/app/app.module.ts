@@ -31,9 +31,11 @@ import { NewMedComponent } from './agent/products/dialog/new-med/new-med.compone
 import { DeleteMedComponent } from './agent/products/dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { UserComponent } from './user/user.component';
 import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
+import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
 
 @NgModule({
   declarations: [
@@ -53,7 +55,8 @@ import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.com
     UpdateMedComponent,
     UserComponent,
     PreviousOrdersComponent,
-    UserDashboardComponent
+    UserDashboardComponent,
+    AboutMedicineComponent
   ],
   imports: [
     BrowserModule,
@@ -75,7 +78,8 @@ import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.com
     MatMenuModule,
     MatDialogModule,
     MatExpansionModule,
-    MatTableModule
+    MatTableModule,
+    MatFormFieldModule
   ],
   providers: [    {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
   ],
