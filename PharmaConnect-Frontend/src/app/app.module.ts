@@ -16,7 +16,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-import { MatTableModule } from  '@angular/material/table';
+import { MatTableModule, MatTableDataSource } from  '@angular/material/table';
 import { DashboardComponent } from './agent/dashboard/dashboard.component';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
@@ -31,58 +31,68 @@ import { NewMedComponent } from './agent/products/dialog/new-med/new-med.compone
 import { DeleteMedComponent } from './agent/products/dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
+import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { UserComponent } from './user/user.component';
 import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
 import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
+import { PaginatedTableComponent } from "./common-components/paginated-table/paginated-table.component";
+import { OrdersComponent } from './agent/dashboard/orders/orders.component';
+import { PaginatedTableOrdersComponent } from './common-components/paginated-table copy/paginated-table.component';
+import { MatSortModule } from '@angular/material/sort';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    LoginComponent,
-    SignupComponent,
-    AgentComponent,
-    ProductsComponent,
-    DashboardComponent,
-    CardComponent,
-    AnnualSaleChartComponent,
-    CustomerInformationComponent,
-    BestSellingProductsComponent,
-    ProductsComponent,
-    NewMedComponent,
-    DeleteMedComponent,
-    UpdateMedComponent,
-    UserComponent,
-    PreviousOrdersComponent,
-    UserDashboardComponent,
-    AboutMedicineComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    NgbModule,
-    FormsModule,
-    ReactiveFormsModule,
-    BrowserAnimationsModule,
-    MatButtonToggleModule,
-    NgChartsModule,
-    MatToolbarModule,
-    MatButtonModule,
-    MatSidenavModule,
-    MatIconModule,
-    MatListModule,
-    MatGridListModule,
-    MatCardModule,
-    MatMenuModule,
-    MatDialogModule,
-    MatExpansionModule,
-    MatTableModule,
-    MatFormFieldModule
-  ],
-  providers: [    {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
-  ],
-  bootstrap: [AppComponent],
+    declarations: [
+        AppComponent,
+        LoginComponent,
+        SignupComponent,
+        AgentComponent,
+        ProductsComponent,
+        DashboardComponent,
+        CardComponent,
+        AnnualSaleChartComponent,
+        CustomerInformationComponent,
+        BestSellingProductsComponent,
+        ProductsComponent,
+        NewMedComponent,
+        DeleteMedComponent,
+        UpdateMedComponent,
+        UserComponent,
+        PreviousOrdersComponent,
+        UserDashboardComponent,
+        AboutMedicineComponent,
+        PaginatedTableComponent,
+        OrdersComponent,
+        PaginatedTableOrdersComponent
+    ],
+    providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
+    ],
+    bootstrap: [AppComponent],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        HttpClientModule,
+        NgbModule,
+        FormsModule,
+        ReactiveFormsModule,
+        BrowserAnimationsModule,
+        MatButtonToggleModule,
+        NgChartsModule,
+        MatToolbarModule,
+        MatButtonModule,
+        MatSidenavModule,
+        MatIconModule,
+        MatListModule,
+        MatGridListModule,
+        MatCardModule,
+        MatMenuModule,
+        MatDialogModule,
+        MatExpansionModule,
+        MatTableModule,
+        MatPaginatorModule,
+        MatFormFieldModule,
+        MatSortModule
+    ]
 })
 export class AppModule { }

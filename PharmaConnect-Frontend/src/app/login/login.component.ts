@@ -10,7 +10,7 @@ import { AuthenticationService } from '../services/authentication.service';
 export class LoginComponent implements OnInit {
   public loginForm!: FormGroup;
   public submitted: boolean = false;
-  public role: string = 'customer';
+  public role: string = 'ROLE_USER';
   constructor(private authService: AuthenticationService) { }
 
   ngOnInit() {
@@ -34,7 +34,7 @@ export class LoginComponent implements OnInit {
       password: this.loginForm.get('password')?.value,
       // role: this.role
     };
-    this.authService.login(credentials)
+    this.authService.login(credentials, this.role)
       .subscribe((data: any) => {
         alert("Successfully logged in");
         this.loginForm.reset();

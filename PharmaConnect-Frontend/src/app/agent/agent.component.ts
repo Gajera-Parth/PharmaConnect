@@ -26,4 +26,8 @@ export class AgentComponent {
     onProductsClick() {
       this.router.navigate(['products'], {relativeTo:this.route});
     }
+
+    onOrdersClick() {
+      this.router.navigate(['orders'], {relativeTo:this.route})
+    }
 }

@@ -9,8 +9,8 @@
         <div class="login-wrapper">
             <h1>Login</h1>            
             <mat-button-toggle-group name="roleToggle" value="{{role}}" (change)="changeRole($event)">
-                <mat-button-toggle value="customer">Customer</mat-button-toggle>
-                <mat-button-toggle value="store">Store</mat-button-toggle>
+                <mat-button-toggle value="ROLE_USER">Customer</mat-button-toggle>
+                <mat-button-toggle value="ROLE_ADMIN">Store</mat-button-toggle>
             </mat-button-toggle-group>
             <form [formGroup]="loginForm" (ngSubmit)="login()">
                 <div *ngIf="submitted" class="error-message">

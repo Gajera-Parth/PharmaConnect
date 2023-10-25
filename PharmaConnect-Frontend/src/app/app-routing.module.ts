@@ -9,13 +9,15 @@ import { UserComponent } from './user/user.component';
 import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
 import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
+import { OrdersComponent } from './agent/dashboard/orders/orders.component';
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
   {path: 'signup', component: SignupComponent},
-  {path: 'agent', component: AgentComponent, children: [
+  {path: 'store', component: AgentComponent, children: [
     {path: 'dashboard', component: DashboardComponent},
-    {path: 'products', component: ProductsComponent}
+    {path: 'products', component: ProductsComponent},
+    {path: 'orders', component: OrdersComponent}
   ]},
   {path: 'user', component: UserComponent,  children: [
     {path: 'user-dashboard', component: UserDashboardComponent},
