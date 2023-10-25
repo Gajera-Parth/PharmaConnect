@@ -17,6 +17,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import com.pharmaconnect.pharma.filters.JwtAuthenticationFilter;
 
 import org.springframework.security.authentication.AuthenticationProvider;
+
+import com.pharmaconnect.pharma.service.StoreService;
 import com.pharmaconnect.pharma.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -31,18 +33,21 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter JwtAuthenticationFilter;
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
+     private final StoreService storeService;
 
     @Autowired
     private final CorsConfig corsConfig;
 
     @Bean
     public AuthenticationProvider authenticationProvider(){
-        DaoAuthenticationProvider authenticationProvider =new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userService.userDetailsService());
-        authenticationProvider.setPasswordEncoder(passwordEncoder);
+        DaoAuthenticationProvider authenticationProvider =new DaoAuthenticationProvider();     
+        authenticationProvider.setUserDetailsService(userService);
+       authenticationProvider.setPasswordEncoder(passwordEncoder);
         return authenticationProvider;
 
     }
+
+ 
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception{
@@ -60,8 +65,9 @@ public class SecurityConfig {
         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
       )
       .authorizeHttpRequests(authorize -> authorize
-        .requestMatchers(HttpMethod.POST, "/api/v1/signup", "/api/v1/signin").permitAll()
-        .requestMatchers(HttpMethod.GET, "/api/v1/test/**").permitAll()
+        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/*", "/api/auth/v1/signin/*","/drug/*").permitAll()
+        .requestMatchers(HttpMethod.GET, "/api/v1/test/**","/drug/*","purchases/*").permitAll()
+        .requestMatchers(HttpMethod.DELETE, "/drug/**").permitAll()
         .anyRequest().authenticated()
       )
       .authenticationProvider(authenticationProvider()).addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

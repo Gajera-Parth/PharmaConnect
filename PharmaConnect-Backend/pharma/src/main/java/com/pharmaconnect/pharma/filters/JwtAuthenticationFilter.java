@@ -21,6 +21,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.pharmaconnect.pharma.service.JwtService;
+import com.pharmaconnect.pharma.service.StoreService;
 import com.pharmaconnect.pharma.service.UserService;
 
 
@@ -31,6 +32,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
   
   private final JwtService jwtService;
   private final UserService userService;
+  private final StoreService storeService;
+  
+
 
   @Override
   protected void doFilterInternal(HttpServletRequest request,
@@ -47,8 +51,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       jwt = authHeader.substring(7);
       log.debug("JWT - {}", jwt.toString());
       userEmail = jwtService.extractUserName(jwt);
+      UserDetails userDetails;
       if (StringUtils.isNotEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
-          UserDetails userDetails = userService.userDetailsService().loadUserByUsername(userEmail);
+        if(request.getParameter("role").equals("ROLE_USER")){
+            userDetails = userService.loadUserByUsername(userEmail);
+        }else{
+          userDetails = storeService.loadUserByUsername(userEmail);
+        }
+        
           if (jwtService.isTokenValid(jwt, userDetails)) {
             log.debug("User - {}", userDetails);
             SecurityContext context = SecurityContextHolder.createEmptyContext();
