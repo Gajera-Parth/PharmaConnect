@@ -1,4 +1,5 @@
 <div class="searchbar">
+    <div *ngIf="filteredData?.length">* indicates prescription required</div>
     <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearch()">
 </div>
 
@@ -6,13 +7,14 @@
     <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
         <mat-card-header>
             <mat-card-title class="dashboard-card-title">
-                <h2>{{drug.DRUG_NAME}}</h2>
-                <button *ngIf="drug.PRESCRIPTION==1">Prescription required</button>
+                <h3>{{drug.DRUG_NAME}}</h3>
+                <span *ngIf="drug.PRESCRIPTION==1">*</span>
             </mat-card-title>
         </mat-card-header>
+        <hr>
         <mat-card-content class="dashboard-card-content">
+            <p>Company- {{drug.COMPANY_NAME}}</p>
             <ul>
-                <li>Company: {{drug.COMPANY_NAME}}</li>
                 <li>Price: {{drug.UNIT_PRICE}}</li>
                 <li><a href="#">Learn More</a></li>
             </ul>

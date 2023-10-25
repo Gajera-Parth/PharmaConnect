@@ -8,27 +8,37 @@
         font-size: 20px
         border-radius: 5px
         padding: 5px
+        margin-left: 50px
 
 .board
+    border-radius: 5px
     display: flex
-    border: 2px solid blue
-    width: 90%
+    margin: auto
+    width: 95%
+    height: 550px
+    flex-wrap: wrap
+    justify-content: space-evenly
+    overflow-y: scroll
+    
 
     .dashboard-card
         flex-basis: 22%
         margin: 10px
-        border: 2px solid red
-        width: 40%
+        max-height: 50%
+        border: 3px solid #673ab7
+        border-radius: 5px
 
         .dashboard-card-title
-            display:flex
-
-            button
-                font-size:10px
-                border: none
-                padding: 0px 0px
-
+            display: flex
+        hr
+            margin: 0px 0px
         .dashboard-card-content
+            display: flex
+            justify-content: space-between
+
             ul
+                flex-basis: 100%
                 list-style: none
-                display: flex
+                
+                li
+                    justify-content: space-between
