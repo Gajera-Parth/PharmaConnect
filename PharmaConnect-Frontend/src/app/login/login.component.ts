@@ -30,14 +30,15 @@ export class LoginComponent implements OnInit {
   login() {
     this.submitted = true;
     const credentials = {
-      email: this.loginForm.get('email'),
-      password: this.loginForm.get('password'),
-      role: this.role
+      email: this.loginForm.get('email')?.value,
+      password: this.loginForm.get('password')?.value,
+      // role: this.role
     };
     this.authService.login(credentials)
       .subscribe((data: any) => {
         alert("Successfully logged in");
         this.loginForm.reset();
+        this.submitted = false;
       }, (error) => {
         alert("An error has occured");
       });
