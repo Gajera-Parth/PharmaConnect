@@ -33,6 +33,7 @@ import ch.qos.logback.core.subst.Token.Type;
 public class User implements UserDetails{
 
     private static final long serialVersionUID = 1L;
+    public static String ROLE ="ROLE_USER" ;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -63,12 +64,11 @@ public class User implements UserDetails{
 
     private LocalDateTime updatedAt;
 
-    @Enumerated(EnumType.STRING)
-    Role role;
-
+  
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role.name()));
+        ROLE="ROLE_USER";
+        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
     }
 
 

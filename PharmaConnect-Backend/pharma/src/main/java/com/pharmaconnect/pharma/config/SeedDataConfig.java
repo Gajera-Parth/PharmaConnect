@@ -39,7 +39,6 @@ public class SeedDataConfig implements CommandLineRunner {
                       .createdAt(LocalDateTime.parse("2019-03-27T10:15:30"))
                       .zipcode("B3K 2Z2")
                       .date_Of_Birth(java.sql.Date.valueOf("2022-09-12"))
-                      .role(Role.ROLE_ADMIN)
                       .build();
 
         userService.save(admin);

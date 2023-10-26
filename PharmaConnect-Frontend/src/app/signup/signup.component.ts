@@ -41,7 +41,27 @@ export class SignupComponent implements OnInit {
 
   signUp(){
     this.submitted = true;
-    const userInfo = this.role === "customer" ? {
+    // const userInfo = this.role === "customer" ? {
+    //   fullname: this.customerSignupForm.get('fullname'),
+    //   email: this.customerSignupForm.get('email'),
+    //   password: this.customerSignupForm.get('password'),
+    //   mobile: this.customerSignupForm.get('mobile'),
+    //   dob: this.customerSignupForm.get('dob'),
+    //   address: this.customerSignupForm.get('address'),
+    //   zip: this.customerSignupForm.get('zip'),
+    //   role: this.role
+    // } : {
+    //   storeName: this.storeSignupForm.get('storeName'),
+    //   managerName: this.storeSignupForm.get('managerName'),
+    //   email: this.storeSignupForm.get('email'),
+    //   password: this.storeSignupForm.get('password'),
+    //   mobile: this.storeSignupForm.get('mobile'),
+    //   address: this.storeSignupForm.get('address'),
+    //   zip: this.storeSignupForm.get('zip'),
+    //   registrationNumber: this.storeSignupForm.get('registrationNumber'),
+    //   role: this.role
+    // };
+    const userInfo = {
       name: this.customerSignupForm.get('fullname')?.value,
       email: this.customerSignupForm.get('email')?.value,
       password: this.customerSignupForm.get('password')?.value,
@@ -50,20 +70,7 @@ export class SignupComponent implements OnInit {
       updatedAt: new Date(Date.now()).toISOString(),
       createdAt: new Date(Date.now()).toISOString(),
       date_Of_Birth: this.customerSignupForm.get('dob')?.value,
-      phone: this.customerSignupForm.get('mobile')?.value,
-      role: "ROLE_USER"
-    } : {
-      store_name: this.storeSignupForm.get('storeName'),
-      manager_name: this.storeSignupForm.get('managerName'),
-      email: this.storeSignupForm.get('email'),
-      password: this.storeSignupForm.get('password'),
-      phone: this.storeSignupForm.get('mobile'),
-      address: this.storeSignupForm.get('address'),
-      zipcode: this.storeSignupForm.get('zip'),
-      registration_number: this.storeSignupForm.get('registrationNumber'),
-      updatedAt: new Date(Date.now()).toISOString(),
-      createdAt: new Date(Date.now()).toISOString(),
-      role: "ROLE_ADMIN"
+      phone: this.customerSignupForm.get('mobile')?.value
     };
     console.log(userInfo);
     this.authService.signup(userInfo)

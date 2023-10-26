@@ -40,11 +40,6 @@ export class LoginComponent implements OnInit {
         //alert("Successfully logged in");
         this.loginForm.reset();
         this.submitted = false;
-        if (this.role === "ROLE_ADMIN") {
-          this.router.navigate(['store', 'dashboard']);
-        } else {
-          this.router.navigate(['user', 'user-dashboard'])
-        }
       }, (error) => {
         alert("An error has occured");
       });
