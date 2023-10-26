@@ -14,12 +14,12 @@ const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
   {path: 'signup', component: SignupComponent},
-  {path: 'store', component: AgentComponent, children: [
+  {path: 'store', component: AgentComponent, data:{requiresLogin: true}, children: [
     {path: 'dashboard', component: DashboardComponent},
     {path: 'products', component: ProductsComponent},
     {path: 'orders', component: OrdersComponent}
   ]},
-  {path: 'user', component: UserComponent,  children: [
+  {path: 'user', component: UserComponent, data:{requiresLogin: true}, children: [
     {path: 'user-dashboard', component: UserDashboardComponent},
     {path: 'previousorders', component: PreviousOrdersComponent},
     {path: 'aboutmedicine', component: AboutMedicineComponent}

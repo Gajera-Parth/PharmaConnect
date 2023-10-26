@@ -10,16 +10,16 @@ export class AuthenticationService {
   constructor(private http: HttpClient) { }
 
   login(credentials: any, role: string): Observable<any> {
-    if (role === "ROLE_ADMIN") {
-      return this.http.post<any>(`http://localhost:8080/api/auth/v1/signin/store`, credentials);
-    }
-    return this.http.post<any>(`http://localhost:8080/api/auth/v1/signin/users`, credentials);
+    // if (role === "ROLE_ADMIN") {
+    //   return this.http.post<any>(`http://localhost:8080/api/v1/signin`, credentials);
+    // }
+    return this.http.post<any>(`http://localhost:8080/api/v1/signin`, credentials);
   }
 
   signup(userInfo: any): Observable<any> {
-    if (userInfo.role === "ROLE_ADMIN") {
-      return this.http.post<any>(`http://localhost:8080/api/auth/v1/signup/store`, userInfo);
-    }
-    return this.http.post<any>(`http://localhost:8080/api/auth/v1/signup/users`, userInfo);
+    // if (userInfo.role === "ROLE_ADMIN") {
+    //   return this.http.post<any>(`http://localhost:8080/api/auth/v1/signup/store`, userInfo);
+    // }
+    return this.http.post<any>(`http://localhost:8080/api/v1/signup`, userInfo);
   }
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthenticationService } from '../services/authentication.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -11,7 +12,7 @@ export class LoginComponent implements OnInit {
   public loginForm!: FormGroup;
   public submitted: boolean = false;
   public role: string = 'ROLE_USER';
-  constructor(private authService: AuthenticationService) { }
+  constructor(private authService: AuthenticationService, private route: ActivatedRoute, private router: Router) { }
 
   ngOnInit() {
     this.loginForm = new FormGroup({
@@ -36,9 +37,14 @@ export class LoginComponent implements OnInit {
     };
     this.authService.login(credentials, this.role)
       .subscribe((data: any) => {
-        alert("Successfully logged in");
+        //alert("Successfully logged in");
         this.loginForm.reset();
         this.submitted = false;
+        if (this.role === "ROLE_ADMIN") {
+          this.router.navigate(['store', 'dashboard']);
+        } else {
+          this.router.navigate(['user', 'user-dashboard'])
+        }
       }, (error) => {
         alert("An error has occured");
       });
