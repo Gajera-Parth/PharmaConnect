@@ -13,6 +13,10 @@ export class StoreService {
     return this.http.get<any>(`http://localhost:8080/drug/getAllDrugs`);
   }
 
+  getAllPurchases(): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/purchases/getAllPurchases`);
+  }
+
   addDrug(data: any): Observable<any> {
     return this.http.post<any>(`http://localhost:8080/drug/addNewStoreDrugPrice`, data);
   }
@@ -22,6 +26,6 @@ export class StoreService {
   }
 
   deleteDrug(drugId: number, storeId: number): Observable<any> {
-    return this.http.delete<any>(`http://localhost:8080/deleteDrug/${drugId}/${storeId}`);
+    return this.http.delete<any>(`http://localhost:8080/drug/deleteDrug/${drugId}/${storeId}`);
   }
 }

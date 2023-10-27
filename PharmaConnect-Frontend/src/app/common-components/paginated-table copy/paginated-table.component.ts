@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, Input, SimpleChanges, ViewChild} from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 
@@ -13,16 +13,19 @@ import { MatTableDataSource } from '@angular/material/table';
 export class PaginatedTableOrdersComponent implements AfterViewInit {
   @Input() displayedColumns: string[] = ['orderID', 'orderedBy', 'dateOfOrder', 'totalBill'];
   @Input() columnNames: string[] = ['Order ID', 'Ordered By', 'Date of Order', 'Total Bill'];
-
-  dataSource = new MatTableDataSource<PeriodicElement>(ELEMENT_DATA);
+  @Input() data: any[] = [];
+  dataSource: MatTableDataSource<any>;
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
   }
-}
 
+  ngOnChanges(changes: SimpleChanges): void {
+      this.dataSource = new MatTableDataSource<any>(this.data);
+  }
+}
 export interface PeriodicElement {
   orderID: number;
   orderedBy: string;

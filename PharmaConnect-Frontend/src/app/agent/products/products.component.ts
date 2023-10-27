@@ -11,29 +11,6 @@ import { StoreService } from 'src/app/services/store.service';
   styleUrls: ['./products.component.sass']
 })
 export class ProductsComponent implements OnInit {
-
-  data = [
-    {
-      id: 1,
-      name: 'A',
-      count: 10
-    },
-    {
-      id: 2,
-      name: 'B',
-      count: 20
-    },
-    {
-      id: 3,
-      name: 'C',
-      count: 30
-    },
-    {
-      id: 4,
-      name: 'D',
-      count: 40
-    }
-  ]
   drugsData: any[];
 
   constructor(
@@ -124,8 +101,8 @@ export class ProductsComponent implements OnInit {
                 return x;
               });
               const updateData = {
-                drug_id: 1,
-                store_id: 33,
+                drug_id: 99,
+                store_id: 1,
                 unit_price: updateItem.unit_price,      
                 quantity: updateItem.quantity,
                 code: updateItem.code
