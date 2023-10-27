@@ -64,6 +64,19 @@ export class ProductsComponent implements OnInit {
         dialogRef.afterClosed().subscribe(
           res => {
             if (res.isSave) {
+              this.drugsData.push({
+                drug_id: this.drugsData.length + 1,
+                drug_name: this.drugsData.filter(x => x.code === res.data.code)[0].drug_name,
+                code: res.data.code,
+                quantity: res.data.quantity,
+                unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,
+                company_name: this.drugsData.filter(x => x.code === res.data.code)[0].company_name,
+                production_date: this.drugsData.filter(x => x.code === res.data.code)[0].production_date,
+                expiration_date: this.drugsData.filter(x => x.code === res.data.code)[0].expiration_date,
+                prescription: true
+              });
+              this.drugsData = [...this.drugsData];
+              console.log(this.drugsData);
               const insertData = {
                 drug_id: this.drugsData.length + 1,
                 store_id: 33,
@@ -74,7 +87,6 @@ export class ProductsComponent implements OnInit {
               this.storeService.addDrug(insertData).subscribe((data) => {
                 console.log('Drug Inserted successfully'); 
               }, (error) => {});
-              this.drugsData.push(res.data);
             }
             this.addDialog.closeAll();
           });
@@ -141,7 +153,7 @@ export class ProductsComponent implements OnInit {
             if(res === true){
                 const drug = this.drugsData.filter(x => x.code === id); 
                 if (drug.length > 0) {
-                    this.storeService.deleteDrug(drug[0].id, 33).subscribe((data) => {
+                    this.storeService.deleteDrug(drug[0].drug_id, 33).subscribe((data) => {
                     console.log('Drug Deleted successfully'); 
                   }, (error) => {});
                 }
