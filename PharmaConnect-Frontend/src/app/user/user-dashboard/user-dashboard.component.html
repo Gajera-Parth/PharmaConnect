@@ -1,0 +1,28 @@
+<div class="grid-container">
+    <h1 class="mat-h1">Dashboard</h1>
+</div>
+<div *ngFor="let x of order,index as i" class="list">
+    <mat-card>
+
+        <mat-card-header class="header">
+            <mat-card-title>{{x.name}}</mat-card-title>
+            <div>Date ordered- {{x.date}}</div>
+            <div>Status- {{x.status}}</div>
+        </mat-card-header>
+
+        <mat-card-content class="order-content">
+            <ul>
+                <li>Quantity: {{x.quantity}}</li>
+                <li>Unit Price: {{x.price}}</li>
+            </ul>
+            <ul>
+                <li>Store: {{x.store}}</li>
+            </ul>
+            <div class="bill">
+                Total Price: {{x.quantity*x.price}}
+            </div>
+            <button>Track Item</button>
+        </mat-card-content>
+
+     </mat-card>
+</div>
