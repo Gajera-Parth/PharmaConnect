@@ -10,10 +10,10 @@
             <h1>Register</h1>
             
             <mat-button-toggle-group name="roleToggle" value="{{role}}" (change)="changeRole($event)">
-                <mat-button-toggle value="customer">Customer</mat-button-toggle>
-                <mat-button-toggle value="store">Store</mat-button-toggle>
+                <mat-button-toggle value="ROLE_USER">Customer</mat-button-toggle>
+                <mat-button-toggle value="ROLE_ADMIN">Store</mat-button-toggle>
             </mat-button-toggle-group>
-            <div *ngIf="role==='customer'">
+            <div *ngIf="role==='ROLE_USER'">
                 <form [formGroup]="customerSignupForm" (ngSubmit)="signUp()"> 
                 <div class="form-group mb-3">
                     <label for="fullname">Full Name</label>
@@ -58,7 +58,7 @@
                 <button type="submit" class="btn btn-primary submit-btn">Sign Up</button>
                 </form>
             </div>
-            <div *ngIf="role==='store'">
+            <div *ngIf="role==='ROLE_ADMIN'">
                 <form [formGroup]="storeSignupForm" (ngSubmit)="signUp()"> 
                     <div class="form-group mb-3">
                         <label for="storeName">Store Name</label>
@@ -66,7 +66,7 @@
                         <div class="error-message" *ngIf="submitted && storeSignupForm.get('storeName')?.errors?.['required']">Please provide store name</div>
                     </div>
                     <div class="form-group mb-3">
-                        <label for="managerName">Store Name</label>
+                        <label for="managerName">Manager Name</label>
                         <input formControlName="managerName" type="text" class="form-control" id="managerName" placeholder="Enter the manager name">
                         <div class="error-message" *ngIf="submitted && storeSignupForm.get('managerName')?.errors?.['required']">Please provide manager name</div>
                     </div>

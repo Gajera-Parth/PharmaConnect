@@ -1,14 +1,21 @@
-<h2 mat-dialog-title>Update medicine</h2>
-<mat-dialog-content>
-
-<form [formGroup]="UpdateMedForm">
-    <label for="name">Medicine</label><br/>
-    <input formControlName="name" type="text" id="name"/><br/>
-    <label for="count">Quantity</label><br/>
-    <input formControlName="count" type="number" id="count" min="0"/><br/>
-    <mat-dialog-actions>
-        <button class="mat-raised-button"(click)="close()">Close</button>
-        <button class="mat-raised-button mat-primary"(click)="save()">Save</button>
-    </mat-dialog-actions>
-</form>
-</mat-dialog-content>
+<h1 mat-dialog-title>Update Medicine</h1>
+<div mat-dialog-content>
+    <form [formGroup]="UpdateMedForm">
+        <mat-form-field>
+            <mat-label>Drug Code</mat-label>
+            <input matInput formControlName="code" id="code">
+        </mat-form-field><br/>
+        <mat-form-field>
+            <mat-label>Drug Name</mat-label>
+            <input matInput formControlName="medicineName" id="medicineName">
+        </mat-form-field><br/>
+        <mat-form-field>
+            <mat-label>Quantity</mat-label>
+            <input matInput formControlName="quantity" type="number" id="quantity" min="0">
+        </mat-form-field>
+    </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="close()">Close</button>
+  <button mat-button (click)="save()" cdkFocusInitial>Save</button>
+</div>

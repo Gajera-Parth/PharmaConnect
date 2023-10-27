@@ -1,5 +1,8 @@
-<h2 mat-dialog-title>Are you sure you want to delete medicine</h2>
-<mat-dialog-actions>
-    <button class="mat-raised-button"(click)="no()">No</button>
-    <button class="mat-raised-button mat-primary"(click)="yes()">Yes</button>
-</mat-dialog-actions>
+<h1 mat-dialog-title>Delete Medicine</h1>
+<div mat-dialog-content>
+    Are you sure you want to delete medicine?
+</div>
+<div mat-dialog-actions>
+  <button mat-button mat-dialog-close (click)="no()">No</button>
+  <button mat-button mat-dialog-close (click)="yes()">Yes</button>
+</div>

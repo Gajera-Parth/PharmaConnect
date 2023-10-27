@@ -13,18 +13,18 @@ export class UpdateMedComponent {
 
   constructor(private formBuilder: FormBuilder, private dialogRef: MatDialogRef<UpdateMedComponent>, @Inject(MAT_DIALOG_DATA) public data: any) {
     this.UpdateMedForm = this.formBuilder.group({
-      id:this.formBuilder.control(this.data.id),
-      name:this.formBuilder.control(this.data.name),
-      count:this.formBuilder.control(this.data.count)
+      code: this.formBuilder.control(this.data.code),
+      medicineName: this.formBuilder.control(this.data.drug_name),
+      quantity: this.formBuilder.control(this.data.quantity)
     });
   }
 
   save() {
-    this.dialogRef.close(this.UpdateMedForm.value);
+    this.dialogRef.close({isSave: true, data: this.UpdateMedForm.value});
   }
 
   close() {
-    this.dialogRef.close(this.data);
+    this.dialogRef.close({isSave: false, data: this.data});
   }
 
 }

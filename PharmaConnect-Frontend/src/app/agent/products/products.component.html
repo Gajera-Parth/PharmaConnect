@@ -1,22 +1,7 @@
-<div class="meds-list">
-    <div class="heading">
-      <h2>List of medicines</h2>
-      <button class="add-btn" (click)="AddDialog()">Add new</button>
-    </div>
-    <div class="card" *ngFor="let x of data">
-  
-        <div class="med">
-          <h5>ID: {{x.id}}</h5>
-          <h2>{{x.name}}</h2>
-          <h4>COUNT: {{x.count}}</h4>
-          <mat-icon (click)="UpdateDialog(x.id)">edit</mat-icon>
-          <mat-icon (click)="DeleteDialog(x.id)">delete</mat-icon>
-        </div>
-  
-    </div>
-</div>
-
 <div class="products-page">
-  <h1 class="mat-h1">Products</h1>
-  <paginated-table></paginated-table>
-</div>
+    <div class="heading">
+      <h1 class="mat-h1">Products</h1>
+      <button mat-raised-button color="primary" (click)="AddDialog()">Add new</button>
+    </div>
+    <paginated-table [data]="drugsData" (updateEvent)="UpdateDialog($event)" (deleteEvent)="DeleteDialog($event)"></paginated-table>
+  </div>

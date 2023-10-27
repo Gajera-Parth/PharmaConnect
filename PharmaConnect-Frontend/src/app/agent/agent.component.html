@@ -5,12 +5,10 @@
       [opened]="(isHandset$ | async) === false">
     <mat-toolbar>Menu</mat-toolbar>
     <mat-nav-list>
-      <a mat-list-item href="#">Home</a>
       <a mat-list-item (click)="onDashboardClick()">Dashboard</a>
-      <a mat-list-item href="#">Sales</a>
       <a mat-list-item (click)="onOrdersClick()">Orders</a>
-      <a mat-list-item href="#">Customers</a>
       <a mat-list-item (click)="onProductsClick()">Products</a>
+      <a mat-list-item (click)="onProfileClick()">Profile</a>
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>

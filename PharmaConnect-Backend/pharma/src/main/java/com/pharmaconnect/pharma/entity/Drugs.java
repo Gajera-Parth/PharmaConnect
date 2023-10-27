@@ -24,8 +24,8 @@ import lombok.NoArgsConstructor;
 @Entity
 @DynamicInsert
 @DynamicUpdate
-@Table(name="drugs")
-@XmlRootElement(name="drugs")
+@Table(name="DRUGS")
+@XmlRootElement(name="DRUGS")
 @JsonIgnoreProperties(value={"hibernateLazyInitializer","handler"})
 @AllArgsConstructor
 @NoArgsConstructor
@@ -38,34 +38,28 @@ public class Drugs implements Serializable {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Column(name="drug_id")
+    @Column(name="DRUG_ID")
     private Integer drug_id;
 
-    @Column(name="drug_name")
+    @Column(name="DRUG_NAME")
     private String drug_name;
 
-    @Column(name="type")
-    private String type;
+    @Column(name="CODE")
+    private String code;
 
-    @Column(name="unit_price")
+    @Column(name="UNIT_PRICE")
     private Float unit_price;
 
-    @Column(name="description")
-    private String description;
-
-    @Column(name="company_name")
+    @Column(name="COMPANY_NAME")
     private String company_name;
 
-    @Column(name="production_date")
+    @Column(name="PRODUCTION_DATE")
     private Date production_date;
 
-    @Column(name="expiration_date")
+    @Column(name="EXPIRATION_DATE")
     private Date expiration_date;
 
-    @Column(name="quantity")
-    private Integer quantity;
-
-    @Column(name="prescription_needed")
-    private Boolean prescription_needed;
+    @Column(name="PRESCRIPTION")
+    private Boolean prescription;
 
 }

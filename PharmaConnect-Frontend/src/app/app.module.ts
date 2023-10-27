@@ -41,6 +41,9 @@ import { PaginatedTableComponent } from "./common-components/paginated-table/pag
 import { OrdersComponent } from './agent/dashboard/orders/orders.component';
 import { PaginatedTableOrdersComponent } from './common-components/paginated-table copy/paginated-table.component';
 import { MatSortModule } from '@angular/material/sort';
+import { MatInputModule } from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
+import { ProfileComponent } from './agent/profile/profile.component';
 
 @NgModule({
     declarations: [
@@ -64,7 +67,8 @@ import { MatSortModule } from '@angular/material/sort';
         AboutMedicineComponent,
         PaginatedTableComponent,
         OrdersComponent,
-        PaginatedTableOrdersComponent
+        PaginatedTableOrdersComponent,
+        ProfileComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
     ],
@@ -83,6 +87,8 @@ import { MatSortModule } from '@angular/material/sort';
         MatButtonModule,
         MatSidenavModule,
         MatIconModule,
+        MatInputModule,
+        MatSelectModule,
         MatListModule,
         MatGridListModule,
         MatCardModule,
@@ -92,7 +98,6 @@ import { MatSortModule } from '@angular/material/sort';
         MatTableModule,
         MatPaginatorModule,
         MatFormFieldModule,
-        MatSortModule
-    ]
+        MatSortModule    ]
 })
 export class AppModule { }

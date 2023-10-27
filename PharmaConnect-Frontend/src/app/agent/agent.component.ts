@@ -28,6 +28,10 @@ export class AgentComponent {
     }
 
     onOrdersClick() {
-      this.router.navigate(['orders'], {relativeTo:this.route})
+      this.router.navigate(['orders'], {relativeTo:this.route});
+    }
+
+    onProfileClick() {
+      this.router.navigate(['profile'], {relativeTo:this.route});
     }
 }

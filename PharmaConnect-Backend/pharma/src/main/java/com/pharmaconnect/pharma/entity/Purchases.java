@@ -42,7 +42,7 @@ public class Purchases implements Serializable {
  
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Column(name="Purchase_id")
+    @Column(name="PURCHASE_ID")
     private Integer purchase_id;
 
     @Column(name="code")

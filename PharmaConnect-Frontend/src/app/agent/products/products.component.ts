@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import { NewMedComponent } from './dialog/new-med/new-med.component';
 import { DeleteMedComponent } from './dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './dialog/update-med/update-med.component';
-
+import { StoreService } from 'src/app/services/store.service';
 
 @Component({
   selector: 'app-products',
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.sass']
 })
-export class ProductsComponent {
+export class ProductsComponent implements OnInit {
 
   data = [
     {
@@ -34,37 +34,60 @@ export class ProductsComponent {
       count: 40
     }
   ]
+  drugsData: any[];
 
-  constructor(private addDialog: MatDialog,private updateDialog: MatDialog,private deleteDialog: MatDialog) {}
+  constructor(
+    private addDialog: MatDialog,
+    private updateDialog: MatDialog,
+    private deleteDialog: MatDialog,
+    private storeService: StoreService
+  ) {}
+  ngOnInit(): void {
+    this.storeService.getAllDrugs().subscribe((data: any) => {
+      this.drugsData = data;
+    }, (error) => {
+      alert(`An error has occured: ${error}`);
+    });
+  }
 
     AddDialog() {
-
         const dialogConfig = new MatDialogConfig();
 
         dialogConfig.disableClose = true;
         dialogConfig.autoFocus = true;
+        dialogConfig.data = this.drugsData;
 
-        this.addDialog.open(NewMedComponent, dialogConfig);
+        this.addDialog.open(NewMedComponent, {data: this.drugsData});
 
         const dialogRef = this.addDialog.open(NewMedComponent, dialogConfig);
 
         dialogRef.afterClosed().subscribe(
           res => {
-            if(res!==undefined){
-              this.data.push(res)
+            if (res.isSave) {
+              const insertData = {
+                drug_id: this.drugsData.length + 1,
+                store_id: 33,
+                unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,      
+                quantity: res.data.quantity,
+                code: res.data.code
+              };
+              this.storeService.addDrug(insertData).subscribe((data) => {
+                console.log('Drug Inserted successfully'); 
+              }, (error) => {});
+              this.drugsData.push(res.data);
             }
             this.addDialog.closeAll();
           });
     }
 
-    UpdateDialog(id:any){
+    UpdateDialog(code:any){
       const dialogConfig = new MatDialogConfig();
 
         dialogConfig.disableClose = true;
         dialogConfig.autoFocus = true;
-        dialogConfig.data = this.data.filter(x => x.id === id)[0];
+        dialogConfig.data = this.drugsData.filter(x => x.code === code)[0];
 
-        let arg = this.data.filter(x => x.id === id)[0];
+        let arg = this.drugsData.filter(x => x.code === code)[0];
 
         this.updateDialog.open(UpdateMedComponent, {data: arg});
 
@@ -72,14 +95,35 @@ export class ProductsComponent {
 
         dialogRef.afterClosed().subscribe(
           res => {
-            this.data= this.data.map( x=> {
-              if(x.id === res.id){
-                return res;
-              }
-              return x;
-            });
+            if (res.isSave) {
+              let updateItem: any;
+              this.drugsData = this.drugsData.map(x=> {
+                if(x.code === res.data.code){
+                  updateItem = {
+                    company_name: x.company_name,
+                    expiration_date: x.expiration_date,
+                    unit_price: x.unit_price,
+                    quantity: res.data.quantity,
+                    drug_name: res.data.medicineName,
+                    code: res.data.code
+                  };
+                  return updateItem;
+                }
+                return x;
+              });
+              const updateData = {
+                drug_id: 1,
+                store_id: 33,
+                unit_price: updateItem.unit_price,      
+                quantity: updateItem.quantity,
+                code: updateItem.code
+              };
+              this.storeService.updateDrug(updateData).subscribe((data) => {
+                console.log('Drug Updated successfully'); 
+              }, (error) => {});
+            }
             this.updateDialog.closeAll();
-          });
+        });
     }
 
     DeleteDialog(id:number){
@@ -94,8 +138,14 @@ export class ProductsComponent {
 
         dialogRef.afterClosed().subscribe(
           res => {
-            if( res === true){
-                this.data = this.data.filter(x => x.id!=id)
+            if(res === true){
+                const drug = this.drugsData.filter(x => x.code === id); 
+                if (drug.length > 0) {
+                    this.storeService.deleteDrug(drug[0].id, 33).subscribe((data) => {
+                    console.log('Drug Deleted successfully'); 
+                  }, (error) => {});
+                }
+                this.drugsData = this.drugsData.filter(x => x.code != id);
             }
             this.deleteDialog.closeAll();
           });

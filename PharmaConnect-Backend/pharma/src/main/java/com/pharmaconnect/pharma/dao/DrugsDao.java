@@ -6,6 +6,6 @@ import com.pharmaconnect.pharma.entity.Drugs;
 
 
 @Repository
-public interface DrugsDao extends JpaRepository<Drugs,Long>{
+public interface DrugsDao extends JpaRepository<Drugs,Integer>{
         
 }

@@ -25,8 +25,8 @@ import lombok.NoArgsConstructor;
 @Entity
 @DynamicInsert
 @DynamicUpdate
-@Table(name="storeDrugPrice")
-@XmlRootElement(name="storeDrugPrice")
+@Table(name="drugStorePrice")
+@XmlRootElement(name="drugStorePrice")
 @JsonIgnoreProperties(value={"hibernateLazyInitializer","handler"})
 @AllArgsConstructor
 @NoArgsConstructor
