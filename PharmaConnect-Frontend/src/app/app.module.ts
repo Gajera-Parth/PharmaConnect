@@ -44,6 +44,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import { ProfileComponent } from './agent/profile/profile.component';
+import { MedDialogComponent } from './user/med-dialog/med-dialog.component';
 
 @NgModule({
     declarations: [
@@ -68,7 +69,8 @@ import { ProfileComponent } from './agent/profile/profile.component';
         PaginatedTableComponent,
         OrdersComponent,
         PaginatedTableOrdersComponent,
-        ProfileComponent
+        ProfileComponent,
+        MedDialogComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
     ],

@@ -16,7 +16,7 @@
             <p>Company- {{drug.COMPANY_NAME}}</p>
             <ul>
                 <li>Price: {{drug.UNIT_PRICE}}</li>
-                <li><a href="#">Learn More</a></li>
+                <li><a (click)="LearnMore(drug)">Learn More</a></li>
             </ul>
         </mat-card-content>
     </mat-card>

@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
+import { MedDialogComponent } from '../med-dialog/med-dialog.component';
 
 @Component({
   selector: 'app-about-medicine',
@@ -11,6 +13,8 @@ export class AboutMedicineComponent {
   searchTerm: string = '';
   filteredData: any[] = [];
 
+  constructor(private dialog: MatDialog) {}
+
   onSearch() {
     if (this.searchTerm) {
       this.filteredData = this.drugs.filter(item =>
@@ -19,6 +23,15 @@ export class AboutMedicineComponent {
     } else {
       this.filteredData = this.drugs;
     }
+  }
+
+  LearnMore(data:any){
+    const dialogConfig = new MatDialogConfig();
+
+        const drug = this.drugs.filter(x => x.CODE === data.CODE)[0];
+        dialogConfig.data = drug;
+
+        const dialogRef = this.dialog.open(MedDialogComponent, dialogConfig);
   }
   drugs = [
     {
