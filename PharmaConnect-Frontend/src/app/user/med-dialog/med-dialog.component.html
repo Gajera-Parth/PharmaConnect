@@ -1,5 +1,7 @@
+<div class="title">
 <h2 mat-dialog-title>{{data.DRUG_NAME}}</h2>
 <mat-icon class="cross" (click)="close()">close</mat-icon>
+</div>
 <mat-dialog-content class="mat-typography">
     <h3>Details</h3>
     <div class="details">
@@ -12,7 +14,7 @@
         </ul>
         <ul>
             <li>Expiry: {{data.EXPIRATION_DATE}}</li>
-            <li *ngIf="data.PRESCRIPTION==1">Prescription required</li>
+            <li *ngIf="data.PRESCRIPTION==1" style="color:red">Prescription required</li>
         </ul>
     </div>
 
