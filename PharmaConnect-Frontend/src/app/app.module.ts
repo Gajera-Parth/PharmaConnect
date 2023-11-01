@@ -45,6 +45,7 @@ import { MatInputModule } from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import { ProfileComponent } from './agent/profile/profile.component';
 import { MedDialogComponent } from './user/med-dialog/med-dialog.component';
+import { BloodDonationComponent } from './user/blood-donation/blood-donation.component';
 
 @NgModule({
     declarations: [
@@ -70,7 +71,8 @@ import { MedDialogComponent } from './user/med-dialog/med-dialog.component';
         OrdersComponent,
         PaginatedTableOrdersComponent,
         ProfileComponent,
-        MedDialogComponent
+        MedDialogComponent,
+        BloodDonationComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
     ],

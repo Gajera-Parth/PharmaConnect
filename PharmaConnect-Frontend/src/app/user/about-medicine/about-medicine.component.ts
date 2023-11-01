@@ -33,6 +33,9 @@ export class AboutMedicineComponent {
 
         const dialogRef = this.dialog.open(MedDialogComponent, dialogConfig);
   }
+  buy(drug:any){
+    
+  }
   drugs = [
     {
       "DRUG_NAME": "PREMARIN TABLETS 0.625MG",

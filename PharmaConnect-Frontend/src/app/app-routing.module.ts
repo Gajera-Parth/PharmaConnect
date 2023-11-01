@@ -11,6 +11,7 @@ import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.com
 import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
 import { OrdersComponent } from './agent/dashboard/orders/orders.component';
 import { ProfileComponent } from './agent/profile/profile.component';
+import { BloodDonationComponent } from './user/blood-donation/blood-donation.component';
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
@@ -23,8 +24,9 @@ const routes: Routes = [
   ]},
   {path: 'user', component: UserComponent, data:{requiresLogin: true}, children: [
     {path: 'user-dashboard', component: UserDashboardComponent},
-    {path: 'previousorders', component: PreviousOrdersComponent},
-    {path: 'aboutmedicine', component: AboutMedicineComponent}
+    {path: 'previous-orders', component: PreviousOrdersComponent},
+    {path: 'about-medicine', component: AboutMedicineComponent},
+    {path: 'blood-donation', component: BloodDonationComponent}
   ]}
 ];
 

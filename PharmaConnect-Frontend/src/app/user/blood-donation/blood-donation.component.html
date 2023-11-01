@@ -1,0 +1,10 @@
+<div class="grid-container">
+    <h1 class="mat-h1">Donate blood now!</h1>
+    <mat-grid-list cols="2" rowHeight="200px">
+      <!--Mini Cards-->
+      <mat-grid-tile *ngFor="let i of [1, 2, 3, 4]" [colspan]="2"
+        [rowspan]="2">
+        <app-card title="Blood Donation {{i}}"><div>Mini Card Content Here</div></app-card>
+      </mat-grid-tile>
+    </mat-grid-list>
+</div>
