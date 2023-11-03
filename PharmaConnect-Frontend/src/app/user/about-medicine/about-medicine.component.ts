@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
-import { MedDialogComponent } from '../med-dialog/med-dialog.component';
+import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
+import { BuyDialogComponent } from '../dialog/buy-dialog/buy-dialog.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-about-medicine',
@@ -12,8 +14,9 @@ export class AboutMedicineComponent {
 
   searchTerm: string = '';
   filteredData: any[] = [];
-
-  constructor(private dialog: MatDialog) {}
+  buyNowClicked = false;
+  buy_med: any; 
+  constructor(private InfoDialog: MatDialog, private router: Router) {}
 
   onSearch() {
     if (this.searchTerm) {
@@ -31,10 +34,15 @@ export class AboutMedicineComponent {
         const drug = this.drugs.filter(x => x.CODE === data.CODE)[0];
         dialogConfig.data = drug;
 
-        const dialogRef = this.dialog.open(MedDialogComponent, dialogConfig);
+        const dialogRef = this.InfoDialog.open(MedDialogComponent, dialogConfig);
   }
-  buy(drug:any){
-    
+  buy(data:any){
+      this.buyNowClicked = true;
+      this.buy_med = data;
+  }
+
+  med_list(){
+    this.buyNowClicked = false;
   }
   drugs = [
     {

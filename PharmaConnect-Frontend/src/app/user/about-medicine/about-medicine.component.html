@@ -1,24 +1,44 @@
-<div class="searchbar">
-    <div *ngIf="filteredData?.length">* indicates prescription required</div>
-    <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearch()">
+<div *ngIf="!buyNowClicked">
+    <div class="searchbar">
+        <div *ngIf="filteredData?.length">* indicates prescription required</div>
+        <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearch()">
+    </div>
+
+    <div class="board">
+        <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
+            <mat-card-header>
+                <mat-card-title class="dashboard-card-title">
+                    <h3>{{drug.DRUG_NAME}}</h3>
+                    <span *ngIf="drug.PRESCRIPTION==1">*</span>
+                </mat-card-title>
+            </mat-card-header>
+            <hr>
+            <mat-card-content class="dashboard-card-content">
+                <p>Company- {{drug.COMPANY_NAME}}</p>
+                <ul>
+                    <li>Price: {{drug.UNIT_PRICE}}</li>
+                    <li><a (click)="LearnMore(drug)">Learn More</a></li>
+                    <button class="buynow" (click)="buy(drug)">Buy Now</button>
+                </ul>
+            </mat-card-content>
+        </mat-card>
+    </div>
 </div>
 
-<div class="board">
-    <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
-        <mat-card-header>
-            <mat-card-title class="dashboard-card-title">
-                <h3>{{drug.DRUG_NAME}}</h3>
-                <span *ngIf="drug.PRESCRIPTION==1">*</span>
-            </mat-card-title>
-        </mat-card-header>
-        <hr>
-        <mat-card-content class="dashboard-card-content">
-            <p>Company- {{drug.COMPANY_NAME}}</p>
-            <ul>
-                <li>Price: {{drug.UNIT_PRICE}}</li>
-                <li><a (click)="LearnMore(drug)">Learn More</a></li>
-                <button class="buynow" (click)="buy(drug)">Buy Now</button>
-            </ul>
-        </mat-card-content>
-    </mat-card>
+<div *ngIf="buyNowClicked" class="checkout">
+    <div class="path">
+        <h2><mat-icon (click)="med_list()">keyboard_arrow_left</mat-icon><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{buy_med.DRUG_NAME}}</span></h2><hr/>
+    </div>
+    <div class="board-med">
+        <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
+            <mat-card-header>
+                <mat-card-title class="dashboard-card-title">
+                    AAA
+                </mat-card-title>
+            </mat-card-header>
+            <hr>
+            <mat-card-content class="dashboard-card-content">BBB
+            </mat-card-content>
+        </mat-card>
+    </div>
 </div>
