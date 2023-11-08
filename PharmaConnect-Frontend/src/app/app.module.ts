@@ -22,6 +22,7 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatRadioModule } from '@angular/material/radio';
 import { CardComponent } from './agent/dashboard/card/card.component';
 import { AnnualSaleChartComponent } from './agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
 import { CustomerInformationComponent } from './agent/dashboard/charts/customer-information/customer-information.component';
@@ -47,6 +48,7 @@ import { ProfileComponent } from './agent/profile/profile.component';
 import { MedDialogComponent } from './user/dialog/med-dialog/med-dialog.component';
 import { BloodDonationComponent } from './user/blood-donation/blood-donation.component';
 import { BuyDialogComponent } from './user/dialog/buy-dialog/buy-dialog.component';
+import { DonatebloodDialogComponent } from './user/dialog/donateblood-dialog/donateblood-dialog.component';
 
 @NgModule({
     declarations: [
@@ -74,7 +76,8 @@ import { BuyDialogComponent } from './user/dialog/buy-dialog/buy-dialog.componen
         ProfileComponent,
         MedDialogComponent,
         BloodDonationComponent,
-        BuyDialogComponent
+        BuyDialogComponent,
+        DonatebloodDialogComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
     ],
@@ -104,6 +107,8 @@ import { BuyDialogComponent } from './user/dialog/buy-dialog/buy-dialog.componen
         MatTableModule,
         MatPaginatorModule,
         MatFormFieldModule,
-        MatSortModule    ]
+        MatSortModule,
+        MatRadioModule
+    ]
 })
 export class AppModule { }

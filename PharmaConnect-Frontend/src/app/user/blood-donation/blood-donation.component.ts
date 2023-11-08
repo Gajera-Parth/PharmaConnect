@@ -1,6 +1,8 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Component, inject } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { map } from 'rxjs';
+import { DonatebloodDialogComponent } from '../dialog/donateblood-dialog/donateblood-dialog.component';
 
 @Component({
   selector: 'app-blood-donation',
@@ -10,6 +12,8 @@ import { map } from 'rxjs';
 export class BloodDonationComponent {
 
   private breakpointObserver = inject(BreakpointObserver);
+
+  constructor(private donateDialog: MatDialog) {}
 
   /** Based on the screen size, switch from standard to one column per row */
   cardLayout = this.breakpointObserver.observe(Breakpoints.Handset).pipe(
@@ -31,4 +35,9 @@ export class BloodDonationComponent {
       };
     })
   );
+
+  donateBlood(){
+      const dialogConfig = new MatDialogConfig();
+      const dialogRef = this.donateDialog.open(DonatebloodDialogComponent, dialogConfig);
+  }
 }
