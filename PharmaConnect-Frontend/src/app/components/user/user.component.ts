@@ -27,7 +27,11 @@ export class UserComponent {
       this.router.navigate(['previousorders'], {relativeTo:this.route});
     }
 
-    onMedicineClick(){
+    onMedicineClick() {
       this.router.navigate(['aboutmedicine'], {relativeTo:this.route});
+    }
+
+    onFindStoresClick() {
+      this.router.navigate(['findstores'], {relativeTo:this.route});
     }
 }

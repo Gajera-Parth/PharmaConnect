@@ -1,16 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { LoginComponent } from './login/login.component';
-import { SignupComponent } from './signup/signup.component';
-import { AgentComponent } from './agent/agent.component';
-import { DashboardComponent } from './agent/dashboard/dashboard.component';
-import { ProductsComponent } from './agent/products/products.component';
-import { UserComponent } from './user/user.component';
-import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
-import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
-import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
-import { OrdersComponent } from './agent/dashboard/orders/orders.component';
-import { ProfileComponent } from './agent/profile/profile.component';
+import { LoginComponent } from './components/login/login.component';
+import { SignupComponent } from './components/signup/signup.component';
+import { AgentComponent } from './components/agent/agent.component';
+import { DashboardComponent } from './components/agent/dashboard/dashboard.component';
+import { ProductsComponent } from './components/agent/products/products.component';
+import { UserComponent } from './components/user/user.component';
+import { PreviousOrdersComponent } from './components/user/previous-orders/previous-orders.component';
+import { UserDashboardComponent } from './components/user/user-dashboard/user-dashboard.component';
+import { AboutMedicineComponent } from './components/user/about-medicine/about-medicine.component';
+import { OrdersComponent } from './components/agent/dashboard/orders/orders.component';
+import { ProfileComponent } from './components/agent/profile/profile.component';
+import { FindStoresComponent } from './components/user/find-stores/find-stores.component';
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
@@ -24,7 +25,8 @@ const routes: Routes = [
   {path: 'user', component: UserComponent, data:{requiresLogin: true}, children: [
     {path: 'user-dashboard', component: UserDashboardComponent},
     {path: 'previousorders', component: PreviousOrdersComponent},
-    {path: 'aboutmedicine', component: AboutMedicineComponent}
+    {path: 'aboutmedicine', component: AboutMedicineComponent},
+    {path: 'findstores', component: FindStoresComponent}
   ]}
 ];
 
