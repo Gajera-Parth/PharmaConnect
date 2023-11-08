@@ -18,7 +18,6 @@ import com.pharmaconnect.pharma.filters.JwtAuthenticationFilter;
 
 import org.springframework.security.authentication.AuthenticationProvider;
 
-import com.pharmaconnect.pharma.service.StoreService;
 import com.pharmaconnect.pharma.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -33,7 +32,6 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter JwtAuthenticationFilter;
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
-     private final StoreService storeService;
 
     @Autowired
     private final CorsConfig corsConfig;
@@ -42,7 +40,7 @@ public class SecurityConfig {
     public AuthenticationProvider authenticationProvider(){
         DaoAuthenticationProvider authenticationProvider =new DaoAuthenticationProvider();     
         authenticationProvider.setUserDetailsService(userService);
-       authenticationProvider.setPasswordEncoder(passwordEncoder);
+        authenticationProvider.setPasswordEncoder(passwordEncoder);
         return authenticationProvider;
 
     }
@@ -56,22 +54,26 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-      http
-      .addFilterBefore(corsConfig.corsFilter(), UsernamePasswordAuthenticationFilter.class)
-      .csrf(csrf -> csrf
-        .disable()
-      )
-      .sessionManagement(session -> session
-        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-      )
-      .authorizeHttpRequests(authorize -> authorize
-        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/*", "/api/auth/v1/signin/*","/drug/*").permitAll()
-        .requestMatchers(HttpMethod.GET, "/api/v1/test/**","/drug/*","purchases/*").permitAll()
-        .requestMatchers(HttpMethod.DELETE, "/drug/**").permitAll()
-        .anyRequest().authenticated()
-      )
-      .authenticationProvider(authenticationProvider()).addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        http
+                .addFilterBefore(corsConfig.corsFilter(), UsernamePasswordAuthenticationFilter.class)
+                .csrf(csrf -> csrf
+                        .disable()
+                )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/**", "/api/auth/v1/signin/**","/user/*","/store/drug/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/store/drug/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
-      return http.build();
+        return http.build();
     }
+
+ 
+
+
 }

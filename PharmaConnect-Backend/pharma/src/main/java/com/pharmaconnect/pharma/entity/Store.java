@@ -27,7 +27,7 @@ import lombok.ToString;
 @Entity
 @ToString
 @Builder
-@Table(name = "store")
+@Table(name = "STORE")
 public class Store implements UserDetails {
     
 
@@ -36,34 +36,37 @@ public class Store implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long store_id;  
+    @Column(name="store_id")
+    private Long storeId;  
 
-    @Column(nullable = false)
+    @Column(name="store_name", nullable = false)
     private String store_name;
 
-    @Column(nullable = false, unique = true)
+    @Column(name="email",nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name="password",nullable = false)
     private String password;
 
-   @Column(nullable = false)
+   @Column(name="manager_name",nullable = false)
     private String manager_name;
 
-    @Column(nullable = false)
+    @Column(name="phone",nullable = false)
     private String phone;
 
-    @Column(nullable = false)
+    @Column(name="address",nullable = false)
     private String address;
 
-    @Column(nullable = false)
+    @Column(name="zipcode",nullable = false)
     private String zipcode;
 
-    @Column(nullable = false)
+    @Column(name="registration_number",nullable = false)
     private String registration_number;
 
+    @Column(name="createdAt",nullable = false)
     private LocalDateTime createdAt;
 
+    @Column(name="updatedAt",nullable = false)
     private LocalDateTime updatedAt;
 
 

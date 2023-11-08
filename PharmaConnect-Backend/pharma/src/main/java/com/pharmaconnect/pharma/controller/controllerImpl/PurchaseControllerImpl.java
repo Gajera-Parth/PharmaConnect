@@ -11,12 +11,12 @@ import org.springframework.http.ResponseEntity;
 //import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.pharmaconnect.pharma.controller.PurchaseRest;
+import com.pharmaconnect.pharma.controller.PurchaseController;
 import com.pharmaconnect.pharma.entity.Purchases;
 import com.pharmaconnect.pharma.service.PurchaseService;
 
 @RestController
-public class PurchaseRestImpl implements PurchaseRest{
+public class PurchaseControllerImpl implements PurchaseController{
 
      @Autowired
      PurchaseService purchaseService;

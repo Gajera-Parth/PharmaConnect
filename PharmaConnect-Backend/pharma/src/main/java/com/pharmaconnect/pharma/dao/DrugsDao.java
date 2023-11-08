@@ -7,5 +7,7 @@ import com.pharmaconnect.pharma.entity.Drugs;
 
 @Repository
 public interface DrugsDao extends JpaRepository<Drugs,Integer>{
+
+    Drugs findByDrugId(Integer drug_id);
         
 }

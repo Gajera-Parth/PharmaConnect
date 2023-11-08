@@ -67,7 +67,7 @@ public class AuthenticationService {
       var user = userRepository.findByEmail(request.getEmail())
               .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
       var jwt = jwtService.generateToken(user);
-      return JwtAuthenticationResponse.builder().token(jwt).build();
+      return JwtAuthenticationResponse.builder().token(jwt).emailId(user.getEmail()).build();
   }
 
 
@@ -100,7 +100,7 @@ public JwtAuthenticationResponse signInStore(SignInStoreRequest request) {
       var store = storeRepository.findByEmail(request.getEmail())
               .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
       var jwt = jwtService.generateToken(store);
-      return JwtAuthenticationResponse.builder().token(jwt).build();
+      return JwtAuthenticationResponse.builder().token(jwt).storeId(store.getStoreId()).build();
   }
 
 }

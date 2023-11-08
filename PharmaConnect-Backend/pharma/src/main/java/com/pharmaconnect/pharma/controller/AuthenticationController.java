@@ -19,12 +19,12 @@ public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
 
-    @PostMapping("/signup/users")
+    @PostMapping("/signup/user")
     public JwtAuthenticationResponse signUpUser(@RequestBody SignUpUserRequest request) {
         return authenticationService.signUpUser(request);
     }
 
-    @PostMapping("/signin/users")
+    @PostMapping("/signin/user")
     public JwtAuthenticationResponse signInUser(@RequestBody SignInUserRequest request) {
         return authenticationService.signInUser(request);
     }

@@ -20,7 +20,7 @@ import lombok.NoArgsConstructor;
 public class StoreDrug implements Serializable {
 
     @Column(name = "drug_id")
-    private Integer drug_id;
+    private Integer drugId;
     @Column(name = "store_id")
-    private Integer store_id; 
+    private Integer storeId; 
 }
