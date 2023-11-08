@@ -29,7 +29,7 @@ import ch.qos.logback.core.subst.Token.Type;
 @Entity
 @ToString
 @Builder
-@Table(name = "users")
+@Table(name = "USERS")
 public class User implements UserDetails{
 
     private static final long serialVersionUID = 1L;
@@ -37,31 +37,34 @@ public class User implements UserDetails{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="USER_ID",nullable = false)
     private Long id;  
 
-    @Column(nullable = false)
+    @Column(name="NAME",nullable = false)
     private String name;
 
-    @Column(nullable = false, unique = true)
+    @Column(name="EMAIL_ID",nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name="PASSWORD",nullable = false)
     private String password;
 
-   @Column(nullable = false)
+   @Column(name="DATE_OF_BIRTH",nullable = false)
     private Date date_Of_Birth;
 
-    @Column(nullable = false)
+    @Column(name="PHONE",nullable = false)
     private String phone;
 
-    @Column(nullable = false)
+    @Column(name="ADDRESS",nullable = false)
     private String address;
 
-    @Column(nullable = false)
+    @Column(name="ZIPCODE",nullable = false)
     private String zipcode;
 
+    @Column(name="CREATED_AT",nullable = false)
     private LocalDateTime createdAt;
 
+    @Column(name="UPDATED_AT",nullable = false)
     private LocalDateTime updatedAt;
 
   

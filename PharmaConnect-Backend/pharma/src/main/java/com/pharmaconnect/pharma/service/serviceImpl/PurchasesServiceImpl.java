@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.serviceImpl;
+package com.pharmaconnect.pharma.service.serviceImpl;
 
 import java.util.List;
 
