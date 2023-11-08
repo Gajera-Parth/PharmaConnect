@@ -39,7 +39,7 @@ public class Drugs implements Serializable {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     @Column(name="DRUG_ID")
-    private Integer drug_id;
+    private Integer drugId;
 
     @Column(name="DRUG_NAME")
     private String drug_name;

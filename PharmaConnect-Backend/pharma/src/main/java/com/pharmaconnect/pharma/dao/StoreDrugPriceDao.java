@@ -12,4 +12,7 @@ import java.util.Optional;
 public interface StoreDrugPriceDao extends JpaRepository<StoreDrugPrice,StoreDrug>{
   
    Optional<StoreDrugPrice> findByStoreDrugPriceId(StoreDrug storeDrug);
+   //List<StoreDrugPrice> findAllByStoreDrugPrices(Long storeId);
+   
+
 }

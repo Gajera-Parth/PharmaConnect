@@ -53,12 +53,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       userEmail = jwtService.extractUserName(jwt);
       UserDetails userDetails;
       if (StringUtils.isNotEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
-        if(request.getParameter("role").equals("ROLE_USER")){
+
+         log.debug("URL - {}", request.getContextPath().toString());
+        if(request.getServletPath().contains("/user")){
             userDetails = userService.loadUserByUsername(userEmail);
         }else{
           userDetails = storeService.loadUserByUsername(userEmail);
         }
-        
+
+         // userDetails = storeService.loadUserByUsername(userEmail);       
           if (jwtService.isTokenValid(jwt, userDetails)) {
             log.debug("User - {}", userDetails);
             SecurityContext context = SecurityContextHolder.createEmptyContext();
@@ -69,6 +72,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             SecurityContextHolder.setContext(context);
           }
       }
+      try{
       filterChain.doFilter(request, response);
+      }catch(Exception e){
+        e.printStackTrace();
+      }
   }
+
+
+
+
+
 }
