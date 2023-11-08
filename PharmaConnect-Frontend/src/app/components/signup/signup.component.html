@@ -101,9 +101,9 @@
                         <div class="error-message" *ngIf="submitted && storeSignupForm.get('zip')?.errors?.['required']">Please provide Zipcode</div>
                     </div>
                     <div class="form-group mb-3">
-                        <label for="storeName">Registration Number</label>
-                        <input formControlName="storeName" type="text" class="form-control" id="storeName" placeholder="Enter the store's registration number">
-                        <div class="error-message" *ngIf="submitted && storeSignupForm.get('storeName')?.errors?.['required']">Please provide store registration number</div>
+                        <label for="registrationNumber">Registration Number</label>
+                        <input formControlName="registrationNumber" type="text" class="form-control" id="registrationNumber" placeholder="Enter the store's registration number">
+                        <div class="error-message" *ngIf="submitted && storeSignupForm.get('registrationNumber')?.errors?.['required']">Please provide store registration number</div>
                     </div>
                     <button type="submit" class="btn btn-primary submit-btn">Sign Up</button>
                 </form>

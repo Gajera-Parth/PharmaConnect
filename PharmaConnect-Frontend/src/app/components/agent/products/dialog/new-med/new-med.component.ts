@@ -14,6 +14,7 @@ export class NewMedComponent {
   constructor(private formBuilder: FormBuilder, private dialogRef: MatDialogRef<NewMedComponent>, @Inject(MAT_DIALOG_DATA) public data: any[]) {
     this.drugsData = data;
     this.NewMedForm = this.formBuilder.group({
+      drug_id: new FormControl(''),
       code: new FormControl(''),
       medicineName: new FormControl(''),
       quantity: new FormControl(0)
@@ -21,6 +22,8 @@ export class NewMedComponent {
   }
 
   onDrugNameSelected(drug: any) {
+    console.log(drug);
+    this.NewMedForm.controls['drug_id'].setValue(drug.drugId);
     this.NewMedForm.controls['code'].setValue(drug.code);
     this.NewMedForm.controls['medicineName'].setValue(drug.drug_name);
   }

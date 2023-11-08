@@ -11,6 +11,7 @@ import { StoreService } from 'src/app/services/store.service';
   styleUrls: ['./products.component.sass']
 })
 export class ProductsComponent implements OnInit {
+  storeDrugs: any[];
   drugsData: any[];
 
   constructor(
@@ -20,6 +21,12 @@ export class ProductsComponent implements OnInit {
     private storeService: StoreService
   ) {}
   ngOnInit(): void {
+    const storeId = localStorage.getItem("storeId");
+    this.storeService.getDrugsForStore(storeId).subscribe((data: any) => {
+      this.storeDrugs = data;
+    }, (error) => {
+      alert(`An error has occured: ${error}`);
+    });
     this.storeService.getAllDrugs().subscribe((data: any) => {
       this.drugsData = data;
     }, (error) => {
@@ -41,8 +48,8 @@ export class ProductsComponent implements OnInit {
         dialogRef.afterClosed().subscribe(
           res => {
             if (res.isSave) {
-              this.drugsData.push({
-                drug_id: this.drugsData.length + 1,
+              this.storeDrugs.push({
+                drug_id: res.data.drug_id,
                 drug_name: this.drugsData.filter(x => x.code === res.data.code)[0].drug_name,
                 code: res.data.code,
                 quantity: res.data.quantity,
@@ -52,11 +59,12 @@ export class ProductsComponent implements OnInit {
                 expiration_date: this.drugsData.filter(x => x.code === res.data.code)[0].expiration_date,
                 prescription: true
               });
-              this.drugsData = [...this.drugsData];
-              console.log(this.drugsData);
+              this.storeDrugs = [...this.storeDrugs];
+              console.log(this.storeDrugs);
+              const storeId: number = +localStorage.getItem("storeId")!;
               const insertData = {
-                drug_id: this.drugsData.length + 1,
-                store_id: 33,
+                drug_id: res.data.drug_id,
+                store_id: storeId,
                 unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,      
                 quantity: res.data.quantity,
                 code: res.data.code
@@ -74,9 +82,9 @@ export class ProductsComponent implements OnInit {
 
         dialogConfig.disableClose = true;
         dialogConfig.autoFocus = true;
-        dialogConfig.data = this.drugsData.filter(x => x.code === code)[0];
+        dialogConfig.data = this.storeDrugs.filter(x => x.code === code)[0];
 
-        let arg = this.drugsData.filter(x => x.code === code)[0];
+        let arg = this.storeDrugs.filter(x => x.code === code)[0];
 
         this.updateDialog.open(UpdateMedComponent, {data: arg});
 
@@ -84,11 +92,13 @@ export class ProductsComponent implements OnInit {
 
         dialogRef.afterClosed().subscribe(
           res => {
+            console.log(res);
             if (res.isSave) {
               let updateItem: any;
-              this.drugsData = this.drugsData.map(x=> {
-                if(x.code === res.data.code){
+              this.storeDrugs = this.storeDrugs.map(x=> {
+                if(x.code === res.data.code) {
                   updateItem = {
+                    drug_id: x.drug_id,
                     company_name: x.company_name,
                     expiration_date: x.expiration_date,
                     unit_price: x.unit_price,
@@ -100,9 +110,10 @@ export class ProductsComponent implements OnInit {
                 }
                 return x;
               });
+              const storeId: number = +localStorage.getItem("storeId")!;
               const updateData = {
-                drug_id: 99,
-                store_id: 1,
+                drug_id: updateItem.drug_id,
+                store_id: storeId,
                 unit_price: updateItem.unit_price,      
                 quantity: updateItem.quantity,
                 code: updateItem.code
@@ -128,13 +139,14 @@ export class ProductsComponent implements OnInit {
         dialogRef.afterClosed().subscribe(
           res => {
             if(res === true){
-                const drug = this.drugsData.filter(x => x.code === id); 
+                const drug = this.storeDrugs.filter(x => x.code === id);
                 if (drug.length > 0) {
-                    this.storeService.deleteDrug(drug[0].drug_id, 33).subscribe((data) => {
-                    console.log('Drug Deleted successfully'); 
+                  const storeId: number = +localStorage.getItem("storeId")!;
+                    this.storeService.deleteDrug(drug[0].drugId, storeId).subscribe((data) => {
+                    console.log('Drug Deleted successfully');
                   }, (error) => {});
                 }
-                this.drugsData = this.drugsData.filter(x => x.code != id);
+                this.storeDrugs = this.storeDrugs.filter(x => x.code != id);
             }
             this.deleteDialog.closeAll();
           });

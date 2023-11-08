@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
@@ -9,8 +9,13 @@ import { ActivatedRoute, Router } from '@angular/router';
   templateUrl: './agent.component.html',
   styleUrls: ['./agent.component.css']
 })
-export class AgentComponent {
+export class AgentComponent implements OnInit {
+  storeId: string;
   constructor(private route: ActivatedRoute, private router: Router) {}
+  ngOnInit(): void {
+      this.storeId = window.location.search.substring(1).split("=")[1];
+      console.log(this.storeId);
+  }
   private breakpointObserver = inject(BreakpointObserver);
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)

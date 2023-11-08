@@ -25,7 +25,7 @@ export class SignupComponent implements OnInit {
     this.customerSignupForm = new FormGroup({
       fullname: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(6), Validators.maxLength(15)]),
+      password: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)]),
       mobile: new FormControl('', [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$"), Validators.minLength(8), Validators.maxLength(16)]),
       dob: new FormControl('', [Validators.required]),
       address: new FormControl('', [Validators.required]),
@@ -36,7 +36,7 @@ export class SignupComponent implements OnInit {
       storeName: new FormControl('', [Validators.required]),
       managerName: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(6), Validators.maxLength(15)]),
+      password: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)]),
       mobile: new FormControl('', [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
       address: new FormControl('', [Validators.required]),
       zip: new FormControl('', [Validators.required]),
@@ -46,7 +46,6 @@ export class SignupComponent implements OnInit {
 
   signUp(){
     this.submitted = true;
-    console.log('in here 1');
     const userInfo = this.role === "ROLE_USER" ? {
       name: this.customerSignupForm.get('fullname')?.value,
       email: this.customerSignupForm.get('email')?.value,
@@ -94,6 +93,8 @@ export class SignupComponent implements OnInit {
 
   changeRole(event: any) {
     console.log(event);
+    this.customerSignupForm.reset();
+    this.storeSignupForm.reset();
     this.role = event.value;
   }
 }

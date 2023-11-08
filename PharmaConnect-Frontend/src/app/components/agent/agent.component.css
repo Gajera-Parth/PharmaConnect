@@ -1,5 +1,6 @@
 .sidenav-container {
   height: 100%;
+  display: unset;
 }
 
 .sidenav {
@@ -16,3 +17,12 @@
   z-index: 1;
 }
 
+.mat-drawer-content {
+  overflow: unset;
+}
+
+.sticky {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+}

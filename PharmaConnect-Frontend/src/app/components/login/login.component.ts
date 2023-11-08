@@ -48,6 +48,13 @@ export class LoginComponent implements OnInit {
         } else {
           this.router.navigate(['store', 'dashboard']);
         }
+        if (localStorage) {
+          localStorage.setItem("storeId", data.storeId);
+          localStorage.setItem("emailId", data.emailId);
+          localStorage.setItem("token", data.token);
+        } else {
+          console.log("No support. Use a fallback such as browser cookies or store on the server.");
+        }
       }, (error) => {
         alert("An error has occured");
       });
@@ -55,5 +62,6 @@ export class LoginComponent implements OnInit {
 
   changeRole(event: any) {
     this.role = event.value;
+    this.loginForm.reset();
   }
 }

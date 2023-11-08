@@ -13,6 +13,7 @@ export class UpdateMedComponent {
 
   constructor(private formBuilder: FormBuilder, private dialogRef: MatDialogRef<UpdateMedComponent>, @Inject(MAT_DIALOG_DATA) public data: any) {
     this.UpdateMedForm = this.formBuilder.group({
+      drug_id: this.formBuilder.control(this.data.drugId),
       code: this.formBuilder.control(this.data.code),
       medicineName: this.formBuilder.control(this.data.drug_name),
       quantity: this.formBuilder.control(this.data.quantity)

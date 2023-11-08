@@ -10,7 +10,11 @@ export class StoreService {
   constructor(private http:HttpClient) {}
 
   getAllDrugs(): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/drug/getAllDrugs`);
+    return this.http.get<any>(`http://localhost:8080/store/drug/getAllDrugs`);
+  }
+
+  getDrugsForStore(storeId: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/store/availableDrugsFor/${storeId}`);
   }
 
   getAllPurchases(): Observable<any> {
@@ -18,14 +22,22 @@ export class StoreService {
   }
 
   addDrug(data: any): Observable<any> {
-    return this.http.post<any>(`http://localhost:8080/drug/addNewStoreDrugPrice`, data);
+    return this.http.post<any>(`http://localhost:8080/store/drug/addNewStoreDrugPrice`, data);
   }
 
   updateDrug(data: any): Observable<any> {
-    return this.http.post<any>(`http://localhost:8080/drug/updateStoreDrugPrice`, data);
+    return this.http.post<any>(`http://localhost:8080/store/drug/updateStoreDrugPrice`, data);
   }
 
   deleteDrug(drugId: number, storeId: number): Observable<any> {
-    return this.http.delete<any>(`http://localhost:8080/drug/deleteDrug/${drugId}/${storeId}`);
+    return this.http.delete<any>(`http://localhost:8080/store/drug/deleteDrug/${drugId}/${storeId}`);
+  }
+
+  getProfile(storeId: string | null, data: any, token: string | null): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/store/profile/${storeId}`, data, {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
   }
 }

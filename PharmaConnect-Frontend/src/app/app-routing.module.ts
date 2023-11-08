@@ -16,7 +16,7 @@ const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
   {path: 'signup', component: SignupComponent},
-  {path: 'store', component: AgentComponent, data:{requiresLogin: true}, children: [
+  {path: `store`, component: AgentComponent, data:{requiresLogin: true}, children: [
     {path: 'profile', component: ProfileComponent},
     {path: 'dashboard', component: DashboardComponent},
     {path: 'products', component: ProductsComponent},
