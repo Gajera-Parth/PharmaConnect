@@ -11,14 +11,14 @@ export class AuthenticationService {
 
   login(credentials: any, role: string): Observable<any> {
     if (role === "ROLE_USER") {
-      return this.http.post<any>(`http://localhost:8080/api/auth/v1/signin/users`, credentials);
+      return this.http.post<any>(`http://localhost:8080/api/auth/v1/signin/user`, credentials);
     }
     return this.http.post<any>(`http://localhost:8080/api/auth/v1/signin/store`, credentials);
   }
 
   signup(userInfo: any): Observable<any> {
     if (userInfo.role === "ROLE_USER") {
-      return this.http.post<any>(`http://localhost:8080/api/auth/v1/signup/users`, userInfo);
+      return this.http.post<any>(`http://localhost:8080/api/auth/v1/signup/user`, userInfo);
     }
     return this.http.post<any>(`http://localhost:8080/api/auth/v1/signup/store`, userInfo);
   }

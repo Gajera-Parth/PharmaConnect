@@ -1,0 +1,21 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UserService {
+
+  constructor(private http:HttpClient) { }
+
+  getMedicalStoresInCurrentLocation(requestBody: any): Observable<any> {
+    return this.http.post<any>(`https://places.googleapis.com/v1/places:searchNearby`, requestBody, {
+      headers: {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": "AIzaSyDYQ8wDPj5AZ6LGQPHV3sg1Kj1EX3p0Y9g",
+        "X-Goog-FieldMask": "*"
+      }
+    });
+  }
+}
