@@ -32,7 +32,7 @@ import { NewMedComponent } from './agent/products/dialog/new-med/new-med.compone
 import { DeleteMedComponent } from './agent/products/dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
-import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { UserComponent } from './user/user.component';
 import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
@@ -43,7 +43,7 @@ import { OrdersComponent } from './agent/dashboard/orders/orders.component';
 import { PaginatedTableOrdersComponent } from './common-components/paginated-table copy/paginated-table.component';
 import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
-import {MatSelectModule} from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
 import { ProfileComponent } from './agent/profile/profile.component';
 import { MedDialogComponent } from './user/dialog/med-dialog/med-dialog.component';
 import { BloodDonationComponent } from './user/blood-donation/blood-donation.component';

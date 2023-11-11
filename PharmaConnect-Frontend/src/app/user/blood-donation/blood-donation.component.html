@@ -1,13 +1,22 @@
 <div class="grid-container">
-    <h1 class="mat-h1">Donate blood now</h1>
-    <mat-grid-list cols="2" rowHeight="200px">
-      <!--Mini Cards-->
-      <mat-grid-tile *ngFor="let i of [1, 2, 3, 4]" [colspan]="2"
-        [rowspan]="2">
-        <app-card title="Blood Donation {{i}}"><div>Mini Card Content Here</div></app-card>
-      </mat-grid-tile>
-    </mat-grid-list>
-    <a (click)="donateBlood()">
-      Click to register for blood donation
-    </a>
+    <h1 class="mat-h1">Blood Donation</h1>
+    <hr/>
+    <div class="dashboard-card">
+      <div class="ad" *ngFor="let center of DonationServices, index as i">
+        <h1>{{center.name}}</h1>
+        <h2>{{center.type}}</h2>
+        <div class="info">
+            <ul>
+              <li><mat-icon>phone</mat-icon>&nbsp;&nbsp;{{center.phone}}</li>
+              <li><mat-icon>link</mat-icon>&nbsp;&nbsp;<a>{{center.website}}</a></li>
+            </ul>
+            <ul>
+              <li><mat-icon>my_location</mat-icon>{{center.address}}</li>
+            </ul>
+        </div>
+        <a (click)="donateBlood(center)">
+          Click to register for blood donation
+        </a>
+      </div>
+    </div>
 </div>
