@@ -18,35 +18,23 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class UserService implements UserDetailsService{
-    
-  
+public class UserService implements UserDetailsService {
+
     private final UserDao userRepository;
 
-    // public UserDetailsService userDetailsService() {
-    //   return new UserDetailsService() {
-    //         @Override
-    //         public UserDetails loadUserByUsername(String username) {
-                
-    //         }
-    //     };
-    // }
-
-
     public User save(User newUser) {
-        if (newUser.getId() == null) {
-        newUser.setCreatedAt(LocalDateTime.now());
+        if (newUser.getUserId() == null) {
+            newUser.setCreatedAt(LocalDateTime.now());
         }
 
         newUser.setUpdatedAt(LocalDateTime.now());
         return userRepository.save(newUser);
-  }
-
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByEmail(username)
-                        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 
 }

@@ -32,7 +32,7 @@ public class Store implements UserDetails {
     
 
      private static final long serialVersionUID = 1L;
-     //private static String ROLE=null;
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

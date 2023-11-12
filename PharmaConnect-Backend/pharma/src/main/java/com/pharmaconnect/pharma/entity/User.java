@@ -38,7 +38,7 @@ public class User implements UserDetails{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="USER_ID",nullable = false)
-    private Long id;  
+    private Long userId;  
 
     @Column(name="NAME",nullable = false)
     private String name;

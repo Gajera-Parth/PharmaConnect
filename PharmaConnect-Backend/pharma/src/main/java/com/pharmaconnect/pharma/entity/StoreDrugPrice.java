@@ -25,8 +25,8 @@ import lombok.NoArgsConstructor;
 @Entity
 @DynamicInsert
 @DynamicUpdate
-@Table(name="drugStorePrice")
-@XmlRootElement(name="drugStorePrice")
+@Table(name="DRUG_STORE_PRICE")
+@XmlRootElement(name="DRUG_STORE_PRICE")
 @JsonIgnoreProperties(value={"hibernateLazyInitializer","handler"})
 @AllArgsConstructor
 @NoArgsConstructor
@@ -40,13 +40,13 @@ public class StoreDrugPrice implements Serializable {
     @EmbeddedId
     private StoreDrug storeDrugPriceId;
 
-    @Column(name="code")
+    @Column(name="CODE")
     private String code;
 
-    @Column(name="unit_price")
+    @Column(name="UNIT_PRICE")
     private Float unit_price;
 
-    @Column(name="quantity")
+    @Column(name="QUANTITY")
     private Integer quantity;
 
 

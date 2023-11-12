@@ -9,7 +9,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import com.pharmaconnect.pharma.dao.UserDao;
 import com.pharmaconnect.pharma.dao.StoreDao;
 import com.pharmaconnect.pharma.dto.JwtAuthenticationResponseStore;
@@ -18,13 +17,10 @@ import com.pharmaconnect.pharma.dto.SignInStoreRequest;
 import com.pharmaconnect.pharma.dto.SignInUserRequest;
 import com.pharmaconnect.pharma.dto.SignUpStoreRequest;
 import com.pharmaconnect.pharma.dto.SignUpUserRequest;
-import com.pharmaconnect.pharma.dto.ValidateRequest;
-import com.pharmaconnect.pharma.entity.Role;
 import com.pharmaconnect.pharma.entity.Store;
 import com.pharmaconnect.pharma.entity.User;
 import com.pharmaconnect.pharma.exceptions.UserRegistrationException;
-import com.pharmaconnect.pharma.utils.Constants;
-import org.springframework.http.ResponseEntity;
+
 
 import lombok.RequiredArgsConstructor;
 
@@ -80,7 +76,7 @@ public class AuthenticationService {
                                                 .name(request.getName())
                                                 .address(request.getAddress())
                                                 .email(request.getEmail())
-                                                .password(request.getPassword())
+                                                .password(passwordEncoder.encode(request.getPassword()))
                                                 .phone(request.getPhone())
                                                 .zipcode(request.getZipcode())
                                                 .date_Of_Birth(request.getDate_Of_Birth())
