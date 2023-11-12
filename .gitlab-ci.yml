@@ -6,24 +6,24 @@ services:
 
 
 stages:
-  # - test
+  - test
   - build
   - package
   - deploy
 
-# test:
-#   stage: test
-#   tags:
-#     - deployment
-#   image: maven:3.8.5-openjdk-17
-#   script:
-#     - pwd
-#     - echo $BACKEND_DIR
-#     - cd $BACKEND_DIR
-#     - mvn -version
-#     - mvn clean install -Dspring.profiles.active=prod
-#   only:
-#     - main
+test:
+  stage: test
+  tags:
+    - deployment
+  image: maven:3.8.5-openjdk-17
+  script:
+    - pwd
+    - echo $BACKEND_DIR
+    - cd $BACKEND_DIR
+    - mvn -version
+    - mvn clean install -Dspring.profiles.active=prod
+  only:
+    - main
 
 build:
   stage: build
