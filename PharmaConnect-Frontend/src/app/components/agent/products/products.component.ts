@@ -1,0 +1,155 @@
+import { Component, OnInit } from '@angular/core';
+import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
+import { NewMedComponent } from './dialog/new-med/new-med.component';
+import { DeleteMedComponent } from './dialog/delete-med/delete-med.component';
+import { UpdateMedComponent } from './dialog/update-med/update-med.component';
+import { StoreService } from 'src/app/services/store.service';
+
+@Component({
+  selector: 'app-products',
+  templateUrl: './products.component.html',
+  styleUrls: ['./products.component.sass']
+})
+export class ProductsComponent implements OnInit {
+  storeDrugs: any[];
+  drugsData: any[];
+
+  constructor(
+    private addDialog: MatDialog,
+    private updateDialog: MatDialog,
+    private deleteDialog: MatDialog,
+    private storeService: StoreService
+  ) {}
+  ngOnInit(): void {
+    const storeId = localStorage.getItem("storeId");
+    this.storeService.getDrugsForStore(storeId).subscribe((data: any) => {
+      this.storeDrugs = data;
+    }, (error) => {
+      alert(`An error has occured: ${error}`);
+    });
+    this.storeService.getAllDrugs().subscribe((data: any) => {
+      this.drugsData = data;
+    }, (error) => {
+      alert(`An error has occured: ${error}`);
+    });
+  }
+
+    AddDialog() {
+        const dialogConfig = new MatDialogConfig();
+
+        dialogConfig.disableClose = true;
+        dialogConfig.autoFocus = true;
+        dialogConfig.data = this.drugsData;
+
+        this.addDialog.open(NewMedComponent, {data: this.drugsData});
+
+        const dialogRef = this.addDialog.open(NewMedComponent, dialogConfig);
+
+        dialogRef.afterClosed().subscribe(
+          res => {
+            if (res.isSave) {
+              this.storeDrugs.push({
+                drug_id: res.data.drug_id,
+                drug_name: this.drugsData.filter(x => x.code === res.data.code)[0].drug_name,
+                code: res.data.code,
+                quantity: res.data.quantity,
+                unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,
+                company_name: this.drugsData.filter(x => x.code === res.data.code)[0].company_name,
+                production_date: this.drugsData.filter(x => x.code === res.data.code)[0].production_date,
+                expiration_date: this.drugsData.filter(x => x.code === res.data.code)[0].expiration_date,
+                prescription: true
+              });
+              this.storeDrugs = [...this.storeDrugs];
+              console.log(this.storeDrugs);
+              const storeId: number = +localStorage.getItem("storeId")!;
+              const insertData = {
+                drug_id: res.data.drug_id,
+                store_id: storeId,
+                unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,      
+                quantity: res.data.quantity,
+                code: res.data.code
+              };
+              this.storeService.addDrug(insertData).subscribe((data) => {
+                console.log('Drug Inserted successfully'); 
+              }, (error) => {});
+            }
+            this.addDialog.closeAll();
+          });
+    }
+
+    UpdateDialog(code:any){
+      const dialogConfig = new MatDialogConfig();
+
+        dialogConfig.disableClose = true;
+        dialogConfig.autoFocus = true;
+        dialogConfig.data = this.storeDrugs.filter(x => x.code === code)[0];
+
+        let arg = this.storeDrugs.filter(x => x.code === code)[0];
+
+        this.updateDialog.open(UpdateMedComponent, {data: arg});
+
+        const dialogRef = this.updateDialog.open(UpdateMedComponent, dialogConfig);
+
+        dialogRef.afterClosed().subscribe(
+          res => {
+            console.log(res);
+            if (res.isSave) {
+              let updateItem: any;
+              this.storeDrugs = this.storeDrugs.map(x=> {
+                if(x.code === res.data.code) {
+                  updateItem = {
+                    drug_id: x.drug_id,
+                    company_name: x.company_name,
+                    expiration_date: x.expiration_date,
+                    unit_price: x.unit_price,
+                    quantity: res.data.quantity,
+                    drug_name: res.data.medicineName,
+                    code: res.data.code
+                  };
+                  return updateItem;
+                }
+                return x;
+              });
+              const storeId: number = +localStorage.getItem("storeId")!;
+              const updateData = {
+                drug_id: updateItem.drug_id,
+                store_id: storeId,
+                unit_price: updateItem.unit_price,      
+                quantity: updateItem.quantity,
+                code: updateItem.code
+              };
+              this.storeService.updateDrug(updateData).subscribe((data) => {
+                console.log('Drug Updated successfully'); 
+              }, (error) => {});
+            }
+            this.updateDialog.closeAll();
+        });
+    }
+
+    DeleteDialog(id:number){
+      const dialogConfig = new MatDialogConfig();
+
+        dialogConfig.disableClose = true;
+        dialogConfig.autoFocus = true;
+
+        this.deleteDialog.open(DeleteMedComponent, dialogConfig);
+
+        const dialogRef = this.deleteDialog.open(DeleteMedComponent, dialogConfig);
+
+        dialogRef.afterClosed().subscribe(
+          res => {
+            if(res === true){
+                const drug = this.storeDrugs.filter(x => x.code === id);
+                if (drug.length > 0) {
+                  const storeId: number = +localStorage.getItem("storeId")!;
+                    this.storeService.deleteDrug(drug[0].drugId, storeId).subscribe((data) => {
+                    console.log('Drug Deleted successfully');
+                  }, (error) => {});
+                }
+                this.storeDrugs = this.storeDrugs.filter(x => x.code != id);
+            }
+            this.deleteDialog.closeAll();
+          });
+    }
+
+}

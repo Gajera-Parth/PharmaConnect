@@ -4,51 +4,54 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { LoginComponent } from './login/login.component';
+import { LoginComponent } from './components/login/login.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SignupComponent } from './signup/signup.component';
+import { SignupComponent } from './components/signup/signup.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { NgChartsModule } from 'ng2-charts';
-import { AgentComponent } from './agent/agent.component';
+import { AgentComponent } from './components/agent/agent.component';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatTableModule, MatTableDataSource } from  '@angular/material/table';
-import { DashboardComponent } from './agent/dashboard/dashboard.component';
+import { DashboardComponent } from './components/agent/dashboard/dashboard.component';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatRadioModule } from '@angular/material/radio';
-import { CardComponent } from './agent/dashboard/card/card.component';
-import { AnnualSaleChartComponent } from './agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
-import { CustomerInformationComponent } from './agent/dashboard/charts/customer-information/customer-information.component';
-import { BestSellingProductsComponent } from './agent/dashboard/charts/best-selling-products/best-selling-products.component';
-import { ProductsComponent } from './agent/products/products.component';
-import { NewMedComponent } from './agent/products/dialog/new-med/new-med.component';
-import { DeleteMedComponent } from './agent/products/dialog/delete-med/delete-med.component';
-import { UpdateMedComponent } from './agent/products/dialog/update-med/update-med.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { CardComponent } from './components/agent/dashboard/card/card.component';
+import { AnnualSaleChartComponent } from './components/agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
+import { CustomerInformationComponent } from './components/agent/dashboard/charts/customer-information/customer-information.component';
+import { BestSellingProductsComponent } from './components/agent/dashboard/charts/best-selling-products/best-selling-products.component';
+import { ProductsComponent } from './components/agent/products/products.component';
+import { NewMedComponent } from './components/agent/products/dialog/new-med/new-med.component';
+import { DeleteMedComponent } from './components/agent/products/dialog/delete-med/delete-med.component';
+import { UpdateMedComponent } from './components/agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { UserComponent } from './user/user.component';
-import { PreviousOrdersComponent } from './user/previous-orders/previous-orders.component';
-import { UserDashboardComponent } from './user/user-dashboard/user-dashboard.component';
-import { AboutMedicineComponent } from './user/about-medicine/about-medicine.component';
-import { PaginatedTableComponent } from "./common-components/paginated-table/paginated-table.component";
-import { OrdersComponent } from './agent/dashboard/orders/orders.component';
-import { PaginatedTableOrdersComponent } from './common-components/paginated-table copy/paginated-table.component';
+import { UserComponent } from './components/user/user.component';
+import { PreviousOrdersComponent } from './components/user/previous-orders/previous-orders.component';
+import { UserDashboardComponent } from './components/user/user-dashboard/user-dashboard.component';
+import { AboutMedicineComponent } from './components/user/about-medicine/about-medicine.component';
+import { PaginatedTableComponent } from "./components/common-components/paginated-table/paginated-table.component";
+import { OrdersComponent } from './components/agent/dashboard/orders/orders.component';
+import { PaginatedTableOrdersComponent } from './components/common-components/paginated-table copy/paginated-table.component';
 import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { ProfileComponent } from './agent/profile/profile.component';
-import { MedDialogComponent } from './user/dialog/med-dialog/med-dialog.component';
-import { BloodDonationComponent } from './user/blood-donation/blood-donation.component';
-import { BuyDialogComponent } from './user/dialog/buy-dialog/buy-dialog.component';
-import { DonatebloodDialogComponent } from './user/dialog/donateblood-dialog/donateblood-dialog.component';
+import { ProfileComponent } from './components/agent/profile/profile.component';
+import { FindStoresComponent } from './components/user/find-stores/find-stores.component';
+import { StoreListItemComponent } from './components/user/find-stores/store-list-item/store-list-item.component';
+import { MedDialogComponent } from './components/user/dialog/med-dialog/med-dialog.component';
+import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
+import { BuyDialogComponent } from './components/user/dialog/buy-dialog/buy-dialog.component';
+import { DonatebloodDialogComponent } from './components/user/dialog/donateblood-dialog/donateblood-dialog.component';
 
 @NgModule({
     declarations: [
@@ -77,10 +80,11 @@ import { DonatebloodDialogComponent } from './user/dialog/donateblood-dialog/don
         MedDialogComponent,
         BloodDonationComponent,
         BuyDialogComponent,
-        DonatebloodDialogComponent
+        DonatebloodDialogComponent,
+        FindStoresComponent,
+        StoreListItemComponent
     ],
-    providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
-    ],
+    providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }],
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,
@@ -96,6 +100,7 @@ import { DonatebloodDialogComponent } from './user/dialog/donateblood-dialog/don
         MatButtonModule,
         MatSidenavModule,
         MatIconModule,
+        MatRadioModule,
         MatInputModule,
         MatSelectModule,
         MatListModule,
@@ -108,7 +113,8 @@ import { DonatebloodDialogComponent } from './user/dialog/donateblood-dialog/don
         MatPaginatorModule,
         MatFormFieldModule,
         MatSortModule,
-        MatRadioModule
+        MatRadioModule,
+        MatProgressSpinnerModule
     ]
 })
 export class AppModule { }

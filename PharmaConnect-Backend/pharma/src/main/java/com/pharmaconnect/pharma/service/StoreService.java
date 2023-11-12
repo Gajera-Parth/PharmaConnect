@@ -21,19 +21,8 @@ public class StoreService implements UserDetailsService{
 
     private final StoreDao storeRepository;
 
-    // public UserDetailsService userDetailsService() {
-    //   return new UserDetailsService() {
-    //         @Override
-    //         public UserDetails loadUserByUsername(String username) {
-    //             return storeRepository.findByEmail(username)
-    //                     .orElseThrow(() -> new UsernameNotFoundException("Store not found"));
-    //         }
-    //     };
-    // }
-
-
     public Store save(Store newStore) {
-        if (newStore.getStore_id() == null) {
+        if (newStore.getStoreId() == null) {
         newStore.setCreatedAt(LocalDateTime.now());
         }
 
