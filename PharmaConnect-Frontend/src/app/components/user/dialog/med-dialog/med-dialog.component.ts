@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { UpdateMedComponent } from 'src/app/agent/products/dialog/update-med/update-med.component';
+import { UpdateMedComponent } from 'src/app/components/agent/products/dialog/update-med/update-med.component';
 
 @Component({
   selector: 'app-med-dialog',
