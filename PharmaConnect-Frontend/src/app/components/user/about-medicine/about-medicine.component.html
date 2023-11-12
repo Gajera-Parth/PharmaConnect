@@ -6,20 +6,35 @@
 
     <div class="board">
         <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
-            <mat-card-header>
+            <!-- <mat-card-header>
                 <mat-card-title class="dashboard-card-title">
                     <h3>{{drug.DRUG_NAME}}</h3>
                     <span *ngIf="drug.PRESCRIPTION==1">*</span>
                 </mat-card-title>
-            </mat-card-header>
-            <hr>
-            <mat-card-content class="dashboard-card-content">
-                <p>Company- {{drug.COMPANY_NAME}}</p>
-                <ul>
-                    <li>Price: {{drug.UNIT_PRICE}}</li>
-                    <li><a (click)="LearnMore(drug)">Learn More</a></li>
+            </mat-card-header> -->
+            <mat-card-header>
+                <div>
+                    <mat-card-title class="dashboard-card-title">
+                        <div class="medicine-name">
+                            {{drug.DRUG_NAME}}
+                            <span *ngIf="drug.PRESCRIPTION==1">*</span>
+                        </div>
+                    </mat-card-title>
+                    <mat-card-subtitle>
+                        <div>{{drug.COMPANY_NAME}}</div>
+                        <a class="learn-more" (click)="LearnMore(drug)">Learn More</a>
+                    </mat-card-subtitle>
+                </div>
+                <div>
+                    <mat-card-title class="dashboard-card-title">
+                        <div class="medicine-price">
+                            ${{drug.UNIT_PRICE}} CAD
+                        </div>
+                    </mat-card-title>
                     <button class="buynow" (click)="buy(drug)">Buy Now</button>
-                </ul>
+                </div>
+            </mat-card-header>
+            <mat-card-content class="dashboard-card-content">
             </mat-card-content>
         </mat-card>
     </div>

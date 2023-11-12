@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
 import { BuyDialogComponent } from '../dialog/buy-dialog/buy-dialog.component';
@@ -10,13 +10,17 @@ import { Router } from '@angular/router';
   styleUrls: ['./about-medicine.component.sass']
 })
 
-export class AboutMedicineComponent {
+export class AboutMedicineComponent implements OnInit {
 
   searchTerm: string = '';
   filteredData: any[] = [];
   buyNowClicked = false;
   buy_med: any; 
   constructor(private InfoDialog: MatDialog, private router: Router) {}
+
+  ngOnInit(): void {
+      this.filteredData = this.drugs;
+  }
 
   onSearch() {
     if (this.searchTerm) {

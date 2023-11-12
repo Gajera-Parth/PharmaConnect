@@ -20,44 +20,37 @@
     overflow-y: scroll
 
     .dashboard-card
-        flex-basis: 22%
+        flex-basis: 33%
         margin: 10px
         max-height: 50%
         border: 3px solid #673ab7
         border-radius: 5px
-        color: #673ab7
         font-weight: bold
 
         .dashboard-card-title
             display: flex
-            font-weight: bold
-        hr
-            margin: 0px 0px
-
-        .dashboard-card-content
-            display: flex
             justify-content: space-between
+            font-weight: bold
+            color: #3f51b5
 
-            ul
-                flex-basis: 100%
-                list-style: none
+            .medicine-name
+                margin-right: 20px
+            .medicine-price
+                color: green
 
-                li
-                    justify-content: space-between
-
-                    a
-                        color: blue
-                        cursor: pointer
+        .learn-more
+            color: blue
+            cursor: pointer
                 
-                .buynow
-                    position: absolute
-                    bottom: 10px
-                    right: 10px
-                    padding: 5px 5px
-                    border-radius: 5px
-                    border: none
-                    color: white
-                    background-color: #673ab7
+.buynow
+    position: absolute
+    bottom: 10px
+    right: 10px
+    padding: 10px 10px
+    border-radius: 5px
+    border: none
+    color: white
+    background-color: #3f51b5
 
 .checkout
     height: 550px
