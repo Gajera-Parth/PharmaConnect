@@ -5,7 +5,7 @@ FROM amazoncorretto:17-al2023-jdk
 WORKDIR /app
 
 # Copy the compiled JAR file from your target directory into the container
-COPY target/pharma-0.0.1-SNAPSHOT.jar /app/pharmaconnect.jar
+COPY PharmaConnect-Backend/pharma/target/pharma-0.0.1-SNAPSHOT.jar /app/pharmaconnect.jar
 
 # Expose the port on which your Spring Boot application will run (adjust as needed)
 EXPOSE 8080
