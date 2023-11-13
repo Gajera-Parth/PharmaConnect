@@ -4,7 +4,6 @@ import com.pharmaconnect.pharma.entity.StoreDrug;
 import com.pharmaconnect.pharma.entity.StoreDrugPrice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import java.util.List;
 import java.util.Optional;
 
 
@@ -12,7 +11,6 @@ import java.util.Optional;
 public interface StoreDrugPriceDao extends JpaRepository<StoreDrugPrice,StoreDrug>{
   
    Optional<StoreDrugPrice> findByStoreDrugPriceId(StoreDrug storeDrug);
-   //List<StoreDrugPrice> findAllByStoreDrugPrices(Long storeId);
    
 
 }
