@@ -21,8 +21,8 @@ import java.io.Serializable;
 @Entity
 @DynamicInsert
 @DynamicUpdate
-@Table(name="storelocation")
-@XmlRootElement(name="storelocation")
+@Table(name="STORELOCATION")
+@XmlRootElement(name="STORELOCATION")
 @JsonIgnoreProperties(value={"hibernateLazyInitializer","handler"})
 @AllArgsConstructor
 @NoArgsConstructor
