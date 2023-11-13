@@ -45,6 +45,7 @@ import { PaginatedTableOrdersComponent } from './components/common-components/pa
 import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ProfileComponent } from './components/agent/profile/profile.component';
 import { FindStoresComponent } from './components/user/find-stores/find-stores.component';
 import { StoreListItemComponent } from './components/user/find-stores/store-list-item/store-list-item.component';
@@ -110,6 +111,7 @@ import { DonatebloodDialogComponent } from './components/user/dialog/donateblood
         MatDialogModule,
         MatExpansionModule,
         MatTableModule,
+        MatProgressBarModule,
         MatPaginatorModule,
         MatFormFieldModule,
         MatSortModule,

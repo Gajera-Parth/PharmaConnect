@@ -3,6 +3,20 @@
     margin: 15px
     margin-right: 45px
     justify-content: flex-end
+    position: sticky
+    top: 63px
+    background-color: white
+    z-index: 999
+    padding: 15px
+
+    .header-left
+        flex-basis: 30%
+    
+    .header-right
+        flex-basis: 70%
+        display: flex
+        align-items: center
+        justify-content: right
 
     input
         font-size: 20px
@@ -14,7 +28,6 @@
     display: flex
     margin: auto
     width: 95%
-    height: 550px
     flex-wrap: wrap
     justify-content: space-evenly
     overflow-y: scroll
@@ -41,11 +54,18 @@
         .learn-more
             color: blue
             cursor: pointer
-                
+
+.left
+    flex-basis: 70%
+
+.right
+    flex-basis: 30%
+    display: flex
+    align-items: center
+    justify-content: center
+    flex-direction: column
+
 .buynow
-    position: absolute
-    bottom: 10px
-    right: 10px
     padding: 10px 10px
     border-radius: 5px
     border: none

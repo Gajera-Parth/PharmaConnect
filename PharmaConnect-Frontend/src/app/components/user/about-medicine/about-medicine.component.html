@@ -1,7 +1,12 @@
 <div *ngIf="!buyNowClicked">
     <div class="searchbar">
-        <div *ngIf="filteredData?.length">* indicates prescription required</div>
-        <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearch()">
+        <div class="header-left">
+            <h1 class="mat-h1">Find Medicines</h1>
+        </div>
+        <div class="header-right">
+            <div *ngIf="filteredData?.length">* indicates prescription required</div>
+            <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearch()">
+        </div>
     </div>
 
     <div class="board">
@@ -13,7 +18,7 @@
                 </mat-card-title>
             </mat-card-header> -->
             <mat-card-header>
-                <div>
+                <div class="left">
                     <mat-card-title class="dashboard-card-title">
                         <div class="medicine-name">
                             {{drug.DRUG_NAME}}
@@ -25,13 +30,14 @@
                         <a class="learn-more" (click)="LearnMore(drug)">Learn More</a>
                     </mat-card-subtitle>
                 </div>
-                <div>
+                <div class="right">
+                    Starts from
                     <mat-card-title class="dashboard-card-title">
                         <div class="medicine-price">
-                            ${{drug.UNIT_PRICE}} CAD
+                            ${{drug.UNIT_PRICE}}
                         </div>
                     </mat-card-title>
-                    <button class="buynow" (click)="buy(drug)">Buy Now</button>
+                    <button mat-raised-button color="primary" (click)="buy(drug)">Book Now</button>
                 </div>
             </mat-card-header>
             <mat-card-content class="dashboard-card-content">
