@@ -45,31 +45,31 @@ public class Purchases implements Serializable {
     @Column(name="PURCHASE_ID")
     private Integer purchase_id;
 
-    @Column(name="code")
+    @Column(name="CODE")
     private String drug_code;
 
-    @Column(name="drug_name")
+    @Column(name="DRUG_NAME")
     private String drug_name;
 
-    @Column(name="company_name")
+    @Column(name="COMPANY_NAME")
     private String company_name;
 
-    @Column(name="quantity")
+    @Column(name="QUANTITY")
     private Integer quantity;
 
-    @Column(name="price")
+    @Column(name="PRICE")
     private Float price;
 
-    @Column(name="Total_Amount")
+    @Column(name="TOTAL_AMOUNT")
     private Integer total_amount;
 
-    @Column(name="Store_id")
+    @Column(name="STORE_ID")
     private Integer store_id;
     
-    @Column(name="user_id")
+    @Column(name="USER_ID")
     private Integer user_id;
 
-    @Column(name="purchase_date")
+    @Column(name="PURCHASE_DATE")
     private Date purchase_date;
 
   

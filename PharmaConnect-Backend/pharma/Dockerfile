@@ -6,7 +6,7 @@ WORKDIR /app
 
 RUN pwd
 
-COPY PharmaConnect-Backend/pharma/target/pharma-0.0.1-SNAPSHOT.jar /app/pharmaconnect.jar
+COPY target/pharma-0.0.1-SNAPSHOT.jar /app/pharmaconnect.jar
 
 EXPOSE 8080
 
