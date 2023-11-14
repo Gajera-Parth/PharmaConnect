@@ -3,6 +3,7 @@ import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
 import { BuyDialogComponent } from '../dialog/buy-dialog/buy-dialog.component';
 import { Router } from '@angular/router';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-about-medicine',
@@ -16,10 +17,18 @@ export class AboutMedicineComponent implements OnInit {
   filteredData: any[] = [];
   buyNowClicked = false;
   buy_med: any; 
-  constructor(private InfoDialog: MatDialog, private router: Router) {}
+  constructor(
+    private InfoDialog: MatDialog,
+    private router: Router,
+    private userService: UserService
+  ) {}
 
   ngOnInit(): void {
-      this.filteredData = this.drugs;
+      this.userService.getAllDrugs().subscribe(data => {
+        this.filteredData = data;
+      }, error => {
+        alert("An error occured");
+      })
   }
 
   onSearch() {
