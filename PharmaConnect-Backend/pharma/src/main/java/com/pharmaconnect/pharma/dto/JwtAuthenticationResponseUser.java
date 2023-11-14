@@ -1,5 +1,7 @@
 package com.pharmaconnect.pharma.dto;
 
+import org.springframework.http.HttpStatus;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -9,8 +11,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class JwtAuthenticationResponse {
+public class JwtAuthenticationResponseUser {
+  String errorMessage;
   String token;
-  Long storeId;
   String emailId;
 }

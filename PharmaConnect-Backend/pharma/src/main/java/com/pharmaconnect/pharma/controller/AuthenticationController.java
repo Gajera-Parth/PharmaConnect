@@ -1,9 +1,14 @@
 package com.pharmaconnect.pharma.controller;
 
 
+import java.util.Optional;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.pharmaconnect.pharma.dto.JwtAuthenticationResponse;
+
+import com.pharmaconnect.pharma.dto.JwtAuthenticationResponseStore;
+import com.pharmaconnect.pharma.dto.JwtAuthenticationResponseUser;
 import com.pharmaconnect.pharma.dto.SignInStoreRequest;
 import com.pharmaconnect.pharma.dto.SignInUserRequest;
 import com.pharmaconnect.pharma.dto.SignUpStoreRequest;
@@ -20,22 +25,23 @@ public class AuthenticationController {
     private final AuthenticationService authenticationService;
 
     @PostMapping("/signup/user")
-    public JwtAuthenticationResponse signUpUser(@RequestBody SignUpUserRequest request) {
-        return authenticationService.signUpUser(request);
+    public ResponseEntity<JwtAuthenticationResponseUser> signUpUser(@RequestBody SignUpUserRequest request) {
+        ResponseEntity<JwtAuthenticationResponseUser> jwtAuthenticationResponseUser=authenticationService.signUpUser(request);
+        return jwtAuthenticationResponseUser;
     }
 
     @PostMapping("/signin/user")
-    public JwtAuthenticationResponse signInUser(@RequestBody SignInUserRequest request) {
+    public JwtAuthenticationResponseUser signInUser(@RequestBody SignInUserRequest request) {
         return authenticationService.signInUser(request);
     }
 
     @PostMapping("/signup/store")
-    public JwtAuthenticationResponse signUpStore(@RequestBody SignUpStoreRequest request) {
+    public JwtAuthenticationResponseStore signUpStore(@RequestBody SignUpStoreRequest request) {
         return authenticationService.signUpStore(request);
     }
 
     @PostMapping("/signin/store")
-    public JwtAuthenticationResponse signInStore(@RequestBody SignInStoreRequest request) {
+    public JwtAuthenticationResponseStore signInStore(@RequestBody SignInStoreRequest request) {
         return authenticationService.signInStore(request);
     }
 

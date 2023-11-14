@@ -32,45 +32,42 @@ public class Store implements UserDetails {
     
 
      private static final long serialVersionUID = 1L;
-     //private static String ROLE=null;
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="store_id")
+    @Column(name="STORE_ID")
     private Long storeId;  
 
-    @Column(name="store_name", nullable = false)
+    @Column(name="STORE_NAME", nullable = false)
     private String store_name;
 
-    @Column(name="email",nullable = false, unique = true)
+    @Column(name="EMAIL_ID",nullable = false, unique = true)
     private String email;
 
-    @Column(name="password",nullable = false)
+    @Column(name="PASSWORD",nullable = false)
     private String password;
 
-   @Column(name="manager_name",nullable = false)
+   @Column(name="MANAGER_NAME",nullable = false)
     private String manager_name;
 
-    @Column(name="phone",nullable = false)
+    @Column(name="PHONE",nullable = false)
     private String phone;
 
-    @Column(name="address",nullable = false)
+    @Column(name="ADDRESS",nullable = false)
     private String address;
 
-    @Column(name="zipcode",nullable = false)
+    @Column(name="ZIPCODE",nullable = false)
     private String zipcode;
 
-    @Column(name="registration_number",nullable = false)
+    @Column(name="REGISTRATION_NUMBER",nullable = false)
     private String registration_number;
 
-    @Column(name="createdAt",nullable = false)
+    @Column(name="CREATED_AT",nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(name="updatedAt",nullable = false)
+    @Column(name="UPDATED_AT",nullable = false)
     private LocalDateTime updatedAt;
-
-
-
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
