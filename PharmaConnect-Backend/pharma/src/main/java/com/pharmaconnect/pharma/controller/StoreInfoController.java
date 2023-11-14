@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pharmaconnect.pharma.entity.Drugs;
+import com.pharmaconnect.pharma.entity.StoreDetailsForSpecificDrug;
 import com.pharmaconnect.pharma.entity.Store;
 
 @RestController
@@ -27,7 +28,7 @@ public interface StoreInfoController {
     public List<Drugs> findStoreSpecificDrugDetails(@PathVariable Long storeId);
 
     @GetMapping(path="/availableStoresFor/{drugId}")
-    public List<Store> findDrugsSpecificStores(@PathVariable Long storeId);
+    public List<StoreDetailsForSpecificDrug> findDrugsSpecificStores(@PathVariable Long storeId);
   
 }
 

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pharmaconnect.pharma.controller.StoreInfoController;
 import com.pharmaconnect.pharma.entity.Drugs;
 import com.pharmaconnect.pharma.entity.Store;
+import com.pharmaconnect.pharma.entity.StoreDetailsForSpecificDrug;
 
 import java.util.List;
 import java.util.Optional;
@@ -38,7 +39,7 @@ public class StoreInfoControllerImpl implements StoreInfoController{
 
 
    @Override
-   public List<Store> findDrugsSpecificStores(Long drugId) {
+   public List<StoreDetailsForSpecificDrug> findDrugsSpecificStores(Long drugId) {
      return storeInfoService.findDrugsSpecificStores(drugId);
    } 
    

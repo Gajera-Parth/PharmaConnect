@@ -69,6 +69,9 @@ public class Store implements UserDetails {
     @Column(name="UPDATED_AT",nullable = false)
     private LocalDateTime updatedAt;
 
+    //  @Column(name="WORKING_HOURS",nullable = false)
+    // private LocalDateTime updatedAt;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         com.pharmaconnect.pharma.entity.User.ROLE="ROLE_ADMIN";
