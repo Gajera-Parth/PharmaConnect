@@ -61,4 +61,7 @@ public class Drugs implements Serializable {
     @Column(name="PRESCRIPTION")
     private Boolean prescription;
 
+    @Column(name="DESCRIPTION")
+    private String description;
+
 }
