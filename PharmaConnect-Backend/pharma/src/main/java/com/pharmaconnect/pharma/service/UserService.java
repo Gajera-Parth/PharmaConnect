@@ -1,14 +1,18 @@
 package com.pharmaconnect.pharma.service;
 
+import java.sql.Date;
 import java.time.LocalDateTime;
-import java.util.Collection;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.kafka.KafkaProperties.Admin;
-import org.springframework.security.core.GrantedAuthority;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.pharmaconnect.pharma.dao.UserDao;
@@ -18,35 +22,72 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class UserService implements UserDetailsService{
-    
-  
+public class UserService implements UserDetailsService {
+
     private final UserDao userRepository;
-
-    // public UserDetailsService userDetailsService() {
-    //   return new UserDetailsService() {
-    //         @Override
-    //         public UserDetails loadUserByUsername(String username) {
-                
-    //         }
-    //     };
-    // }
-
+    private final PasswordEncoder passwordEncoder;
 
     public User save(User newUser) {
-        if (newUser.getId() == null) {
-        newUser.setCreatedAt(LocalDateTime.now());
+        if (newUser.getUserId() == null) {
+            newUser.setCreatedAt(LocalDateTime.now());
         }
 
         newUser.setUpdatedAt(LocalDateTime.now());
         return userRepository.save(newUser);
-  }
-
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByEmail(username)
-                        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    }
+
+    public ResponseEntity<String> updateUserProfile(Map<String, String> requestMap) {
+
+        if (validateUserDetails(requestMap)) {
+            Optional<User> optional = userRepository.findByEmail(requestMap.get("email"));
+    
+            if (optional.isPresent()) {
+                User user = optional.get();
+                user.setAddress(requestMap.get("address"));
+                user.setDate_Of_Birth(Date.valueOf(requestMap.get("date_Of_Birth")));
+                user.setName(requestMap.get("name"));
+                user.setEmail(requestMap.get("email"));
+                user.setPassword(passwordEncoder.encode(requestMap.get("password")));
+                user.setPhone(requestMap.get("phone"));
+    
+                // Parse updatedAt and createdAt using DateTimeFormatter.ISO_LOCAL_DATE_TIME
+                try {
+                    LocalDateTime updatedDateTime = LocalDateTime.parse(requestMap.get("updatedAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+                    LocalDateTime createdDateTime = LocalDateTime.parse(requestMap.get("createdAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+    
+                    user.setUpdatedAt(updatedDateTime);
+                    user.setCreatedAt(createdDateTime);
+                } catch (DateTimeParseException e) {
+                    return new ResponseEntity<>("{\"message\":\"Invalid date format.\"}", HttpStatus.BAD_REQUEST);
+                }
+    
+                user.setZipcode(requestMap.get("zipcode"));
+                userRepository.save(user);
+    
+                return new ResponseEntity<>("{\"message\":\"User Details Updated Successfully\"}", HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>("{\"message\":\"User not found in the database.\"}", HttpStatus.BAD_REQUEST);
+            }
+        } else {
+            return new ResponseEntity<>("{\"message\":\"Invalid Data.\"}", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    private boolean validateUserDetails(Map<String, String> requestMap) {
+        if (requestMap.containsKey("address") && requestMap.containsKey("date_Of_Birth")
+                && requestMap.containsKey("email") && requestMap.containsKey("name")
+                && requestMap.containsKey("password") && requestMap.containsKey("phone")
+                && requestMap.containsKey("zipcode")) {
+
+            return true;
+        }
+        return false;
     }
 
 }
