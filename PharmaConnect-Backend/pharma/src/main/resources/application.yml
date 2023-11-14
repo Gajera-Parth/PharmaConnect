@@ -10,6 +10,8 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
     hibernate:
       ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 
 logging:
   level:
@@ -24,3 +26,18 @@ token:
   expirationms: 3600000
   secret:
     key: 48a868a4042f634ac04a117f00a87202131dd7c46c4b32c4acb3edc5e15f4511
+
+
+mail:
+    host: smtp.gmail.com
+    port: 587
+    username: unnatikapadia97@gmail.com
+    password: goom nhif pqsl zfel
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+      
