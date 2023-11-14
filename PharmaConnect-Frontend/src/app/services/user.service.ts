@@ -22,4 +22,8 @@ export class UserService {
   getAllDrugs(): Observable<any> {
     return this.http.get<any>(`http://localhost:8080/store/drug/getAllDrugs`);
   }
+
+  getStoresForMedicines(drugId: number): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/store/availableStoresFor/${drugId}`);
+  }
 }
