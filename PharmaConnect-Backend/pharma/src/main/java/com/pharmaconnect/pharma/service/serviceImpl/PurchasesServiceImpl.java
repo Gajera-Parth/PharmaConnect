@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.serviceImpl;
+package com.pharmaconnect.pharma.service.serviceImpl;
 
 import java.util.List;
 
@@ -16,13 +16,12 @@ public class PurchasesServiceImpl implements PurchaseService{
     @Autowired
     PurchasesDao purchasesDao;
 
-    //  return drugsDao.findAll();
+
     @Override
-    public List<Purchases> getAllPurchases() {
+    public List<Purchases> getStorePurchases(int store_id) {
+        try {
 
-       try {
-
-        return purchasesDao.findAll();
+        return purchasesDao.findByStore(store_id);
 
        } catch (Exception e) {
        

@@ -3,34 +3,57 @@ package com.pharmaconnect.pharma.controller.controllerImpl;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.pharmaconnect.pharma.controller.UserController;
 import com.pharmaconnect.pharma.dao.UserDao;
-import com.pharmaconnect.pharma.entity.User;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.pharmaconnect.pharma.service.UserService;
 
 @RestController
-public class UserControllerImpl implements UserController{
+public class UserControllerImpl implements UserController {
 
+   @Autowired
+   UserService userService;
 
-    @Autowired
-    UserService userService;
+   @Autowired
+   private UserDao userRepository;
 
-    @Autowired
-    private  UserDao userRepository;
-
-    @Override
-    public User findUserByEmail(Map<String, String> requestMap) {
-      try{
-         var user= userRepository.findByEmail(requestMap.get("emailID"));
-         if(user.isPresent()){
-            return user.get();
+   @Override
+   public ResponseEntity<String> findUserByEmail(Map<String, String> requestMap) {
+      try {
+         
+         var user = userRepository.findByEmail(requestMap.get("emailID"));
+         if (user.isPresent()) {
+            ObjectMapper objectMapper = new ObjectMapper();
+            objectMapper.registerModule(new JavaTimeModule());
+            String userJson = objectMapper.writeValueAsString(user.get());
+            return new ResponseEntity<String>("{\"message\":\"" + "Success:\n" +userJson+ "\"}",
+            HttpStatus.OK);
+         }else{
+            return new ResponseEntity<String>("{\"message\":\"" + "User not found" + "\"}",
+            HttpStatus.INTERNAL_SERVER_ERROR);
          }
-      } catch(Exception e){
+      } catch (JsonProcessingException e) {
+         // Handle the exception appropriately
+         return new ResponseEntity<String>("{\"message\":\"Error converting to JSON\"}", HttpStatus.INTERNAL_SERVER_ERROR);
+     }
+      
+   }
+
+   @Override
+   public ResponseEntity<String> updateUserProfile(Map<String, String> requestMap) {
+      try {
+         return userService.updateUserProfile(requestMap);
+      } catch (Exception e) {
          e.printStackTrace();
-      }    
-       return null;
-    }
-    
+      }
+      return new ResponseEntity<String>("{\"message\":\"" + "Something went wrong" + "\"}",
+            HttpStatus.INTERNAL_SERVER_ERROR);
+   }
+
 }

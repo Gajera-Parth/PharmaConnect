@@ -53,7 +53,7 @@ export class ProductsComponent implements OnInit {
                 drug_name: this.drugsData.filter(x => x.code === res.data.code)[0].drug_name,
                 code: res.data.code,
                 quantity: res.data.quantity,
-                unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,
+                unit_price: res.data.unit_price,
                 company_name: this.drugsData.filter(x => x.code === res.data.code)[0].company_name,
                 production_date: this.drugsData.filter(x => x.code === res.data.code)[0].production_date,
                 expiration_date: this.drugsData.filter(x => x.code === res.data.code)[0].expiration_date,
@@ -65,7 +65,7 @@ export class ProductsComponent implements OnInit {
               const insertData = {
                 drug_id: res.data.drug_id,
                 store_id: storeId,
-                unit_price: this.drugsData.filter(x => x.code === res.data.code)[0].unit_price,      
+                unit_price: res.data.unit_price,      
                 quantity: res.data.quantity,
                 code: res.data.code
               };
@@ -98,7 +98,7 @@ export class ProductsComponent implements OnInit {
               this.storeDrugs = this.storeDrugs.map(x=> {
                 if(x.code === res.data.code) {
                   updateItem = {
-                    drug_id: x.drug_id,
+                    drug_id: x.drugId,
                     company_name: x.company_name,
                     expiration_date: x.expiration_date,
                     unit_price: x.unit_price,

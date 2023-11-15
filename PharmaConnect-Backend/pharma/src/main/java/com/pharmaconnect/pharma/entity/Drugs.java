@@ -9,7 +9,6 @@ import org.hibernate.annotations.DynamicUpdate;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import jakarta.annotation.sql.DataSourceDefinition;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -61,5 +60,8 @@ public class Drugs implements Serializable {
 
     @Column(name="PRESCRIPTION")
     private Boolean prescription;
+
+    @Column(name="DESCRIPTION")
+    private String description;
 
 }
