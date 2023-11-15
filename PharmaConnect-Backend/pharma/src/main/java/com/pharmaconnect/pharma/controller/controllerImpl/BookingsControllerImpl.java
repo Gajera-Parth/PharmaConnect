@@ -16,19 +16,6 @@ public class BookingsControllerImpl implements BookingsController{
     BookingService bookingservice;
 
     @Override
-    public List<Bookings> getAllBookings() {
-        
-        try {
-            return bookingservice.getAllBookings();
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        
-        return null;
-    }
-
-    @Override
     public Bookings addBookings(Bookings bookings) {
                try {
             return bookingservice.addBookings(bookings);
