@@ -32,7 +32,7 @@ public class UserControllerImpl implements UserController {
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
             String userJson = objectMapper.writeValueAsString(user.get());
-            return new ResponseEntity<String>("{\"message\":\"" + "Success:\n" +userJson+ "\"}",
+            return new ResponseEntity<String>("{\"message\":" + "\"Success\", \"data\":" +userJson+ "}",
             HttpStatus.OK);
          }else{
             return new ResponseEntity<String>("{\"message\":\"" + "User not found" + "\"}",

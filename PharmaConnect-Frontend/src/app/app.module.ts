@@ -54,6 +54,7 @@ import { MedDialogComponent } from './components/user/dialog/med-dialog/med-dial
 import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
 import { BuyDialogComponent } from './components/user/dialog/buy-dialog/buy-dialog.component';
 import { DonatebloodDialogComponent } from './components/user/dialog/donateblood-dialog/donateblood-dialog.component';
+import { UserProfileComponent } from './components/user/profile/profile.component';
 
 @NgModule({
     declarations: [
@@ -79,6 +80,7 @@ import { DonatebloodDialogComponent } from './components/user/dialog/donateblood
         OrdersComponent,
         PaginatedTableOrdersComponent,
         ProfileComponent,
+        UserProfileComponent,
         MedDialogComponent,
         BloodDonationComponent,
         BuyDialogComponent,

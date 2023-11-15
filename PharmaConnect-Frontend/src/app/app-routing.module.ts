@@ -13,6 +13,7 @@ import { OrdersComponent } from './components/agent/dashboard/orders/orders.comp
 import { ProfileComponent } from './components/agent/profile/profile.component';
 import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
 import { FindStoresComponent } from './components/user/find-stores/find-stores.component';
+import { UserProfileComponent } from './components/user/profile/profile.component';
 
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
@@ -29,7 +30,8 @@ const routes: Routes = [
     {path: 'previous-orders', component: PreviousOrdersComponent},
     {path: 'about-medicine', component: AboutMedicineComponent},
     {path: 'blood-donation', component: BloodDonationComponent},
-    {path: 'findstores', component: FindStoresComponent}
+    {path: 'findstores', component: FindStoresComponent},
+    {path: 'profile', component: UserProfileComponent}
   ]}
 ];
 
