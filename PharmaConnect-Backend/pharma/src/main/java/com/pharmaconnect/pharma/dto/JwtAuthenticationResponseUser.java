@@ -15,4 +15,5 @@ public class JwtAuthenticationResponseUser {
   String errorMessage;
   String token;
   String emailId;
+  Long userId;
 }
