@@ -33,11 +33,11 @@ public class EmailServiceImpl implements EmailService {
         String template = readHtmlTemplate("email-template.html");
 
         // Replace placeholders with actual data
-        String emailBody = template.replace("[Name]", details.getName())
+        String emailBody = template.replace("[FirstName]", details.getFirstName())
+                                    .replace("[LastName]", details.getLastName())
                                    .replace("[Address]", details.getAddress())
-                                   .replace("[Gender]", details.getGender())
-                                   .replace("[DateOfBirth]", details.getDateOfBirth())
-                                   .replace("[Gender]", details.getGender())
+                                   .replace("[Email]", details.getEmail())
+                                   .replace("[BloodGroup]", details.getBloodGroup())
                                    .replace("[Phone]", details.getPhone())
                                    .replace("[Age]", details.getAge())
                                    .replace("[PreviouslyDonated]", details.getDonatedPreviously().toString());

@@ -16,12 +16,12 @@ public class EmailDetails {
     private String recipient;
     private String msgBody;
     private String subject;
-    private String attachment;
-    private String name;
+    private String firstName;
+    private String lastName;
     private String address;
-    private String dateOfBirth;
-    private String gender;
+    private String bloodGroup;
     private String phone;
     private String age;
+    private String email;
     private Boolean donatedPreviously;
 }
