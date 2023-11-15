@@ -25,7 +25,7 @@ public class BookingsServiceImpl implements BookingService{
             return bookingsdao.save(bookings);
 
         } catch (Exception e) {
-            e.printStackTrace();s
+            e.printStackTrace();
         }
         return null;
 
