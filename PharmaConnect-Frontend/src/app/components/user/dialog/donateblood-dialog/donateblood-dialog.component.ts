@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-donateblood-dialog',
@@ -8,6 +9,10 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 })
 export class DonatebloodDialogComponent {
 
+  constructor(
+    private userService: UserService
+  ) {}
+  checked = false;
   bloodgroups  = ['O-','O+','A-','A+','B-','B+','AB-','AB+'];
 
   DonateBloodForm = new FormGroup({
@@ -20,4 +25,25 @@ export class DonatebloodDialogComponent {
     bloodgroup: new FormControl('',Validators.required),
     hasDonated: new FormControl('',Validators.required)
   });
+
+  onDonationFormSubmit() {
+    const request = {
+      "recipient": this.DonateBloodForm.get('email')?.value,
+      "msgBody": "Here are your registartion details",
+      "subject":"Blood Donation Registration Confirmation",
+      "firstName": this.DonateBloodForm.get('firstName')?.value,
+      "lastname": this.DonateBloodForm.get('lastName')?.value,
+      "address": this.DonateBloodForm.get('address')?.value,
+      "phone": this.DonateBloodForm.get('phone')?.value,
+      "age": this.DonateBloodForm.get('age')?.value,
+      "bloodGroup": this.DonateBloodForm.get('bloodGroup')?.value,
+      "email": this.DonateBloodForm.get('email')?.value,
+      "donatedPreviously": this.DonateBloodForm.get('hasDonated')?.value
+    };
+    this.userService.sendBloodDonationEmail(request).subscribe(response => {
+      alert("You have been successfully registered for the Blood Donation drive.");
+    }, error => {
+      alert("An error occured");
+    });
+  }
 }

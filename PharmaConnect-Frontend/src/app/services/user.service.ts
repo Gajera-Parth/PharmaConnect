@@ -26,4 +26,8 @@ export class UserService {
   getStoresForMedicines(drugId: number): Observable<any> {
     return this.http.get<any>(`http://localhost:8080/store/availableStoresFor/${drugId}`);
   }
+
+  sendBloodDonationEmail(data: any): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/user/sendMail`, data);
+  }
 }

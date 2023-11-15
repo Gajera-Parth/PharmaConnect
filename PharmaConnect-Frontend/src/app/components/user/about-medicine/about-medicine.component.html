@@ -11,22 +11,16 @@
 
     <div class="board">
         <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
-            <!-- <mat-card-header>
-                <mat-card-title class="dashboard-card-title">
-                    <h3>{{drug.DRUG_NAME}}</h3>
-                    <span *ngIf="drug.PRESCRIPTION==1">*</span>
-                </mat-card-title>
-            </mat-card-header> -->
             <mat-card-header>
                 <div class="left">
                     <mat-card-title class="dashboard-card-title">
                         <div class="medicine-name">
-                            {{drug.DRUG_NAME}}
-                            <span *ngIf="drug.PRESCRIPTION==1">*</span>
+                            {{drug.drug_name}}
+                            <span *ngIf="drug.prescription==1">*</span>
                         </div>
                     </mat-card-title>
                     <mat-card-subtitle>
-                        <div>{{drug.COMPANY_NAME}}</div>
+                        <div>{{drug.company_name}}</div>
                         <a class="learn-more" (click)="LearnMore(drug)">Learn More</a>
                     </mat-card-subtitle>
                 </div>
@@ -34,10 +28,10 @@
                     Starts from
                     <mat-card-title class="dashboard-card-title">
                         <div class="medicine-price">
-                            ${{drug.UNIT_PRICE}}
+                            ${{drug.unit_price}}
                         </div>
                     </mat-card-title>
-                    <button mat-raised-button color="primary" (click)="buy(drug)">Book Now</button>
+                    <button mat-raised-button color="primary" (click)="findStoresForDrugs(drug)">Find Store</button>
                 </div>
             </mat-card-header>
             <mat-card-content class="dashboard-card-content">
@@ -48,18 +42,82 @@
 
 <div *ngIf="buyNowClicked" class="checkout">
     <div class="path">
-        <h2><mat-icon (click)="med_list()">keyboard_arrow_left</mat-icon><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{buy_med.DRUG_NAME}}</span></h2><hr/>
+        <h1><mat-icon style="font-size: 32px;" (click)="med_list()">keyboard_arrow_left</mat-icon><span style="margin-left: 25px;">{{buy_med.drug_name}}</span></h1>
+        <h4 style="color: gray; margin-left: 25px;"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{buy_med.company_name}}</span></h4>
+        <hr/>
     </div>
-    <div class="board-med">
-        <mat-card *ngFor="let drug of filteredData" class="dashboard-card">
+    <h1 class="mat-h1">Available at</h1>
+    <div class="board">
+        <mat-card *ngFor="let store of filteredStores" class="dashboard-card">
             <mat-card-header>
-                <mat-card-title class="dashboard-card-title">
-                    AAA
-                </mat-card-title>
+                <div class="left">
+                    <mat-card-title class="dashboard-card-title">
+                        <div class="medicine-name">
+                            {{store.store_name}}
+                        </div>
+                    </mat-card-title>
+                    <mat-card-subtitle>
+                        <div>{{store.address}}, {{store.zipcode}}</div>
+                    </mat-card-subtitle>
+                </div>
+                <div class="right">
+                    <mat-card-title class="dashboard-card-title">
+                        <div class="medicine-price-zoomed">
+                            ${{store.unit_price}}
+                        </div>
+                    </mat-card-title>
+                    <div *ngIf="store.quantity >= 10">
+                        {{store.quantity}} units left
+                    </div>
+                    <div *ngIf="store.quantity >= 5 && store.quantity < 10" style="color: #ffb302; margin-top: 5px;">
+                        {{store.quantity}} units left
+                    </div>
+                    <div *ngIf="store.quantity >= 0 && store.quantity < 5" style="color: red; margin-top: 5px;">
+                        {{store.quantity}} units left
+                    </div>
+                </div>
             </mat-card-header>
-            <hr>
-            <mat-card-content class="dashboard-card-content">BBB
+            <mat-card-content class="dashboard-card-content">
+                <hr/>
+                <div class="store-section">
+                    <mat-icon aria-hidden="false" aria-label="Manager icon" fontIcon="manager"></mat-icon>
+                    <p>{{store.manager_name}}</p>
+                </div>
+                <div class="store-section">
+                    <mat-icon aria-hidden="false" aria-label="Email icon" fontIcon="email"></mat-icon>
+                    <p>{{store.email}}</p>
+                </div>
+                <div class="store-section">
+                    <mat-icon aria-hidden="false" aria-label="Phone icon" fontIcon="phone"></mat-icon>
+                    <p>{{store.phone}}</p>
+                </div>
+                <hr/>
+                <div class="store-section" style="align-items: center;">
+                    <div>
+                        <mat-label>Quantity</mat-label>
+                        <input type="number" matInput class="input-box-margins" style="width: 5em;" [(ngModel)]="quantity">
+                    </div>
+                    <div>
+                        <mat-label>Pickup Time</mat-label>
+                        <input type="datetime-local" matInput class="input-box-margins" style="width: 10em;" [min]="minCollectionTime" [max]="maxCollectionTime" [(ngModel)]="reservedUntil">
+                    </div>
+                    <button mat-raised-button color="primary" (click)="reserveDrug(store)">Reserve</button>
+                </div>
             </mat-card-content>
         </mat-card>
     </div>
+    <!-- <div class="board-med">
+        
+        <mat-card *ngFor="let store of filteredStores" class="dashboard-card">
+            <mat-card-header>
+                <mat-card-title class="dashboard-card-title">
+                    {{store.store_name}}
+                </mat-card-title>
+            </mat-card-header>
+            <hr>
+            <mat-card-content class="dashboard-card-content">
+                ${{store.unit_price}}
+            </mat-card-content>
+        </mat-card>
+    </div> -->
 </div>

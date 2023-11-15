@@ -1,31 +1,33 @@
 <form [formGroup]="DonateBloodForm">
     <label for="first-name">First Name: </label>
-    <input id="first-name" type="text" formControlName="firstName">
+    <input matInput id="first-name" type="text" formControlName="firstName">
   
     <label for="last-name">Last Name: </label>
-    <input id="last-name" type="text" formControlName="lastName">
+    <input matInput id="last-name" type="text" formControlName="lastName">
 
     <label for="address">Address: </label>
-    <input id="address" type="text" formControlName="address">
+    <input matInput id="address" type="text" formControlName="address">
 
     <label for="age">Age: </label>
-    <input id="age" type="number" formControlName="age">
+    <input matInput id="age" type="number" formControlName="age">
 
     <label for="email">Email: </label>
-    <input id="email" type="email" formControlName="email">
+    <input matInput id="email" type="email" formControlName="email">
 
     <label for="phone">Phone: </label>
-    <input id="phone" type="phone" formControlName="phone">
+    <input matInput id="phone" type="phone" formControlName="phone">
 
     <label for="bloodgroup">Blood Group: </label>
     <select id="bloodgroup" formControlName="bloodgroup">
-        <option *ngFor="let c of bloodgroups" [ngValue]="c">{{ c }}</option>
+        <option *ngFor="let bloodgroup of bloodgroups" [ngValue]="bloodgroup">{{ bloodgroup }}</option>
     </select>
   
-    <label>Have you donated blood before?</label>
-    
-    <input type="radio" value="Yes" formControlName="hasDonated">
-        <span>Yes</span>
-    <input type="radio" value="No" formControlName="hasDonated">
-        <span>No</span>
+    <label for="hasDonated">Have you donated blood before?</label>
+    <mat-slide-toggle
+          color="primary"
+          [checked]="checked"
+          formControlName="hasDonated">
+    </mat-slide-toggle>
+
+    <button mat-raised-button color="primary" (click)="onDonationFormSubmit()">Submit</button>
 </form>

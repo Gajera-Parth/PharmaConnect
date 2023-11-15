@@ -35,6 +35,7 @@ import { UpdateMedComponent } from './components/agent/products/dialog/update-me
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { UserComponent } from './components/user/user.component';
 import { PreviousOrdersComponent } from './components/user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './components/user/user-dashboard/user-dashboard.component';
@@ -115,6 +116,7 @@ import { DonatebloodDialogComponent } from './components/user/dialog/donateblood
         MatPaginatorModule,
         MatFormFieldModule,
         MatSortModule,
+        MatSlideToggleModule,
         MatRadioModule,
         MatProgressSpinnerModule
     ]
