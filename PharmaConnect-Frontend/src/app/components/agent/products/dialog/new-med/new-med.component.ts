@@ -17,7 +17,8 @@ export class NewMedComponent {
       drug_id: new FormControl(''),
       code: new FormControl(''),
       medicineName: new FormControl(''),
-      quantity: new FormControl(0)
+      quantity: new FormControl(0),
+      unit_price: new FormControl(0)
     });
   }
 

@@ -11,8 +11,8 @@ import { MatTableDataSource } from '@angular/material/table';
   templateUrl: 'paginated-table.component.html'
 })
 export class PaginatedTableOrdersComponent implements AfterViewInit {
-  @Input() displayedColumns: string[] = ['purchase_id', 'drug_name', 'purchase_date', 'quantity', 'totalBill'];
-  @Input() columnNames: string[] = ['Order ID', 'Drug Name', 'Date of Order', 'Quantity', 'Total Bill'];
+  @Input() displayedColumns: string[] = ['purchase_id', 'drug_name', 'purchase_date', 'price', 'quantity', 'totalBill'];
+  @Input() columnNames: string[] = ['Order ID', 'Drug Name', 'Date of Purchase', 'Price', 'Quantity', 'Total Bill'];
   @Input() data: any[] = [];
   dataSource: MatTableDataSource<any>;
 
