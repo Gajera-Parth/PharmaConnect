@@ -15,7 +15,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
-import {MatRadioModule} from '@angular/material/radio';
 import { MatListModule } from '@angular/material/list';
 import { MatTableModule, MatTableDataSource } from  '@angular/material/table';
 import { DashboardComponent } from './components/agent/dashboard/dashboard.component';
@@ -23,6 +22,7 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { MatCardModule } from '@angular/material/card';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CardComponent } from './components/agent/dashboard/card/card.component';
 import { AnnualSaleChartComponent } from './components/agent/dashboard/charts/annual-sale-chart/annual-sale-chart.component';
@@ -33,8 +33,9 @@ import { NewMedComponent } from './components/agent/products/dialog/new-med/new-
 import { DeleteMedComponent } from './components/agent/products/dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './components/agent/products/dialog/update-med/update-med.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
-import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { UserComponent } from './components/user/user.component';
 import { PreviousOrdersComponent } from './components/user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './components/user/user-dashboard/user-dashboard.component';
@@ -44,10 +45,15 @@ import { OrdersComponent } from './components/agent/dashboard/orders/orders.comp
 import { PaginatedTableOrdersComponent } from './components/common-components/paginated-table copy/paginated-table.component';
 import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
-import {MatSelectModule} from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ProfileComponent } from './components/agent/profile/profile.component';
 import { FindStoresComponent } from './components/user/find-stores/find-stores.component';
 import { StoreListItemComponent } from './components/user/find-stores/store-list-item/store-list-item.component';
+import { MedDialogComponent } from './components/user/dialog/med-dialog/med-dialog.component';
+import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
+import { BuyDialogComponent } from './components/user/dialog/buy-dialog/buy-dialog.component';
+import { DonatebloodDialogComponent } from './components/user/dialog/donateblood-dialog/donateblood-dialog.component';
 
 @NgModule({
     declarations: [
@@ -73,11 +79,14 @@ import { StoreListItemComponent } from './components/user/find-stores/store-list
         OrdersComponent,
         PaginatedTableOrdersComponent,
         ProfileComponent,
+        MedDialogComponent,
+        BloodDonationComponent,
+        BuyDialogComponent,
+        DonatebloodDialogComponent,
         FindStoresComponent,
         StoreListItemComponent
     ],
-    providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }
-    ],
+    providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }],
     bootstrap: [AppComponent],
     imports: [
         BrowserModule,
@@ -103,9 +112,12 @@ import { StoreListItemComponent } from './components/user/find-stores/store-list
         MatDialogModule,
         MatExpansionModule,
         MatTableModule,
+        MatProgressBarModule,
         MatPaginatorModule,
         MatFormFieldModule,
         MatSortModule,
+        MatSlideToggleModule,
+        MatRadioModule,
         MatProgressSpinnerModule
     ]
 })

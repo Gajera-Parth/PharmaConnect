@@ -17,8 +17,8 @@ export class StoreService {
     return this.http.get<any>(`http://localhost:8080/store/availableDrugsFor/${storeId}`);
   }
 
-  getAllPurchases(): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/purchases/getAllPurchases`);
+  getStorePurchases(storeId: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/purchases/getStorePurchases/${storeId}`);
   }
 
   addDrug(data: any): Observable<any> {
