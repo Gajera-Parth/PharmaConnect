@@ -78,7 +78,7 @@ public class StoreInfoServiceImpl implements StoreInfoService {
                 Float unit_price=storeDrugPrice.getUnit_price();
                 Integer quantity=storeDrugPrice.getQuantity();
                 store=storeDao.findByStoreId(storeId.longValue());
-                storeDetailsForSpecificDrug.add(new StoreDetailsForSpecificDrug(quantity, storeId,store.getStore_name(),store.getEmail(),store.getRegistration_number() ,unit_price, quantity, store.getManager_name(), store.getPhone(), store.getAddress(), store.getZipcode()));    
+                storeDetailsForSpecificDrug.add(new StoreDetailsForSpecificDrug(storeDrugPrice.getStoreDrugPriceId().getDrugId().longValue(), storeId,store.getStore_name(),store.getEmail(),store.getRegistration_number() ,unit_price, quantity, store.getManager_name(), store.getPhone(), store.getAddress(), store.getZipcode()));    
                 
             }
         }
