@@ -17,4 +17,6 @@ public interface DrugServcie {
 
     public ResponseEntity<String> deleteStoreDrugPriceId(int drugId, int storeId);
 
+   // public Drugs findById(int drugId);
+
 }

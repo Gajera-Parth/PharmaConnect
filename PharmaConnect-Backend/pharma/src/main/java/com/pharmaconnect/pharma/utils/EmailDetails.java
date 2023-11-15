@@ -16,7 +16,6 @@ public class EmailDetails {
     private String recipient;
     private String msgBody;
     private String subject;
-    private String attachment;
     private String firstName;
     private String lastName;
     private String address;

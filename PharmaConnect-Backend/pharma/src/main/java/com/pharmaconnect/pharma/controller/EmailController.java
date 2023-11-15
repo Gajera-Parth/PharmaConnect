@@ -20,9 +20,7 @@ public class EmailController {
     public String
     sendMail(@RequestBody EmailDetails details)
     {
-        String status
-            = emailService.sendHtmlMail(details);
- 
+        String status= emailService.sendHtmlMail(details);
         return status;
     }
  

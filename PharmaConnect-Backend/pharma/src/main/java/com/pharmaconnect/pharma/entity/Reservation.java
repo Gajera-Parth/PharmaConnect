@@ -1,0 +1,52 @@
+package com.pharmaconnect.pharma.entity;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@ToString
+@Builder
+@Table(name = "RESERVATION")
+public class Reservation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "RESERVATION_ID")
+    private Integer reservationId;
+
+    @Column(name = "STORE_ID")
+    private Long storeId;
+
+    @Column(name = "DRUG_ID")
+    private Integer drugId;
+
+    @Column(name = "USER_EMAIL")
+    private String userEmail;
+
+    @Column(name = "STATUS")
+    private String status; // Hold, purchased, release
+
+    @Column(name = "LOCK_ACQUIRED_TIME")
+    private LocalDateTime lockAcquiredTime;
+
+    @Column(name = "LOCK_RELEASE_TIME")
+    private LocalDateTime releaseTime;
+
+    @Column(name = "QUANTITY_NEEDED")
+    private Integer quantityNeeded;
+
+
+}
