@@ -9,13 +9,14 @@ import java.util.List;
 //import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping(path = "/purchases")
 @CrossOrigin(origins = "*")
 public interface PurchaseController {
 
-    @GetMapping(path="/getAllPurchases")
-    public List<Purchases> getAllPurchases();
+    @GetMapping(path="/getStorePurchases/{store_id}")
+    public List<Purchases> getStorePurchases(@PathVariable int store_id);
     
 }
