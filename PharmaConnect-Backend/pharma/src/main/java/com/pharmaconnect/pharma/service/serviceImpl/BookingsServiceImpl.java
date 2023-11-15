@@ -17,18 +17,6 @@ public class BookingsServiceImpl implements BookingService{
     BookingsDao bookingsdao;
 
     @Override
-    public List<Bookings> getAllBookings() {
-
-        try {
-            return bookingsdao.findAll();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-
-    }
-
-    @Override
     public Bookings addBookings(Bookings bookings) {
         
         try {
@@ -37,7 +25,7 @@ public class BookingsServiceImpl implements BookingService{
             return bookingsdao.save(bookings);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            e.printStackTrace();s
         }
         return null;
 

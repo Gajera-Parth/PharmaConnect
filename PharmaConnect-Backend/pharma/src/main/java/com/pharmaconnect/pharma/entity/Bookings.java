@@ -65,4 +65,9 @@ public class Bookings implements Serializable{
     @Column(name="drug_name")
     private String drug_name;
     
+    @Column(name="status")
+    private String satus;
+
+    @Column(name="reservation_date")
+    private Date reservation_date;
 }

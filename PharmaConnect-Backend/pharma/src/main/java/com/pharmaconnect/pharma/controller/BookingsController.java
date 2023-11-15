@@ -20,9 +20,6 @@ public interface BookingsController {
 
     @PostMapping(path="/addBookings")
     public Bookings addBookings(@RequestBody(required = true) Bookings bookings);
-
-    @GetMapping(path="/getAllBookings")
-    public List<Bookings> getAllBookings();
     
     @GetMapping(path="/getBookingsByID/{id}")
     public List<Bookings> getBookingsByID(@PathVariable int id);
