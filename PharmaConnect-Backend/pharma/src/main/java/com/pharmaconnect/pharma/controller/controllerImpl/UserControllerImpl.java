@@ -1,5 +1,7 @@
 package com.pharmaconnect.pharma.controller.controllerImpl;
 
+import java.sql.Date;
+import java.text.SimpleDateFormat;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,23 +28,26 @@ public class UserControllerImpl implements UserController {
    @Override
    public ResponseEntity<String> findUserByEmail(Map<String, String> requestMap) {
       try {
-         
+
          var user = userRepository.findByEmail(requestMap.get("emailID"));
          if (user.isPresent()) {
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
+            objectMapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
+            // SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
             String userJson = objectMapper.writeValueAsString(user.get());
-            return new ResponseEntity<String>("{\"message\":" + "\"Success\", \"data\":" +userJson+ "}",
-            HttpStatus.OK);
-         }else{
+            return new ResponseEntity<String>("{\"Success\":\"" + userJson + "\"}",
+                  HttpStatus.OK);
+         } else {
             return new ResponseEntity<String>("{\"message\":\"" + "User not found" + "\"}",
-            HttpStatus.INTERNAL_SERVER_ERROR);
+                  HttpStatus.INTERNAL_SERVER_ERROR);
          }
       } catch (JsonProcessingException e) {
          // Handle the exception appropriately
-         return new ResponseEntity<String>("{\"message\":\"Error converting to JSON\"}", HttpStatus.INTERNAL_SERVER_ERROR);
-     }
-      
+         return new ResponseEntity<String>("{\"message\":\"Error converting to JSON\"}",
+               HttpStatus.INTERNAL_SERVER_ERROR);
+      }
+
    }
 
    @Override

@@ -62,8 +62,8 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/**", "/api/auth/v1/signin/**","/user/*","/store/drug/**","/user/update/**","/user/reservation/drug-reserve","/user/reservation/drug-purchase","bookings/addBookings").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*","/storelocation/*","/bookings/*", "/bookings/getBookingsByID/{id}","/purchases/getStorePurchases/{StoreID}").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/**", "/api/auth/v1/signin/**","/user/*","/store/drug/**","/user/update/**","/reservation/user/drug-reserve","/reservation/store/drug-purchase","bookings/addBookings","/reviews/addStoreReviews").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*","/storelocation/*","/bookings/*", "/bookings/getBookingsByID/{id}","/purchases/getStorePurchases/{StoreID}","/reservation/user/reserved-bookings/{userEmail}","/reservation/store/reserved-bookings/{storeId}","/reviews/getStoreReviews/{storeId}", "/reviews/*").permitAll()
                         .requestMatchers(HttpMethod.DELETE, "/store/drug/**").permitAll()
                         .anyRequest().authenticated()
                 )
