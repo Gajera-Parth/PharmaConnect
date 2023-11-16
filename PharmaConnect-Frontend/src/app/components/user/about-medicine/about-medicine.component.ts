@@ -18,11 +18,10 @@ export class AboutMedicineComponent implements OnInit {
   filteredData: any[] = [];
   filteredStores: any[] = [];
   buyNowClicked = false;
-  minCollectionTime = new Date().toISOString().split(":").slice(0, 2).join(":");
-  maxCollectionTime = new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split(":").slice(0, 2).join(":");
   buy_med: any;
   quantity: number = 0;
-  reservedUntil: string = new Date(new Date().setHours(new Date().getHours() + 3)).toISOString();
+  lockAcquiredTime: number = 180;
+
   constructor(
     private InfoDialog: MatDialog,
     private router: Router,
@@ -70,13 +69,18 @@ export class AboutMedicineComponent implements OnInit {
 
   reserveDrug(store: any) {
     const reserveRequest = {
-      userEmailId: localStorage.getItem("emailId"),
-      storeId: store.storeId,
-      drugId: store.drugId,
+      user_email: localStorage.getItem("emailId"),
+      store_id: store.storeId,
+      drug_id: store.drugId,
       quantity: this.quantity,
-      reservationMadeOn: new Date().toISOString(),
-      reservedUntil: this.reservedUntil
+      lockAcquiredTime: this.lockAcquiredTime
     };
+    this.userService.reserveMedicine(reserveRequest).subscribe(response => {
+      alert("Drug has been successfully reserved");
+      this.findStoresForDrugs({drugId: reserveRequest.drug_id});
+    }, error => {
+      alert("An error occured");
+    });
     console.log(reserveRequest);
   }
 

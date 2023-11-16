@@ -42,4 +42,8 @@ export class UserService {
       }
     });
   }
+
+  reserveMedicine(requestBody: any): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/reservation/user/drug-reserve`, requestBody);
+  }
 }

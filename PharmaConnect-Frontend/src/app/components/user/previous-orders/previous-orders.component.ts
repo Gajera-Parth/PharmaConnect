@@ -14,7 +14,8 @@ export class PreviousOrdersComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-      this.userService.getUserBookings('1').subscribe(response => {
+      const userId = localStorage.getItem("userId");
+      this.userService.getUserBookings(userId).subscribe(response => {
         this.orders = response;
       }, error => {
         alert("An error occured");

@@ -51,6 +51,7 @@ export class LoginComponent implements OnInit {
         if (localStorage) {
           localStorage.setItem("storeId", data.storeId);
           localStorage.setItem("emailId", data.emailId);
+          localStorage.setItem("userId", data.userId);
           localStorage.setItem("token", data.token);
         } else {
           console.log("No support. Use a fallback such as browser cookies or store on the server.");

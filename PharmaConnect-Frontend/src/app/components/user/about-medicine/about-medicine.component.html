@@ -98,8 +98,8 @@
                         <input type="number" matInput class="input-box-margins" style="width: 5em;" [(ngModel)]="quantity">
                     </div>
                     <div>
-                        <mat-label>Pickup Time</mat-label>
-                        <input type="datetime-local" matInput class="input-box-margins" style="width: 10em;" [min]="minCollectionTime" [max]="maxCollectionTime" [(ngModel)]="reservedUntil">
+                        <mat-label>Reserve for (in mins.)</mat-label>
+                        <input type="number" matInput class="input-box-margins" style="width: 10em;" [(ngModel)]="lockAcquiredTime">
                     </div>
                     <button mat-raised-button color="primary" (click)="reserveDrug(store)">Reserve</button>
                 </div>
