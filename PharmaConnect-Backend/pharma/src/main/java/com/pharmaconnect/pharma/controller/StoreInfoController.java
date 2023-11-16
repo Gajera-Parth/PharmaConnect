@@ -29,6 +29,9 @@ public interface StoreInfoController {
 
     @GetMapping(path="/availableStoresFor/{drugId}")
     public List<StoreDetailsForSpecificDrug> findDrugsSpecificStores(@PathVariable Long storeId);
+
+    @PostMapping(path="/update/profile")
+    public ResponseEntity<String> updateStoreProfile(@RequestBody(required = true) Map<String, String> requestMap);
   
 }
 

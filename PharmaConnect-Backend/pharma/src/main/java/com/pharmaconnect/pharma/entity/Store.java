@@ -69,8 +69,8 @@ public class Store implements UserDetails {
     @Column(name="UPDATED_AT",nullable = false)
     private LocalDateTime updatedAt;
 
-    //  @Column(name="WORKING_HOURS",nullable = false)
-    // private LocalDateTime updatedAt;
+    @Column(name="WORKING_HOURS",columnDefinition = "TEXT")
+    private String working_hours;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
