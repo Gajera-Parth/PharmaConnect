@@ -2,6 +2,8 @@ package com.pharmaconnect.pharma.entity;
 
 import java.time.LocalDateTime;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -40,9 +42,11 @@ public class Reservation {
     private String status; // Hold, purchased, release
 
     @Column(name = "LOCK_ACQUIRED_TIME")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime lockAcquiredTime;
 
     @Column(name = "LOCK_RELEASE_TIME")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime releaseTime;
 
     @Column(name = "QUANTITY_NEEDED")

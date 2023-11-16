@@ -3,7 +3,6 @@ package com.pharmaconnect.pharma.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.pharmaconnect.pharma.entity.PurchaseDetailsforStore;
 import com.pharmaconnect.pharma.entity.Purchases;
 
 import java.util.List;
@@ -16,7 +15,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 @RequestMapping(path = "/purchases")
 @CrossOrigin(origins = "*")
 public interface PurchaseController {
-    
+
     @GetMapping(path="/getStorePurchases/{store_id}")
-    public List<PurchaseDetailsforStore> getStorePurchasesById(@PathVariable int store_id);
+    public List<Purchases> getStorePurchases(@PathVariable int store_id);
+    
 }

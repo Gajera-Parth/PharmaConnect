@@ -1,12 +1,11 @@
 package com.pharmaconnect.pharma.service;
 
 import java.util.List;
-
-import com.pharmaconnect.pharma.entity.PurchaseDetailsforStore;
+import com.pharmaconnect.pharma.entity.Purchases;
 
 public interface PurchaseService {
 
-    public List<PurchaseDetailsforStore> getStorePurchasesById(int store_id);
 
+    public List<Purchases> getStorePurchases(int store_id);
 
 } 

@@ -13,4 +13,5 @@ public interface StoreInfoService {
     List<Drugs> findStoreSpecificDrugDetails(Long storeId);
     List<StoreDetailsForSpecificDrug> findDrugsSpecificStores(Long drugId);
     
+    
 }

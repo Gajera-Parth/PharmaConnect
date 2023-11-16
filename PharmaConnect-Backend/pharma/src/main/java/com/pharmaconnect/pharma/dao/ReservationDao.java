@@ -14,7 +14,8 @@ import com.pharmaconnect.pharma.entity.Reservation;
 public interface ReservationDao extends JpaRepository<Reservation, Integer> {
    // List<Reservation> findByStatusAndLockAcquiredTimeBefore(String status, LocalDateTime time, Integer reservationId);
    Reservation findByReservationId(Integer reservationId);
-   List<Reservation> findByStatus(String status);
+   List<Reservation> findByUserEmail(String userEmail);
+   List<Reservation> findByStoreId(Long storeId);
 
     @Query("SELECT r FROM Reservation r WHERE r.status = 'Hold' AND r.releaseTime < :currentTime")
     List<Reservation> findReservationsToRelease(@Param("currentTime") LocalDateTime currentTime);
