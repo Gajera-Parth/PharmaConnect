@@ -11,6 +11,7 @@ import lombok.Data;
 @Builder
 public class StoreDetailsForSpecificDrug {
 
+
     private Long drugId;
     private Integer storeId; 
     private String store_name;
@@ -21,7 +22,7 @@ public class StoreDetailsForSpecificDrug {
     private String manager_name;
     private String phone;
     private String address;
-    private String zipcode;
+    private String zipcode ;
    
     
 }
