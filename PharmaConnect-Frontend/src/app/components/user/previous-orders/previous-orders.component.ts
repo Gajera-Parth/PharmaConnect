@@ -10,12 +10,13 @@ export class PreviousOrdersComponent {
   orders = [
     {
       'bookingID': 1,
-      'name': 'A',
+      'name': "PREMARIN TABLETS 1.25MG",
       'quantity': 10,
       'price': 45,
       'date': '20/10/2023',
       'storeID': 1,
-      'store' : 'Lawton'
+      'store' : 'Lawton',
+      'status': 'Delivered'
     },
     {
       'bookingID': 1,
@@ -24,7 +25,8 @@ export class PreviousOrdersComponent {
       'price': 20,
       'date': '20/10/2023',
       'storeID': 1,
-      'store' : 'Lawton'
+      'store' : 'Lawton',
+      'status': 'Delivered'
     },
     {
       'bookingID': 1,
@@ -33,7 +35,8 @@ export class PreviousOrdersComponent {
       'price': 100,
       'date': '20/10/2023',
       'storeID': 1,
-      'store' : 'Lawton'
+      'store' : 'Lawton',
+      'status': 'Delivered'
     },
     {
       'bookingID': 2,
@@ -42,7 +45,8 @@ export class PreviousOrdersComponent {
       'price': 10,
       'date': '10/10/2023',
       'storeID': 2,
-      'store' : 'Shoppers'
+      'store' : 'Shoppers',
+      'status': 'Delivered'
     },
     {
       'bookingID': 2,
@@ -51,7 +55,8 @@ export class PreviousOrdersComponent {
       'price': 100,
       'date': '10/10/2023',
       'storeID': 2,
-      'store' : 'Shoppers'
+      'store' : 'Shoppers',
+      'status': 'Delivered'
     },
     {
       'bookingID': 3,
@@ -60,7 +65,8 @@ export class PreviousOrdersComponent {
       'price': 45,
       'date': '05/10/2023',
       'storeID': 1,
-      'store' : 'Lawton'
+      'store' : 'Lawton',
+      'status': 'Delivered'
     },
     {
       'bookingID': 3,
@@ -69,7 +75,8 @@ export class PreviousOrdersComponent {
       'price': 20,
       'date': '05/10/2023',
       'storeID': 1,
-      'store' : 'Lawton'
+      'store' : 'Lawton',
+      'status': 'Delivered'
     },
     {
       'bookingID': 3,
@@ -78,8 +85,13 @@ export class PreviousOrdersComponent {
       'price': 10,
       'date': '05/10/2023',
       'storeID': 1,
-      'store' : 'Lawton'
+      'store' : 'Lawton',
+      'status': 'Delivered'
     }
 
   ]
+
+  onOrderItemClick(itemId: number) {
+    console.log(itemId);
+  }
 }

@@ -24,11 +24,15 @@ export class UserComponent {
     }
 
     onOrderClick() {
-      this.router.navigate(['previousorders'], {relativeTo:this.route});
+      this.router.navigate(['previous-orders'], {relativeTo:this.route});
     }
 
-    onMedicineClick() {
-      this.router.navigate(['aboutmedicine'], {relativeTo:this.route});
+    onMedicineClick(){
+      this.router.navigate(['about-medicine'], {relativeTo:this.route});
+    }
+    
+    onDonateClick(){
+      this.router.navigate(['blood-donation'], {relativeTo:this.route});
     }
 
     onFindStoresClick() {

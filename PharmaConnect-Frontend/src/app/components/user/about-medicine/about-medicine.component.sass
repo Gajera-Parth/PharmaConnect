@@ -3,6 +3,20 @@
     margin: 15px
     margin-right: 45px
     justify-content: flex-end
+    position: sticky
+    top: 63px
+    background-color: white
+    z-index: 999
+    padding: 15px
+
+    .header-left
+        flex-basis: 30%
+    
+    .header-right
+        flex-basis: 70%
+        display: flex
+        align-items: center
+        justify-content: right
 
     input
         font-size: 20px
@@ -10,35 +24,88 @@
         padding: 5px
         margin-left: 50px
 
-.board
-    border-radius: 5px
+.board, .board-med
     display: flex
     margin: auto
     width: 95%
-    height: 550px
     flex-wrap: wrap
     justify-content: space-evenly
     overflow-y: scroll
-    
 
     .dashboard-card
-        flex-basis: 22%
+        flex-basis: 33%
         margin: 10px
         max-height: 50%
-        border: 3px solid #673ab7
+        border: 3px solid #3f51b5
         border-radius: 5px
+        font-weight: bold
 
         .dashboard-card-title
             display: flex
-        hr
-            margin: 0px 0px
-        .dashboard-card-content
-            display: flex
             justify-content: space-between
+            font-weight: bold
+            color: #3f51b5
 
-            ul
-                flex-basis: 100%
-                list-style: none
-                
-                li
-                    justify-content: space-between
+            .medicine-name
+                margin-right: 20px
+            .medicine-price
+                color: green
+
+        .learn-more
+            color: blue
+            cursor: pointer
+
+.left
+    flex-basis: 70%
+
+.right
+    flex-basis: 30%
+    display: flex
+    align-items: center
+    justify-content: center
+    flex-direction: column
+
+.buynow
+    padding: 10px 10px
+    border-radius: 5px
+    border: none
+    color: white
+    background-color: #3f51b5
+
+.checkout
+    width: 95%
+    margin: 40px auto
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+
+    .path
+        flex-basis: 5%
+        color: #3f51b5
+        padding: 5px 5px
+        max-height: 9%
+        cursor: pointer
+
+        h1
+            margin: 0
+
+    .med
+        border: 2px solid black
+        flex-basis: 90%
+
+.medicine-price-zoomed
+    font-size: 36px
+    color: green
+
+mat-icon
+    margin-right: 8px
+    font-size: 18px
+
+.store-section
+    display: flex
+
+    p
+        margin: 0
+
+.input-box-margins
+    margin-right: 5px

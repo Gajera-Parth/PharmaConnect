@@ -16,7 +16,8 @@ export class UpdateMedComponent {
       drug_id: this.formBuilder.control(this.data.drugId),
       code: this.formBuilder.control(this.data.code),
       medicineName: this.formBuilder.control(this.data.drug_name),
-      quantity: this.formBuilder.control(this.data.quantity)
+      quantity: this.formBuilder.control(this.data.quantity),
+      unit_price: this.formBuilder.control(this.data.unit_price)
     });
   }
 
