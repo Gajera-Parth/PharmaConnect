@@ -11,6 +11,7 @@ import lombok.Data;
 @Builder
 public class StoreDetailsForSpecificDrug {
 
+    
     private Long drugId;
     private Integer storeId; 
     private String store_name;
