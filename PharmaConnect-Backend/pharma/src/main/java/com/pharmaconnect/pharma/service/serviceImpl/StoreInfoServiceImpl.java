@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.pharmaconnect.pharma.dao.DrugsDao;
 import com.pharmaconnect.pharma.dao.StoreDao;
 import com.pharmaconnect.pharma.dao.StoreDrugPriceDao;
+import com.pharmaconnect.pharma.entity.DrugDetailsForSpecificStore;
 import com.pharmaconnect.pharma.entity.Drugs;
 import com.pharmaconnect.pharma.entity.StoreDetailsForSpecificDrug;
 import com.pharmaconnect.pharma.entity.Store;
@@ -39,26 +40,25 @@ public class StoreInfoServiceImpl implements StoreInfoService {
 
     
     @Override
-    public List<Drugs> findStoreSpecificDrugDetails(Long storeId) {
+    public List<DrugDetailsForSpecificStore> findStoreSpecificDrugDetails(Long storeId) {
       
-        List<Integer> drugsforSpecificStore=new ArrayList<>();       
-        List<Drugs> drugs=new ArrayList<Drugs>();
+        List<DrugDetailsForSpecificStore> drugDetailsForSpecificStore=new ArrayList<DrugDetailsForSpecificStore>();
         // List<Drugs> drugs=new ArrayList<Drugs>();
         List<StoreDrugPrice> storeDrugPrices = storeDrugPriceDao.findAll();
 
         for (StoreDrugPrice storeDrugPrice : storeDrugPrices) {
             if (storeDrugPrice.getStoreDrugPriceId().getStoreId().longValue()==storeId) {
                 // Access the StoreDrug entity and perform operations
+                Drugs drug=new Drugs();
                 Integer drugId = storeDrugPrice.getStoreDrugPriceId().getDrugId();
-                drugsforSpecificStore.add(drugId);             
+                Integer quantity=storeDrugPrice.getQuantity();
+                drug=drugsDao.findByDrugId(drugId);
+                drugDetailsForSpecificStore.add(new DrugDetailsForSpecificStore(drugId, drug.getDrug_name(), drug.getCode(), drug.getUnit_price(), drug.getCompany_name(), drug.getProduction_date(), drug.getExpiration_date(), drug.getPrescription(), drug.getDescription(), quantity));
+                //drugsforSpecificStore.add(drugId);             
             }
         }
-    
-        for (Integer drug : drugsforSpecificStore) {
-            drugs.add(drugsDao.findByDrugId(drug));        
-        } 
 
-        return drugs;
+        return drugDetailsForSpecificStore;
 
     }
 
@@ -66,8 +66,6 @@ public class StoreInfoServiceImpl implements StoreInfoService {
     @Override
     public List<StoreDetailsForSpecificDrug> findDrugsSpecificStores(Long drugId) {
 
-        List<Integer> storeForSpecificDrugs=new ArrayList<>();       
-        List<Store> stores=new ArrayList<Store>();
         List<StoreDrugPrice> storeDrugPrices = storeDrugPriceDao.findAll();
         List<StoreDetailsForSpecificDrug> storeDetailsForSpecificDrug=new ArrayList<>();
         for (StoreDrugPrice storeDrugPrice : storeDrugPrices) {
