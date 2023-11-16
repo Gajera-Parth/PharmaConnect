@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pharmaconnect.pharma.controller.PurchaseController;
-import com.pharmaconnect.pharma.entity.Purchases;
+import com.pharmaconnect.pharma.entity.PurchaseDetailsforStore;
 import com.pharmaconnect.pharma.service.PurchaseService;
 
 @RestController
@@ -15,10 +15,11 @@ public class PurchaseControllerImpl implements PurchaseController{
      @Autowired
      PurchaseService purchaseService;
 
+
       @Override
-      public List<Purchases> getStorePurchases(int store_id) {
+      public List<PurchaseDetailsforStore> getStorePurchasesById(int store_id) {
             
-            return purchaseService.getStorePurchases(store_id);
+            return purchaseService.getStorePurchasesById(store_id);
       }
           
 }
