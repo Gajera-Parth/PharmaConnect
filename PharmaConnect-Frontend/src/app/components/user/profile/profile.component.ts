@@ -29,7 +29,7 @@ export class UserProfileComponent implements OnInit {
       zip: new FormControl('', [Validators.required])
     });
     this.userService.getUserProfile({"emailID": emailId}, token).subscribe((response) => {
-      const userData = response.data;
+      const userData = response.Success;
       this.customerProfileForm = new FormGroup({
         fullname: new FormControl(userData.name, [Validators.required]),
         email: new FormControl(userData.email, [Validators.required, Validators.email]),
