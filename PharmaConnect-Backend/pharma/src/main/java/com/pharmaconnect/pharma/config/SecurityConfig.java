@@ -62,8 +62,8 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/**", "/api/auth/v1/signin/**","/user/*","/store/drug/**","/user/update/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*","/storelocation/*").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/**", "/api/auth/v1/signin/**","/user/*","/store/drug/**","/user/update/**", "/reviews/addStoreReviews").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*","/storelocation/*", "/reviews/*", "/reviews/getStoreReviews/{storeId}").permitAll()
                         .requestMatchers(HttpMethod.DELETE, "/store/drug/**").permitAll()
                         .anyRequest().authenticated()
                 )
