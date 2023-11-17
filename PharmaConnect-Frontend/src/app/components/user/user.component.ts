@@ -38,4 +38,8 @@ export class UserComponent {
     onFindStoresClick() {
       this.router.navigate(['findstores'], {relativeTo:this.route});
     }
+
+    onProfileClick() {
+      this.router.navigate(['profile'], {relativeTo:this.route});
+    }
 }

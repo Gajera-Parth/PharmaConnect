@@ -40,4 +40,20 @@ export class StoreService {
       }
     });
   }
+
+  updateProfile(requestBody: any, token: string | null) {
+    return this.http.post<any>(`http://localhost:8080/store/update/profile`, requestBody, {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    })
+  }
+
+  getStoreReservations(storeId: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/purchases/getStorePurchases/${storeId}`);
+  }
+
+  completePurchase(reservationId: number): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/reservation/store/drug-purchase`, {"reservationId": reservationId});
+  }
 }

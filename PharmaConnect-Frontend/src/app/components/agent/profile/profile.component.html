@@ -56,6 +56,79 @@
                 <input formControlName="registrationNumber" type="text" class="form-control" id="registrationNumber" placeholder="Enter the store's registration number">
                 <div class="error-message" *ngIf="submitted && storeProfileForm.get('registrationNumber')?.errors?.['required']">Please provide store registration number</div>
             </div>
+            <div class="form-group mb-3">
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        Working Hours
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('monday')" [(ngModel)]="storeProfileForm.get('monday')?.value.isOpen" [ngModelOptions]="{standalone: true}">Monday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="mondayFrom" [(ngModel)]="storeProfileForm.get('monday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('monday')?.value.isOpen">
+                        <ngx-material-timepicker #mondayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="mondayTo" [(ngModel)]="storeProfileForm.get('monday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('monday')?.value.isOpen">
+                        <ngx-material-timepicker #mondayTo></ngx-material-timepicker>
+                    </div>
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('tuesday')" [(ngModel)]="storeProfileForm.get('tuesday')?.value.isOpen" [ngModelOptions]="{standalone: true}">Tuesday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="tuesdayFrom" [(ngModel)]="storeProfileForm.get('tuesday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('tuesday')?.value.isOpen">
+                        <ngx-material-timepicker #tuesdayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="tuesdayTo" [(ngModel)]="storeProfileForm.get('tuesday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('tuesday')?.value.isOpen">
+                        <ngx-material-timepicker #tuesdayTo></ngx-material-timepicker>
+                    </div>
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('wednesday')" [(ngModel)]="storeProfileForm.get('wednesday')?.value.isOpen" [ngModelOptions]="{standalone: true}">Wednesday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="wednesdayFrom" [(ngModel)]="storeProfileForm.get('wednesday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('wednesday')?.value.isOpen">
+                        <ngx-material-timepicker #wednesdayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="wednesdayTo" [(ngModel)]="storeProfileForm.get('wednesday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('wednesday')?.value.isOpen">
+                        <ngx-material-timepicker #wednesdayTo></ngx-material-timepicker>
+                    </div>
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('thursday')" [(ngModel)]="storeProfileForm.get('thursday')?.value.isOpen" [ngModelOptions]="{standalone: true}">Thursday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="thursdayFrom" [(ngModel)]="storeProfileForm.get('thursday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('thursday')?.value.isOpen">
+                        <ngx-material-timepicker #thursdayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="thursdayTo" [(ngModel)]="storeProfileForm.get('thursday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('thursday')?.value.isOpen">
+                        <ngx-material-timepicker #thursdayTo></ngx-material-timepicker>
+                    </div>
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('friday')" [(ngModel)]="storeProfileForm.get('friday')?.value.isOpen" [ngModelOptions]="{standalone: true}">Friday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="fridayFrom" [(ngModel)]="storeProfileForm.get('friday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('friday')?.value.isOpen">
+                        <ngx-material-timepicker #fridayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="fridayTo" [(ngModel)]="storeProfileForm.get('friday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('friday')?.value.isOpen">
+                        <ngx-material-timepicker #fridayTo></ngx-material-timepicker>
+                    </div>
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('saturday')" [(ngModel)]="storeProfileForm.get('saturday')?.value.isOpen"[ngModelOptions]="{standalone: true}">Saturday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="saturdayFrom" [(ngModel)]="storeProfileForm.get('saturday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('saturday')?.value.isOpen">
+                        <ngx-material-timepicker #saturdayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="saturdayTo" [(ngModel)]="storeProfileForm.get('saturday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('saturday')?.value.isOpen">
+                        <ngx-material-timepicker #saturdayTo></ngx-material-timepicker>
+                    </div>
+                    <div class="working-hours-section">
+                        <mat-checkbox class="checkbox-margin" color="primary" (change)="onWorkingHoursUpdate('sunday')" [(ngModel)]="storeProfileForm.get('sunday')?.value.isOpen" [ngModelOptions]="{standalone: true}">Sunday</mat-checkbox>
+                        
+                        <input [ngxTimepicker]="sundayFrom" [(ngModel)]="storeProfileForm.get('sunday')?.value.from" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('sunday')?.value.isOpen">
+                        <ngx-material-timepicker #sundayFrom></ngx-material-timepicker>
+                        <div class="to"> to </div>
+                        <input [ngxTimepicker]="sundayTo" [(ngModel)]="storeProfileForm.get('sunday')?.value.to" [ngModelOptions]="{standalone: true}" [disabled]="!storeProfileForm.get('sunday')?.value.isOpen">
+                        <ngx-material-timepicker #sundayTo></ngx-material-timepicker>
+                    </div>
+                </mat-expansion-panel>
+            </div>
             <button type="submit" class="btn btn-primary submit-btn">Save</button>
         </form>
     </div>

@@ -18,14 +18,14 @@
     <input matInput id="phone" type="phone" formControlName="phone">
 
     <label for="bloodgroup">Blood Group: </label>
-    <select id="bloodgroup" formControlName="bloodgroup">
-        <option *ngFor="let bloodgroup of bloodgroups" [ngValue]="bloodgroup">{{ bloodgroup }}</option>
+    <select id="bloodgroup" (change)="onBloodGroupSelectChange($event)" formControlName="bloodgroup">
+        <option *ngFor="let bloodgroup of bloodgroups" [value]="bloodgroup">{{ bloodgroup }}</option>
     </select>
   
     <label for="hasDonated">Have you donated blood before?</label>
     <mat-slide-toggle
           color="primary"
-          [checked]="checked"
+          [checked]="this.DonateBloodForm.get('hasDonated')?.value"
           formControlName="hasDonated">
     </mat-slide-toggle>
 

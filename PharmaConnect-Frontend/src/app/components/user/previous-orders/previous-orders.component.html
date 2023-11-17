@@ -5,29 +5,32 @@
     <mat-expansion-panel expanded="true">
         <mat-expansion-panel-header [collapsedHeight]="'120px'" [expandedHeight]="'120px'">
             <mat-panel-title>
-                <a class="order-name" (click)="onOrderItemClick(order.bookingID)">{{order.name}}</a>
+                <a class="order-name" (click)="onOrderItemClick(order.bookingID)">{{order.drug_name}}</a> <br/>
+                <div>Purchased from {{order.store_name}}</div>
             </mat-panel-title>
             <mat-panel-description>
-                Order Placed <br/> {{order.date}}
+                Order Placed <p class="booking-header-info">{{order.booking_date}}</p>
             </mat-panel-description>
             <mat-panel-description>
-                Total <br/> ${{order.price * order.quantity}} CAD
+                Total <p class="booking-header-info">${{order.price * order.quantity}} CAD</p>
             </mat-panel-description>
             <mat-panel-description>
                 <!-- <div class="status-bar">
                     <mat-progress-bar mode="determinate" value="40"></mat-progress-bar>
                 </div> -->
                 <div>
-                    Status <br/> {{order.status}}
+                    Status 
+                    <p *ngIf="order.satus === 'completed'" style="color: green;">{{order.satus}}</p>
+                    <p *ngIf="order.satus === 'cancelled'" style="color: red;">{{order.satus}}</p>
                 </div>
             </mat-panel-description>
         </mat-expansion-panel-header>
         <div class="order-content">
-            <p>Order # {{order.bookingID}}</p>
+            <p>Order # {{order.booking_id}}</p>
+            <p>Store : {{order.store_name}}</p>
             <p>Quantity : {{order.quantity}}</p>
-            <p>Unit Price : ${{order.price}} CAD</p>
-            <p>Total Price : ${{order.price * order.quantity}} CAD</p>
-            <p>Store : {{order.store}}</p>
+            <p>Unit Price : ${{order.price}}</p>
+            <p>Total Price : ${{order.price * order.quantity}}</p>
         </div>
     </mat-expansion-panel>
 </div>

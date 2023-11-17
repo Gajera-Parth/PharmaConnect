@@ -26,18 +26,3 @@ export class PaginatedTableOrdersComponent implements AfterViewInit {
       this.dataSource = new MatTableDataSource<any>(this.data);
   }
 }
-export interface PeriodicElement {
-  orderID: number;
-  orderedBy: string;
-  dateOfOrder: string;
-  totalBill: number;
-}
-
-const ELEMENT_DATA = [
-  {orderID: 1, orderedBy: 'ABC', quantity: 1, dateOfOrder: '10th October 2023', totalBill: 200.5},
-  {orderID: 2, orderedBy: 'PQR', quantity: 4, dateOfOrder: '05th October 2023', totalBill: 34.55},
-  {orderID: 3, orderedBy: 'XYZ', quantity: 6, dateOfOrder: '03rd October 2023',totalBill: 67.9},
-  {orderID: 4, orderedBy: 'ERY', quantity: 9, dateOfOrder: '24th September 2023',totalBill: 14.2},
-  {orderID: 5, orderedBy: 'UIH', quantity: 10, dateOfOrder: '15th September 2023',totalBill: 24.0},
-  {orderID: 6, orderedBy: 'IOP', quantity: 12, dateOfOrder: '12th September 2023',totalBill: 56.0}
-];
