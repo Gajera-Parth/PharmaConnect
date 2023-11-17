@@ -23,8 +23,12 @@ export class DonatebloodDialogComponent {
     email: new FormControl('',[Validators.required,Validators.email]),
     phone: new FormControl('',Validators.required),
     bloodgroup: new FormControl('',Validators.required),
-    hasDonated: new FormControl('',Validators.required)
+    hasDonated: new FormControl(false,Validators.required)
   });
+
+  onBloodGroupSelectChange(e: any) {
+    this.DonateBloodForm.controls['bloodgroup'].setValue(e.target.value);
+  }
 
   onDonationFormSubmit() {
     const request = {
@@ -32,18 +36,23 @@ export class DonatebloodDialogComponent {
       "msgBody": "Here are your registartion details",
       "subject":"Blood Donation Registration Confirmation",
       "firstName": this.DonateBloodForm.get('firstName')?.value,
-      "lastname": this.DonateBloodForm.get('lastName')?.value,
+      "lastName": this.DonateBloodForm.get('lastName')?.value,
       "address": this.DonateBloodForm.get('address')?.value,
       "phone": this.DonateBloodForm.get('phone')?.value,
       "age": this.DonateBloodForm.get('age')?.value,
-      "bloodGroup": this.DonateBloodForm.get('bloodGroup')?.value,
+      "bloodGroup": this.DonateBloodForm.get('bloodgroup')?.value,
       "email": this.DonateBloodForm.get('email')?.value,
       "donatedPreviously": this.DonateBloodForm.get('hasDonated')?.value
     };
+
     this.userService.sendBloodDonationEmail(request).subscribe(response => {
       alert("You have been successfully registered for the Blood Donation drive.");
     }, error => {
-      alert("An error occured");
+      if (error.status === 200) {
+        alert("You have been successfully registered for the Blood Donation drive.");
+      } else {
+        alert("An error occured");
+      }
     });
   }
 }

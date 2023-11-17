@@ -40,9 +40,9 @@ import { UserComponent } from './components/user/user.component';
 import { PreviousOrdersComponent } from './components/user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './components/user/user-dashboard/user-dashboard.component';
 import { AboutMedicineComponent } from './components/user/about-medicine/about-medicine.component';
-import { PaginatedTableComponent } from "./components/common-components/paginated-table/paginated-table.component";
-import { OrdersComponent } from './components/agent/dashboard/orders/orders.component';
-import { PaginatedTableOrdersComponent } from './components/common-components/paginated-table copy/paginated-table.component';
+import { PaginatedTableProductsComponent } from "./components/common-components/paginated-table-products/paginated-table.component";
+import { OrdersComponent } from './components/agent/orders/orders.component';
+import { PaginatedTableOrdersComponent } from './components/common-components/paginated-table-orders/paginated-table.component';
 import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -54,6 +54,11 @@ import { MedDialogComponent } from './components/user/dialog/med-dialog/med-dial
 import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
 import { BuyDialogComponent } from './components/user/dialog/buy-dialog/buy-dialog.component';
 import { DonatebloodDialogComponent } from './components/user/dialog/donateblood-dialog/donateblood-dialog.component';
+import { UserProfileComponent } from './components/user/profile/profile.component';
+import { ReservationsComponent } from './components/agent/reservations/reservations.component';
+import { PaginatedTableReservationsComponent } from './components/common-components/paginated-table-reservations/paginated-table.component';
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 
 @NgModule({
     declarations: [
@@ -75,16 +80,19 @@ import { DonatebloodDialogComponent } from './components/user/dialog/donateblood
         PreviousOrdersComponent,
         UserDashboardComponent,
         AboutMedicineComponent,
-        PaginatedTableComponent,
+        PaginatedTableProductsComponent,
+        PaginatedTableReservationsComponent,
         OrdersComponent,
         PaginatedTableOrdersComponent,
         ProfileComponent,
+        UserProfileComponent,
         MedDialogComponent,
         BloodDonationComponent,
         BuyDialogComponent,
         DonatebloodDialogComponent,
         FindStoresComponent,
-        StoreListItemComponent
+        StoreListItemComponent,
+        ReservationsComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }],
     bootstrap: [AppComponent],
@@ -118,7 +126,9 @@ import { DonatebloodDialogComponent } from './components/user/dialog/donateblood
         MatSortModule,
         MatSlideToggleModule,
         MatRadioModule,
-        MatProgressSpinnerModule
+        MatProgressSpinnerModule,
+        NgxMaterialTimepickerModule,
+        MatCheckboxModule
     ]
 })
 export class AppModule { }

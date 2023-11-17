@@ -30,4 +30,28 @@ export class UserService {
   sendBloodDonationEmail(data: any): Observable<any> {
     return this.http.post<any>(`http://localhost:8080/user/sendMail`, data);
   }
+
+  getUserBookings(userId: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/bookings/getBookingsByID/${userId}`);
+  }
+
+  getUserProfile(requestBody: any, token: string | null): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/user/profile`, requestBody, {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+  }
+
+  updateUserProfile(requestBody: any): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/user/update/profile`, requestBody);
+  }
+
+  reserveMedicine(requestBody: any): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/reservation/user/drug-reserve`, requestBody);
+  }
+
+  getReservedBookings(userEmail: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/reservation/user/reserved-bookings/${userEmail}`);
+  }
 }

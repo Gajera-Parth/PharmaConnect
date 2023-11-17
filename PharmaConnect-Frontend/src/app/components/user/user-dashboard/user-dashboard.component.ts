@@ -1,11 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-user-dashboard',
   templateUrl: './user-dashboard.component.html',
   styleUrls: ['./user-dashboard.component.sass']
 })
-export class UserDashboardComponent {
+export class UserDashboardComponent implements OnInit {
+  constructor(
+    private userService: UserService
+  ) {}
+  ngOnInit(): void {
+      const userEmail = localStorage.getItem('emailId');
+      this.userService.getReservedBookings(userEmail).subscribe(response => {
+        console.log(response.message);
+      }, error => {
+        alert("An error occured");
+      });
+  }
 
   order = [
     {

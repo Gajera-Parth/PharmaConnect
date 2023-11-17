@@ -39,4 +39,8 @@ export class AgentComponent implements OnInit {
     onProfileClick() {
       this.router.navigate(['profile'], {relativeTo:this.route});
     }
+
+    onReservationsClick() {
+      this.router.navigate(['reservations'], {relativeTo:this.route});
+    }
 }

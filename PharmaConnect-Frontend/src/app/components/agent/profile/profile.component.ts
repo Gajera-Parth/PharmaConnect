@@ -27,10 +27,46 @@ export class ProfileComponent implements OnInit {
       mobile: new FormControl('', [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
       address: new FormControl('', [Validators.required]),
       zip: new FormControl('', [Validators.required]),
-      registrationNumber: new FormControl('', [Validators.required])
+      registrationNumber: new FormControl('', [Validators.required]),
+      monday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      }),
+      tuesday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      }),
+      wednesday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      }),
+      thursday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      }),
+      friday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      }),
+      saturday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      }),
+      sunday: new FormControl({
+        isOpen: false,
+        from: '',
+        to: ''
+      })
     });
     this.storeService.getProfile(storeId, {"role": "ROLE_ADMIN"}, token).subscribe((data) => {
       console.log(data);
+      const workingHours = JSON.parse(data.working_hours);
       this.storeProfileForm = new FormGroup({
         storeName: new FormControl(data.store_name, [Validators.required]),
         managerName: new FormControl(data.manager_name, [Validators.required]),
@@ -39,27 +75,97 @@ export class ProfileComponent implements OnInit {
         mobile: new FormControl(data.phone, [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
         address: new FormControl(data.address, [Validators.required]),
         zip: new FormControl(data.zipcode, [Validators.required]),
-        registrationNumber: new FormControl(data.registration_number, [Validators.required])
+        registrationNumber: new FormControl(data.registration_number, [Validators.required]),
+        monday: new FormControl({
+          isOpen: workingHours && workingHours.monday && workingHours.monday.toLowerCase() != "closed",
+          from: workingHours && workingHours.monday && workingHours.monday.split(" - ")[0],
+          to: workingHours && workingHours.monday && workingHours.monday.split(" - ")[1]
+        }),
+        tuesday: new FormControl({
+          isOpen: workingHours && workingHours.tuesday && workingHours.tuesday.toLowerCase() != "closed",
+          from: workingHours && workingHours.tuesday && workingHours.tuesday.split(" - ")[0],
+          to: workingHours && workingHours.tuesday && workingHours.tuesday.split(" - ")[1]
+        }),
+        wednesday: new FormControl({
+          isOpen: workingHours && workingHours.wednesday && workingHours.wednesday.toLowerCase() != "closed",
+          from: workingHours && workingHours.wednesday && workingHours.wednesday.split(" - ")[0],
+          to: workingHours && workingHours.wednesday && workingHours.wednesday.split(" - ")[1]
+        }),
+        thursday: new FormControl({
+          isOpen: workingHours && workingHours.thursday && workingHours.thursday.toLowerCase() != "closed",
+          from: workingHours && workingHours.thursday && workingHours.thursday.split(" - ")[0],
+          to: workingHours && workingHours.thursday && workingHours.thursday.split(" - ")[1]
+        }),
+        friday: new FormControl({
+          isOpen: workingHours && workingHours.friday && workingHours.friday.toLowerCase() != "closed",
+          from: workingHours && workingHours.friday && workingHours.friday.split(" - ")[0],
+          to: workingHours && workingHours.friday && workingHours.friday.split(" - ")[1]
+        }),
+        saturday: new FormControl({
+          isOpen: workingHours && workingHours.saturday && workingHours.saturday.toLowerCase() != "closed",
+          from: workingHours && workingHours.saturday && workingHours.saturday.split(" - ")[0],
+          to: workingHours && workingHours.saturday && workingHours.saturday.split(" - ")[1]
+        }),
+        sunday: new FormControl({
+          isOpen: workingHours && workingHours.sunday && workingHours.sunday.toLowerCase() != "closed",
+          from: workingHours && workingHours.sunday && workingHours.sunday.split(" - ")[0],
+          to: workingHours && workingHours.sunday && workingHours.sunday.split(" - ")[1]
+        })
       });
+      console.log(this.storeProfileForm.value);
     });
+  }
+
+  onWorkingHoursUpdate(day: string) {
+    const isOpen = this.storeProfileForm.get(day)?.value.isOpen;
+    this.storeProfileForm.controls[day].setValue({
+      isOpen: isOpen,
+      from: isOpen ? this.storeProfileForm.get(day)?.value.from : '',
+      to: isOpen ? this.storeProfileForm.get(day)?.value.to : ''
+    });
+    console.log(this.storeProfileForm.value);
   }
   
   logout() {
+    localStorage.removeItem('storeId');
+    localStorage.removeItem('emailId');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('token');
     this.router.navigate(['login']);
   }
 
   save() {
     this.submitted = true;
-    const userInfo =  {
-      name: this.storeProfileForm.get('fullname')?.value,
+    const storeId = localStorage.getItem('storeId');
+    const token = localStorage.getItem('token');
+    const storeInfo =  {
+      storeId: storeId,
       email: this.storeProfileForm.get('email')?.value,
-      password: this.storeProfileForm.get('password')?.value,
       address: this.storeProfileForm.get('address')?.value,
-      zipcode: this.storeProfileForm.get('zip')?.value,
-      updatedAt: new Date(Date.now()).toISOString(),
-      createdAt: new Date(Date.now()).toISOString(),
-      date_Of_Birth: this.storeProfileForm.get('dob')?.value,
+      manager_name: this.storeProfileForm.get('managerName')?.value,
+      password: this.storeProfileForm.get('password')?.value,
       phone: this.storeProfileForm.get('mobile')?.value,
+      registration_number: this.storeProfileForm.get('registrationNumber')?.value,
+      store_name: this.storeProfileForm.get('storeName')?.value,
+      updatedAt: new Date().toISOString().split('.')[0],
+      zipcode: this.storeProfileForm.get('zip')?.value,
+      monday: this.generateTimeString('monday'),
+      tuesday: this.generateTimeString('tuesday'),
+      wednesday: this.generateTimeString('wednesday'),
+      thursday: this.generateTimeString('thursday'),
+      friday: this.generateTimeString('friday'),
+      saturday: this.generateTimeString('saturday'),
+      sunday: this.generateTimeString('sunday')
     };
+    this.storeService.updateProfile(storeInfo, token).subscribe(response => {
+      console.log(response);
+    }, error => {
+      alert("An error occured");
+    })
+  }
+
+  generateTimeString(day: string) {
+    return this.storeProfileForm.get(day)?.value.isOpen ? 
+      this.storeProfileForm.get(day)?.value.from + " - " + this.storeProfileForm.get(day)?.value.to : 'Closed'
   }
 }
