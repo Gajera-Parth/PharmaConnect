@@ -36,18 +36,14 @@ export class LoginComponent implements OnInit {
     this.submitted = true;
     const credentials = {
       email: this.loginForm.get('email')?.value,
-      password: this.loginForm.get('password')?.value
+      password: this.loginForm.get('password')?.value,
+      role: this.role
     };
     this.authService.login(credentials, this.role)
       .subscribe((data: any) => {
         //alert("Successfully logged in");
         this.loginForm.reset();
         this.submitted = false;
-        if (this.role === "ROLE_USER") {
-          this.router.navigate(['user', 'user-dashboard']);
-        } else {
-          this.router.navigate(['store', 'dashboard']);
-        }
         if (localStorage) {
           localStorage.setItem("storeId", data.storeId);
           localStorage.setItem("emailId", data.emailId);
@@ -55,6 +51,11 @@ export class LoginComponent implements OnInit {
           localStorage.setItem("token", data.token);
         } else {
           console.log("No support. Use a fallback such as browser cookies or store on the server.");
+        }
+        if (this.role === "ROLE_USER") {
+          this.router.navigate(['user', 'user-dashboard']);
+        } else {
+          this.router.navigate(['store', 'dashboard']);
         }
       }, (error) => {
         alert("An error has occured");

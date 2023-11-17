@@ -233,8 +233,8 @@ public class ReservationService {
             }
 
             return new ResponseEntity<String>(
-                    "{\"message\":\"" + userReservationsJson
-                            + "\"}",
+                    "{\"message\":" + userReservationsJson
+                            + "}",
                     HttpStatus.OK);
 
         } else {

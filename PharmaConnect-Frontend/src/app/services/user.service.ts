@@ -43,7 +43,15 @@ export class UserService {
     });
   }
 
+  updateUserProfile(requestBody: any): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/user/update/profile`, requestBody);
+  }
+
   reserveMedicine(requestBody: any): Observable<any> {
     return this.http.post<any>(`http://localhost:8080/reservation/user/drug-reserve`, requestBody);
+  }
+
+  getReservedBookings(userEmail: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/reservation/user/reserved-bookings/${userEmail}`);
   }
 }

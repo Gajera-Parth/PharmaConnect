@@ -36,7 +36,7 @@ public class UserControllerImpl implements UserController {
             objectMapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
             // SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
             String userJson = objectMapper.writeValueAsString(user.get());
-            return new ResponseEntity<String>("{\"Success\":\"" + userJson + "\"}",
+            return new ResponseEntity<String>("{\"Success\":" + userJson + "}",
                   HttpStatus.OK);
          } else {
             return new ResponseEntity<String>("{\"message\":\"" + "User not found" + "\"}",

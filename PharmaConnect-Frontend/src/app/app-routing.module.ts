@@ -9,23 +9,26 @@ import { UserComponent } from './components/user/user.component';
 import { PreviousOrdersComponent } from './components/user/previous-orders/previous-orders.component';
 import { UserDashboardComponent } from './components/user/user-dashboard/user-dashboard.component';
 import { AboutMedicineComponent } from './components/user/about-medicine/about-medicine.component';
-import { OrdersComponent } from './components/agent/dashboard/orders/orders.component';
+import { OrdersComponent } from './components/agent/orders/orders.component';
 import { ProfileComponent } from './components/agent/profile/profile.component';
 import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
 import { FindStoresComponent } from './components/user/find-stores/find-stores.component';
 import { UserProfileComponent } from './components/user/profile/profile.component';
+import { storeAuthGuard, userAuthGuard } from './guard/auth-guard.guard';
+import { ReservationsComponent } from './components/agent/reservations/reservations.component';
 
 const routes: Routes = [
   {path: '', redirectTo: 'login', pathMatch:'full'},
   {path: 'login', component: LoginComponent},
   {path: 'signup', component: SignupComponent},
-  {path: `store`, component: AgentComponent, data:{requiresLogin: true}, children: [
+  {path: `store`, component: AgentComponent, data:{requiresLogin: true}, canActivate:[storeAuthGuard], children: [
     {path: 'profile', component: ProfileComponent},
     {path: 'dashboard', component: DashboardComponent},
     {path: 'products', component: ProductsComponent},
-    {path: 'orders', component: OrdersComponent}
+    {path: 'orders', component: OrdersComponent},
+    {path: 'reservations', component: ReservationsComponent}
   ]},
-  {path: 'user', component: UserComponent, data:{requiresLogin: true}, children: [
+  {path: 'user', component: UserComponent, data:{requiresLogin: true}, canActivate:[userAuthGuard], children: [
     {path: 'user-dashboard', component: UserDashboardComponent},
     {path: 'previous-orders', component: PreviousOrdersComponent},
     {path: 'about-medicine', component: AboutMedicineComponent},

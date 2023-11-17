@@ -60,8 +60,12 @@ export class AboutMedicineComponent implements OnInit {
   findStoresForDrugs(drug:any) {
       this.buyNowClicked = true;
       this.buy_med = drug;
+      this.filteredStores = [];
       this.userService.getStoresForMedicines(drug.drugId).subscribe(data => {
-        this.filteredStores = data;
+        for (let i of data) {
+          this.filteredStores.push({...i, bookQuantity: 0, lockAcquiredTime: 180})
+        }
+        console.log(this.filteredStores);
       }, error => {
         alert("An error occurred");
       })
@@ -72,8 +76,8 @@ export class AboutMedicineComponent implements OnInit {
       user_email: localStorage.getItem("emailId"),
       store_id: store.storeId,
       drug_id: store.drugId,
-      quantity: this.quantity,
-      lockAcquiredTime: this.lockAcquiredTime
+      quantity: store.bookQuantity,
+      lockAcquiredTime: store.lockAcquiredTime
     };
     this.userService.reserveMedicine(reserveRequest).subscribe(response => {
       alert("Drug has been successfully reserved");

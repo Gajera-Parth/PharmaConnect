@@ -35,7 +35,7 @@ export class UserProfileComponent implements OnInit {
         email: new FormControl(userData.email, [Validators.required, Validators.email]),
         password: new FormControl(userData.password, [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(6), Validators.maxLength(15)]),
         mobile: new FormControl(userData.phone, [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
-        dob: new FormControl(userData.dob, [Validators.required]),
+        dob: new FormControl(userData.date_Of_Birth, [Validators.required]),
         address: new FormControl(userData.address, [Validators.required]),
         zip: new FormControl(userData.zipcode, [Validators.required]),
       });
@@ -43,6 +43,10 @@ export class UserProfileComponent implements OnInit {
   }
   
   logout() {
+    localStorage.removeItem('storeId');
+    localStorage.removeItem('emailId');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('token');
     this.router.navigate(['login']);
   }
 
@@ -54,10 +58,15 @@ export class UserProfileComponent implements OnInit {
       password: this.customerProfileForm.get('password')?.value,
       address: this.customerProfileForm.get('address')?.value,
       zipcode: this.customerProfileForm.get('zip')?.value,
-      updatedAt: new Date(Date.now()).toISOString(),
-      createdAt: new Date(Date.now()).toISOString(),
+      updatedAt: new Date(Date.now()).toISOString().split('.')[0],
+      createdAt: new Date(Date.now()).toISOString().split('.')[0],
       date_Of_Birth: this.customerProfileForm.get('dob')?.value,
       phone: this.customerProfileForm.get('mobile')?.value,
     };
+    this.userService.updateUserProfile(userInfo).subscribe(response => {
+      alert("Profile updated successfully.");
+    }, error => {
+      alert("An error occured");
+    });
   }
 }
