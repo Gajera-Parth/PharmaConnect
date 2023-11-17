@@ -1,12 +1,11 @@
 package com.pharmaconnect.pharma.service;
 
-import java.sql.Date;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,15 +14,12 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.pharmaconnect.pharma.dao.StoreDao;
 import com.pharmaconnect.pharma.entity.Store;
-import com.pharmaconnect.pharma.entity.User;
 import com.pharmaconnect.pharma.utils.WorkingHours;
-
 import lombok.RequiredArgsConstructor;
 
 
@@ -76,8 +72,7 @@ public class StoreService implements UserDetailsService{
                     store.setWorking_hours(workingHoursJson);
     
                 } catch (JsonProcessingException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
+                    return new ResponseEntity<>("{\"message\":\"JSON Parsing Exception.\"}", HttpStatus.BAD_REQUEST);
                 }
                 
                 // Parse updatedAt and createdAt using DateTimeFormatter.ISO_LOCAL_DATE_TIME

@@ -52,5 +52,8 @@ public class Reservation {
     @Column(name = "QUANTITY_NEEDED")
     private Integer quantityNeeded;
 
+    @Column(name = "UNIT_PRICE")
+    private Float unitPrice;
+
 
 }

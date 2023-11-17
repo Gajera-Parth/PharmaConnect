@@ -35,8 +35,9 @@ import com.pharmaconnect.pharma.entity.Store;
 import com.pharmaconnect.pharma.entity.StoreDrug;
 import com.pharmaconnect.pharma.entity.StoreDrugPrice;
 import com.pharmaconnect.pharma.entity.User;
-import com.pharmaconnect.pharma.utils.EmailDetails;
 import com.pharmaconnect.pharma.utils.ReservationEmailDetails;
+import com.pharmaconnect.pharma.utils.StoreReservationDetails;
+import com.pharmaconnect.pharma.utils.UserReservationDetails;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -214,10 +215,41 @@ public class ReservationService {
         return new String(templateBytes, StandardCharsets.UTF_8);
     }
 
-    public ResponseEntity<String> findUserReservations(String userEmail) {
+   public ResponseEntity<String> findUserReservations(String userEmail) {
+
+        String userName=null;
+        Optional<User> userDetails=userRepository.findByEmail(userEmail);
+        if(userDetails.isPresent()){
+            userName=userDetails.get().getName();
+        }
+        List<UserReservationDetails> userReservationDetails=new ArrayList<UserReservationDetails>();
         List<Reservation> userReservations = new ArrayList<Reservation>();
         userReservations = reservationRepository.findByUserEmail(userEmail);
         if (!userReservations.isEmpty()) {
+
+            for(Reservation userReservation:userReservations){
+                UserReservationDetails userObject=new UserReservationDetails();
+                Drugs drugDetails=drugsDao.findByDrugId(userReservation.getDrugId());
+                Store store=storeDao.findByStoreId(userReservation.getStoreId());
+                String storeName=store.getStore_name();
+                String drugName=drugDetails.getDrug_name();
+                Float unitPrice=userReservation.getUnitPrice();
+
+                userObject.setUnitPrice(unitPrice);
+                userObject.setDrugName(drugName);
+                userObject.setStoreName(storeName);
+                userObject.setDrugId(userReservation.getDrugId());
+                userObject.setLockAcquiredTime(userReservation.getLockAcquiredTime());
+                userObject.setQuantityNeeded(userReservation.getQuantityNeeded());
+                userObject.setReleaseTime(userReservation.getReleaseTime());
+                userObject.setReservationId(userReservation.getReservationId());
+                userObject.setStatus(userReservation.getStatus());
+                userObject.setStoreId(userReservation.getStoreId());
+                userObject.setUserEmail(userReservation.getUserEmail());
+                userReservationDetails.add(userObject);
+
+            }
+
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
             objectMapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
@@ -226,15 +258,15 @@ public class ReservationService {
                 userReservationsJson = objectMapper.writeValueAsString(userReservations);
 
             } catch (JsonProcessingException e) {
-                  return new ResponseEntity<String>(
-                "{\"Success\":\"" + "Error in parsing JSON."
-                            + "\"}",
-                    HttpStatus.OK);
+                return new ResponseEntity<String>(
+                        "{\"Success\":\"" + "Error in parsing JSON."
+                                + "\"}",
+                        HttpStatus.OK);
             }
 
-            return new ResponseEntity<String>(
-                    "{\"message\":" + userReservationsJson
-                            + "}",
+             return new ResponseEntity<String>(
+                    "[{\"userReservationDetails\":" + userReservationsJson
+                            + ",\"userName\":" + "\""+userName+"\"}"+ "]",
                     HttpStatus.OK);
 
         } else {
@@ -245,27 +277,58 @@ public class ReservationService {
         }
     }
 
-        public ResponseEntity<String> findStoreReservations(Long storeId) {
+
+    public ResponseEntity<String> findStoreReservations(Long storeId) {
+
+        Store store=storeDao.findByStoreId(storeId);
+        String storeName=store.getStore_name();
+        List<StoreReservationDetails> storeReservationsDetails = new ArrayList<StoreReservationDetails>();
         List<Reservation> storeReservations = new ArrayList<Reservation>();
         storeReservations = reservationRepository.findByStoreId(storeId);
         if (!storeReservations.isEmpty()) {
+            for(Reservation storeReservation: storeReservations){
+                StoreReservationDetails storeObject=new StoreReservationDetails();
+                Drugs drugDetails=drugsDao.findByDrugId(storeReservation.getDrugId());
+                String userName=null;
+                Optional<User> userDetails=userRepository.findByEmail(storeReservation.getUserEmail());
+                if(userDetails.isPresent()){
+                    userName=userDetails.get().getName();
+                }
+                String drugName=drugDetails.getDrug_name();
+                Float unitPrice=storeReservation.getUnitPrice();
+                
+                storeObject.setUnitPrice(unitPrice);
+                storeObject.setDrugName(drugName);
+                storeObject.setUserName(userName);
+                storeObject.setDrugId(storeReservation.getDrugId());
+                storeObject.setLockAcquiredTime(storeReservation.getLockAcquiredTime());
+                storeObject.setQuantityNeeded(storeReservation.getQuantityNeeded());
+                storeObject.setReleaseTime(storeReservation.getReleaseTime());
+                storeObject.setReservationId(storeReservation.getReservationId());
+                storeObject.setStatus(storeReservation.getStatus());
+                storeObject.setStoreId(storeReservation.getStoreId());
+                storeObject.setUserEmail(storeReservation.getUserEmail());
+                storeReservationsDetails.add(storeObject);
+                
+            }
+
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
             objectMapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
             String storeReservationsJson;
             try {
-                storeReservationsJson = objectMapper.writeValueAsString(storeReservations);
+                storeReservationsJson = objectMapper.writeValueAsString(storeReservationsDetails);
 
             } catch (JsonProcessingException e) {
-                  return new ResponseEntity<String>(
-                "{\"message\":\"" + "Error in parsing JSON."
-                            + "\"}",
-                    HttpStatus.OK);
+                return new ResponseEntity<String>(
+                        "{\"message\":\"" + "Error in parsing JSON."
+                                + "\"}",
+                        HttpStatus.OK);
             }
 
             return new ResponseEntity<String>(
-                    "{\"Success\":\"" + storeReservationsJson
-                            + "\"}",
+                    "[{\"storeReservationDetails\":" + storeReservationsJson
+                            + ",\"storeName\":" + "\""+storeName+"\"}"+ "]",
                     HttpStatus.OK);
 
         } else {
@@ -275,5 +338,6 @@ public class ReservationService {
                     HttpStatus.OK);
         }
     }
+
 
 }

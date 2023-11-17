@@ -66,6 +66,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*","/storelocation/*","/bookings/*", "/bookings/getBookingsByID/{id}","/purchases/getStorePurchases/{StoreID}","/reservation/user/reserved-bookings/{userEmail}","/reservation/store/reserved-bookings/{storeId}","/reviews/getStoreReviews/{storeId}", "/reviews/*").permitAll()
                         .requestMatchers(HttpMethod.DELETE, "/store/drug/**").permitAll()
                         .anyRequest().authenticated()
+
                 )
                 .addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
