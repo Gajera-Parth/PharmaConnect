@@ -9,6 +9,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 export class StoreinfoDialogComponent {
 
   rating: any;
+  comment: any;
   constructor(private dialogRef: MatDialogRef<StoreinfoDialogComponent>, @Inject(MAT_DIALOG_DATA) public store: any) {}
 
   rate(index: number){
