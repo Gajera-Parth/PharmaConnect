@@ -85,6 +85,7 @@ public class ReservationService {
                 reservation.setQuantityNeeded(Integer.parseInt(requestMap.get("quantity")));
                 lockReleaseTime = LocalDateTime.now().plusMinutes(Integer.parseInt(requestMap.get("lockAcquiredTime")));
                 reservation.setReleaseTime(lockReleaseTime);
+                reservation.setUnitPrice(storeDrugPrice.getUnit_price());
                 reservationRepository.save(reservation);
                 int neededQuantity = Integer.parseInt(requestMap.get("quantity"));
                 int remainingQuantity = storeDrugPrice.getQuantity() - neededQuantity;

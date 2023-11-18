@@ -12,7 +12,7 @@ import { Output, EventEmitter } from '@angular/core';
   templateUrl: 'paginated-table.component.html'
 })
 export class PaginatedTableReservationsComponent implements AfterViewInit, OnChanges {
-  @Input() displayedColumns: string[] = ['reservationId', 'user_name', 'drug_name', 'quantityNeeded', 'price', 'lockAcquiredTime', 'releaseTime'];
+  @Input() displayedColumns: string[] = ['reservationId', 'userName', 'drugName', 'quantityNeeded', 'price', 'lockAcquiredTime', 'releaseTime'];
   @Input() columnNames: string[] = ['Reservation ID', 'Customer Name', 'Medicine Name', 'Quantity', 'Price', 'Booked On', 'Reserved Until'];
   @Input() data: any[] = [];
   @Output() reserveEvent = new EventEmitter<any>();

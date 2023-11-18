@@ -1,58 +1,37 @@
-<!-- <div class="grid-container">
-    <h1 class="mat-h1">Dashboard</h1>
-</div>
-<div *ngFor="let x of order,index as i" class="list">
-    <mat-card>
-        <mat-card-header class="header">
-            <mat-card-title>{{x.name}}</mat-card-title>
-            <div>Date ordered- {{x.date}}</div>
-            <div>Status- {{x.status}}</div>
-        </mat-card-header>
-
-        <mat-card-content class="order-content">
-            <ul>
-                <li>Quantity: {{x.quantity}}</li>
-                <li>Unit Price: {{x.price}}</li>
-            </ul>
-            <ul>
-                <li>Store: {{x.store}}</li>
-            </ul>
-            <div class="bill">
-                Total Price: {{x.quantity*x.price}}
-            </div>
-            <button>Track Item</button>
-        </mat-card-content>
-     </mat-card>
-</div> -->
-
-<!-- <mat-spinner *ngIf="isLoading"></mat-spinner> -->
-
 <div class="grid-container">
     <h1 class="mat-h1">Reservations</h1>
 </div>
-
-<div class="find-stores-page">
-    <div *ngFor="let x of order">
-        <mat-card class="list-item">
-            <mat-card-header class="header">
-                <mat-card-title>{{x.name}}</mat-card-title>
-                <div>Date ordered- {{x.date}}</div>
-                <div>Status- {{x.status}}</div>
-            </mat-card-header>
-    
-            <mat-card-content class="order-content">
-                <ul>
-                    <li>Quantity: {{x.quantity}}</li>
-                    <li>Unit Price: {{x.price}}</li>
-                </ul>
-                <ul>
-                    <li>Store: {{x.store}}</li>
-                </ul>
-                <div class="bill">
-                    Total Price: {{x.quantity*x.price}}
-                </div>
-                <button>Track Item</button>
-            </mat-card-content>
-         </mat-card>
+<div *ngIf="!reservations || reservations.length === 0" class="no-orders">
+    No reservations found.
+</div>
+<div *ngIf="reservations && reservations.length > 0">
+    <div *ngFor="let reservation of reservations,index as i" class="list">
+        <mat-expansion-panel expanded="true">
+            <mat-expansion-panel-header [collapsedHeight]="'120px'" [expandedHeight]="'120px'">
+                <mat-panel-title>
+                    <a class="order-name" (click)="onOrderItemClick(reservation.bookingID)">{{reservation.drugName}}</a> <br/>
+                    <div>Purchased from {{reservation.storeName}}</div>
+                </mat-panel-title>
+                <mat-panel-description>
+                    Order Placed <p class="booking-header-info">{{reservation.lockAcquiredTime.split('T')[0]}}</p>
+                </mat-panel-description>
+                <mat-panel-description>
+                    Total <p class="booking-header-info">${{reservation.unitPrice * reservation.quantity}} CAD</p>
+                </mat-panel-description>
+                <mat-panel-description>
+                    <div>
+                        Status 
+                        <p *ngIf="reservation.status.toLowerCase() === 'hold'" style="color: orange;">Pending for pickup</p>
+                    </div>
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="order-content">
+                <p>Order # {{reservation.reservationId}}</p>
+                <p>Store : {{reservation.storeName}}</p>
+                <p>Quantity : {{reservation.quantityNeeded}}</p>
+                <p>Unit Price : ${{reservation.unitPrice}}</p>
+                <p>Total Price : ${{reservation.unitPrice * reservation.quantityNeeded}}</p>
+            </div>
+        </mat-expansion-panel>
     </div>
 </div>

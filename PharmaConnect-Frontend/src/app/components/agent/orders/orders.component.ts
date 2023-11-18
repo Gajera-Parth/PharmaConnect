@@ -14,7 +14,7 @@ export class OrdersComponent implements OnInit {
   ngOnInit(): void {
     const storeId = localStorage.getItem("storeId");
     this.storeService.getStorePurchases(storeId).subscribe((data: any) => {
-      this.ordersData = data;
+       this.ordersData = data[0].storeReservationDetails.filter((x: any) => x.status.toLowerCase() !== "hold");
     }, (error) => {
       alert(`An error has occured: ${error}`);
     });
