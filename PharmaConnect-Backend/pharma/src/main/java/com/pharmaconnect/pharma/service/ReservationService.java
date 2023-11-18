@@ -250,12 +250,13 @@ public class ReservationService {
 
             }
 
+            
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
             objectMapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
             String userReservationsJson;
             try {
-                userReservationsJson = objectMapper.writeValueAsString(userReservations);
+                userReservationsJson = objectMapper.writeValueAsString(userReservationDetails);
 
             } catch (JsonProcessingException e) {
                 return new ResponseEntity<String>(
