@@ -59,6 +59,7 @@ import { ReservationsComponent } from './components/agent/reservations/reservati
 import { PaginatedTableReservationsComponent } from './components/common-components/paginated-table-reservations/paginated-table.component';
 import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import { StoreinfoDialogComponent } from './components/user/dialog/storeinfo-dialog/storeinfo-dialog.component';
 
 @NgModule({
     declarations: [
@@ -92,7 +93,8 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
         DonatebloodDialogComponent,
         FindStoresComponent,
         StoreListItemComponent,
-        ReservationsComponent
+        ReservationsComponent,
+        StoreinfoDialogComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }],
     bootstrap: [AppComponent],
@@ -128,7 +130,7 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
         MatRadioModule,
         MatProgressSpinnerModule,
         NgxMaterialTimepickerModule,
-        MatCheckboxModule
+        MatCheckboxModule,
     ]
 })
 export class AppModule { }
