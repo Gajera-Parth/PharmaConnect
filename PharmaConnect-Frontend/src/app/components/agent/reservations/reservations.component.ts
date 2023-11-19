@@ -20,6 +20,10 @@ export class ReservationsComponent implements OnInit {
     });
   }
   completePurchase(reservationId: any) {
-    console.log(reservationId);
+    this.storeService.completePurchase(reservationId).subscribe(response => {
+      alert(response.message);
+    }, error => {
+      alert("An error occured");
+    })
   }
 }
