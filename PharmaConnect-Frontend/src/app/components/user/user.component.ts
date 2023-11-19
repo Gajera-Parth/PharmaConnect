@@ -19,7 +19,7 @@ export class UserComponent {
       shareReplay()
     );
 
-    onDashboardClick() {
+    onReservationsClick() {
       this.router.navigate(['user-dashboard'], {relativeTo:this.route});
     }
 

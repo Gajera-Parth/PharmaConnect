@@ -81,7 +81,7 @@ export class AboutMedicineComponent implements OnInit {
     };
     this.userService.reserveMedicine(reserveRequest).subscribe(response => {
       alert("Drug has been successfully reserved");
-      this.findStoresForDrugs({drugId: reserveRequest.drug_id});
+      this.findStoresForDrugs(this.buy_med);
     }, error => {
       alert("An error occured");
     });

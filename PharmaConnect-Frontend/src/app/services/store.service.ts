@@ -18,7 +18,7 @@ export class StoreService {
   }
 
   getStorePurchases(storeId: string | null): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/purchases/getStorePurchases/${storeId}`);
+    return this.http.get<any>(`http://localhost:8080/reservation/store/reserved-bookings/${storeId}`);
   }
 
   addDrug(data: any): Observable<any> {
@@ -47,10 +47,6 @@ export class StoreService {
         "Authorization": "Bearer " + token
       }
     })
-  }
-
-  getStoreReservations(storeId: string | null): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/purchases/getStorePurchases/${storeId}`);
   }
 
   completePurchase(reservationId: number): Observable<any> {

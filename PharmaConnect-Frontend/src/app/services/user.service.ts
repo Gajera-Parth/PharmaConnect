@@ -31,8 +31,8 @@ export class UserService {
     return this.http.post<any>(`http://localhost:8080/user/sendMail`, data);
   }
 
-  getUserBookings(userId: string | null): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/bookings/getBookingsByID/${userId}`);
+  getUserBookings(emailId: string | null): Observable<any> {
+    return this.http.get<any>(`http://localhost:8080/reservation/user/reserved-bookings/${emailId}`);
   }
 
   getUserProfile(requestBody: any, token: string | null): Observable<any> {

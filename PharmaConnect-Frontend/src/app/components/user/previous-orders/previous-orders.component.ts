@@ -14,96 +14,13 @@ export class PreviousOrdersComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-      const userId = localStorage.getItem("userId");
-      this.userService.getUserBookings(userId).subscribe(response => {
-        this.orders = response;
+      const emailId = localStorage.getItem("emailId");
+      this.userService.getUserBookings(emailId).subscribe(response => {
+        this.orders = response[0].userReservationDetails.filter((x: any) => x.status.toLowerCase() !== 'hold');
       }, error => {
         alert("An error occured");
       })
   }
-  // orders = [
-  //   {
-  //     'bookingID': 1,
-  //     'name': "PREMARIN TABLETS 1.25MG",
-  //     'quantity': 10,
-  //     'price': 45,
-  //     'date': '20/10/2023',
-  //     'storeID': 1,
-  //     'store' : 'Lawton',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 1,
-  //     'name': 'B',
-  //     'quantity': 50,
-  //     'price': 20,
-  //     'date': '20/10/2023',
-  //     'storeID': 1,
-  //     'store' : 'Lawton',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 1,
-  //     'name': 'D',
-  //     'quantity': 20,
-  //     'price': 100,
-  //     'date': '20/10/2023',
-  //     'storeID': 1,
-  //     'store' : 'Lawton',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 2,
-  //     'name': 'C',
-  //     'quantity': 15,
-  //     'price': 10,
-  //     'date': '10/10/2023',
-  //     'storeID': 2,
-  //     'store' : 'Shoppers',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 2,
-  //     'name': 'D',
-  //     'quantity': 10,
-  //     'price': 100,
-  //     'date': '10/10/2023',
-  //     'storeID': 2,
-  //     'store' : 'Shoppers',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 3,
-  //     'name': 'A',
-  //     'quantity': 10,
-  //     'price': 45,
-  //     'date': '05/10/2023',
-  //     'storeID': 1,
-  //     'store' : 'Lawton',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 3,
-  //     'name': 'B',
-  //     'quantity': 5,
-  //     'price': 20,
-  //     'date': '05/10/2023',
-  //     'storeID': 1,
-  //     'store' : 'Lawton',
-  //     'status': 'Delivered'
-  //   },
-  //   {
-  //     'bookingID': 3,
-  //     'name': 'C',
-  //     'quantity': 10,
-  //     'price': 10,
-  //     'date': '05/10/2023',
-  //     'storeID': 1,
-  //     'store' : 'Lawton',
-  //     'status': 'Delivered'
-  //   }
-
-  // ]
 
   onOrderItemClick(itemId: number) {
     console.log(itemId);
