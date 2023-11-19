@@ -2,7 +2,9 @@ package com.pharmaconnect.pharma.service;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Date;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -17,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileCopyUtils;
@@ -80,11 +83,12 @@ public class ReservationService {
                 reservation.setStoreId(Long.parseLong(requestMap.get("store_id")));
                 reservation.setDrugId(Integer.parseInt(requestMap.get("drug_id")));
                 reservation.setUserEmail(requestMap.get("user_email"));
-                reservation.setStatus("Hold");
+                reservation.setStatus("Held");
                 reservation.setLockAcquiredTime(LocalDateTime.now());
                 reservation.setQuantityNeeded(Integer.parseInt(requestMap.get("quantity")));
                 lockReleaseTime = LocalDateTime.now().plusMinutes(Integer.parseInt(requestMap.get("lockAcquiredTime")));
                 reservation.setReleaseTime(lockReleaseTime);
+                reservation.setUnitPrice(storeDrugPrice.getUnit_price());
                 reservationRepository.save(reservation);
                 int neededQuantity = Integer.parseInt(requestMap.get("quantity"));
                 int remainingQuantity = storeDrugPrice.getQuantity() - neededQuantity;
@@ -131,52 +135,115 @@ public class ReservationService {
 
     @Scheduled(fixedDelay = 60000) // Run every minute, adjust as needed
     public void checkLocksAndRelease() {
-        LocalDateTime currentTime = LocalDateTime.now();
 
-        List<Reservation> reservationsToRelease = reservationRepository.findReservationsToRelease(currentTime);
+        List<Reservation> reservationsToRelease = reservationRepository.findReservationsToRelease();
+
+        System.out.println("________________________________\nReservationsToRelease::::" + reservationsToRelease
+                + "\n_____________________________________________________________________");
 
         for (Reservation reservation : reservationsToRelease) {
-            // Check if the status is not "purchase" before releasing the lock
-            if (!"Purchase".equals(reservation.getStatus())) {
-                // Release the lock by updating the status to "Release"
-                reservation.setStatus("Release");
-                reservationRepository.save(reservation);
+            LocalDateTime releaseTime = reservation.getReleaseTime();
+            int comparisonResult = LocalDateTime.now().compareTo(releaseTime);
+            System.out.println("_____________________________\ncurrentTime::::" + LocalDateTime.now()
+                    + "  releaseTime::::: " + reservation.getReleaseTime() + "\n______________________________");
+            System.out.println("________________________________\ncomparisonResult::::" + comparisonResult);
 
-                Integer store_id = reservation.getStoreId().intValue();
-                Integer drug_id = reservation.getDrugId();
+            if (comparisonResult > 0) {
+                System.out.println("_____________________________\nReservation Status::::" + reservation.getStatus()
+                        + "\n_________________________________________________________");
 
-                Optional<StoreDrugPrice> optional = storeDrugPriceDao
-                        .findByStoreDrugPriceId(new StoreDrug(drug_id, store_id));
-                if (optional.isPresent()) {
-                    StoreDrugPrice updatedValues = optional.get();
-                    updatedValues.setQuantity(updatedValues.getQuantity() + reservation.getQuantityNeeded());
-                    storeDrugPriceDao.save(updatedValues);
+                // Check if the status is not "purchase" before releasing the lock
+                if (!"Purchase".equals(reservation.getStatus()) && !"Release".equals(reservation.getStatus())) {
+
+                    System.out.println("Inside if loop ,Reservation Status::::" + reservation.getStatus());
+                    // Release the lock by updating the status to "Release"
+                    reservation.setStatus("Release");
+                    reservationRepository.save(reservation);
+
+                    Integer store_id = reservation.getStoreId().intValue();
+                    Integer drug_id = reservation.getDrugId();
+
+                    Optional<StoreDrugPrice> optional = storeDrugPriceDao
+                            .findByStoreDrugPriceId(new StoreDrug(drug_id, store_id));
+                    if (optional.isPresent()) {
+                        StoreDrugPrice updatedValues = optional.get();
+                        updatedValues.setQuantity(updatedValues.getQuantity() + reservation.getQuantityNeeded());
+                        storeDrugPriceDao.save(updatedValues);
+                    }
                 }
+
             }
+
         }
     }
 
-    public void purchaseMedicine(Map<String, String> requestMap) {
+    // @Async
+    // public void continuouslyCheckLocksAndRelease() {
+    // while (true) {
+    // try {
+    // LocalDateTime currentTime = LocalDateTime.now();
+    // List<Reservation> reservationsToRelease =
+    // reservationRepository.findReservationsToRelease(currentTime);
+
+    // for (Reservation reservation : reservationsToRelease) {
+    // if (!"Purchase".equals(reservation.getStatus())) {
+    // releaseLock(reservation);
+    // }
+    // }
+
+    // // Sleep for a specific interval (e.g., 1 minute)
+    // Thread.sleep(60000);
+    // } catch (InterruptedException e) {
+    // Thread.currentThread().interrupt();
+    // }
+    // }
+    // }
+
+    // private void releaseLock(Reservation reservation) {
+    // // Release the lock by updating the status to "Release"
+    // reservationRepository.save(reservation);
+
+    // Integer store_id = reservation.getStoreId().intValue();
+    // Integer drug_id = reservation.getDrugId();
+
+    // Optional<StoreDrugPrice> optional =
+    // storeDrugPriceDao.findByStoreDrugPriceId(new StoreDrug(drug_id, store_id));
+    // if (optional.isPresent()) {
+    // StoreDrugPrice updatedValues = optional.get();
+    // updatedValues.setQuantity(updatedValues.getQuantity() +
+    // reservation.getQuantityNeeded());
+    // storeDrugPriceDao.save(updatedValues);
+    // }
+    // }
+
+    public ResponseEntity<String> purchaseMedicine(Map<String, String> requestMap) {
         Optional<Reservation> reservationOptional = reservationRepository
                 .findById(Integer.parseInt(requestMap.get("reservationId")));
 
-        reservationOptional.ifPresent(reservation -> {
-            // Update the status to "purchase"
-            reservation.setStatus("Purchase");
-            reservationRepository.save(reservation);
+        try {
+            reservationOptional.ifPresent(reservation -> {
+                reservation.setStatus("Purchase");
+                reservationRepository.save(reservation);
 
-            // Additional logic if needed
-            // Notify the user, log the purchase, etc.
-        });
+            });
+
+        } catch (Exception e) {
+            return new ResponseEntity<String>(
+                    "{\"message\":\"" + "Error in saving Data." + "\"}", HttpStatus.OK);
+        }
+        return new ResponseEntity<String>(
+                "{\"message\":\"" + "Medicine is purchased Successfully." + "\"}", HttpStatus.OK);
+
     }
 
     public String sendHtmlMail(ReservationEmailDetails reservationEmailDetails) {
         try {
             // Read HTML template
-            String template = readHtmlTemplate("medicine-reservation-template.html");;
+            String template = readHtmlTemplate("medicine-reservation-template.html");
+            ;
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-        // Format the LocalDateTime using the formatter
+            // Format the LocalDateTime using the formatter
             String formattedDateTime = reservationEmailDetails.getDate().format(formatter);
             // Replace placeholders with actual data
             String emailBody = template.replace("[CustomerName]", reservationEmailDetails.getCustomerName())
@@ -195,7 +262,7 @@ public class ReservationService {
             // Using MimeMessageHelper to set the content and details
             MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
             helper.setFrom(sender);
-           // helper.setTo(reservationEmailDetails.getUserEmail());
+            // helper.setTo(reservationEmailDetails.getUserEmail());
             helper.setTo("unnatikapadia97@gmail.com");
             helper.setSubject("Medicine Reservation Confirmation");
             helper.setText(emailBody, true); // true indicates HTML content
@@ -215,25 +282,25 @@ public class ReservationService {
         return new String(templateBytes, StandardCharsets.UTF_8);
     }
 
-   public ResponseEntity<String> findUserReservations(String userEmail) {
+    public ResponseEntity<String> findUserReservations(String userEmail) {
 
-        String userName=null;
-        Optional<User> userDetails=userRepository.findByEmail(userEmail);
-        if(userDetails.isPresent()){
-            userName=userDetails.get().getName();
+        String userName = null;
+        Optional<User> userDetails = userRepository.findByEmail(userEmail);
+        if (userDetails.isPresent()) {
+            userName = userDetails.get().getName();
         }
-        List<UserReservationDetails> userReservationDetails=new ArrayList<UserReservationDetails>();
+        List<UserReservationDetails> userReservationDetails = new ArrayList<UserReservationDetails>();
         List<Reservation> userReservations = new ArrayList<Reservation>();
         userReservations = reservationRepository.findByUserEmail(userEmail);
         if (!userReservations.isEmpty()) {
 
-            for(Reservation userReservation:userReservations){
-                UserReservationDetails userObject=new UserReservationDetails();
-                Drugs drugDetails=drugsDao.findByDrugId(userReservation.getDrugId());
-                Store store=storeDao.findByStoreId(userReservation.getStoreId());
-                String storeName=store.getStore_name();
-                String drugName=drugDetails.getDrug_name();
-                Float unitPrice=userReservation.getUnitPrice();
+            for (Reservation userReservation : userReservations) {
+                UserReservationDetails userObject = new UserReservationDetails();
+                Drugs drugDetails = drugsDao.findByDrugId(userReservation.getDrugId());
+                Store store = storeDao.findByStoreId(userReservation.getStoreId());
+                String storeName = store.getStore_name();
+                String drugName = drugDetails.getDrug_name();
+                Float unitPrice = userReservation.getUnitPrice();
 
                 userObject.setUnitPrice(unitPrice);
                 userObject.setDrugName(drugName);
@@ -250,7 +317,6 @@ public class ReservationService {
 
             }
 
-            
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
             objectMapper.setDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
@@ -265,9 +331,9 @@ public class ReservationService {
                         HttpStatus.OK);
             }
 
-             return new ResponseEntity<String>(
+            return new ResponseEntity<String>(
                     "[{\"userReservationDetails\":" + userReservationsJson
-                            + ",\"userName\":" + "\""+userName+"\"}"+ "]",
+                            + ",\"userName\":" + "\"" + userName + "\"}" + "]",
                     HttpStatus.OK);
 
         } else {
@@ -278,26 +344,25 @@ public class ReservationService {
         }
     }
 
-
     public ResponseEntity<String> findStoreReservations(Long storeId) {
 
-        Store store=storeDao.findByStoreId(storeId);
-        String storeName=store.getStore_name();
+        Store store = storeDao.findByStoreId(storeId);
+        String storeName = store.getStore_name();
         List<StoreReservationDetails> storeReservationsDetails = new ArrayList<StoreReservationDetails>();
         List<Reservation> storeReservations = new ArrayList<Reservation>();
         storeReservations = reservationRepository.findByStoreId(storeId);
         if (!storeReservations.isEmpty()) {
-            for(Reservation storeReservation: storeReservations){
-                StoreReservationDetails storeObject=new StoreReservationDetails();
-                Drugs drugDetails=drugsDao.findByDrugId(storeReservation.getDrugId());
-                String userName=null;
-                Optional<User> userDetails=userRepository.findByEmail(storeReservation.getUserEmail());
-                if(userDetails.isPresent()){
-                    userName=userDetails.get().getName();
+            for (Reservation storeReservation : storeReservations) {
+                StoreReservationDetails storeObject = new StoreReservationDetails();
+                Drugs drugDetails = drugsDao.findByDrugId(storeReservation.getDrugId());
+                String userName = null;
+                Optional<User> userDetails = userRepository.findByEmail(storeReservation.getUserEmail());
+                if (userDetails.isPresent()) {
+                    userName = userDetails.get().getName();
                 }
-                String drugName=drugDetails.getDrug_name();
-                Float unitPrice=storeReservation.getUnitPrice();
-                
+                String drugName = drugDetails.getDrug_name();
+                Float unitPrice = storeReservation.getUnitPrice();
+
                 storeObject.setUnitPrice(unitPrice);
                 storeObject.setDrugName(drugName);
                 storeObject.setUserName(userName);
@@ -310,7 +375,7 @@ public class ReservationService {
                 storeObject.setStoreId(storeReservation.getStoreId());
                 storeObject.setUserEmail(storeReservation.getUserEmail());
                 storeReservationsDetails.add(storeObject);
-                
+
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
@@ -329,7 +394,7 @@ public class ReservationService {
 
             return new ResponseEntity<String>(
                     "[{\"storeReservationDetails\":" + storeReservationsJson
-                            + ",\"storeName\":" + "\""+storeName+"\"}"+ "]",
+                            + ",\"storeName\":" + "\"" + storeName + "\"}" + "]",
                     HttpStatus.OK);
 
         } else {
@@ -339,6 +404,5 @@ public class ReservationService {
                     HttpStatus.OK);
         }
     }
-
 
 }
