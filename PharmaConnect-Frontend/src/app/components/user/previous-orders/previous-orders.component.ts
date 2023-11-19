@@ -16,7 +16,7 @@ export class PreviousOrdersComponent implements OnInit {
   ngOnInit(): void {
       const emailId = localStorage.getItem("emailId");
       this.userService.getUserBookings(emailId).subscribe(response => {
-        this.orders = response[0].userReservationDetails.filter((x: any) => x.status.toLowerCase() !== 'hold');
+        this.orders = response[0].userReservationDetails.filter((x: any) => x.status.toLowerCase() !== 'held');
       }, error => {
         alert("An error occured");
       })
