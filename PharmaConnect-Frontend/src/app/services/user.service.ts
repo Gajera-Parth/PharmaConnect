@@ -54,4 +54,12 @@ export class UserService {
   getReservedBookings(userEmail: string | null): Observable<any> {
     return this.http.get<any>(`http://localhost:8080/reservation/user/reserved-bookings/${userEmail}`);
   }
+
+  updatePassword(requestBody: any, token: string | null): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/user/update/password`, requestBody, {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+  }
 }

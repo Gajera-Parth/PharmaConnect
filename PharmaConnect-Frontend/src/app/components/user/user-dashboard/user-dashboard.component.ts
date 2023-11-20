@@ -14,7 +14,7 @@ export class UserDashboardComponent implements OnInit {
   ngOnInit(): void {
     const emailId = localStorage.getItem("emailId");
     this.userService.getUserBookings(emailId).subscribe(response => {
-      this.reservations = response[0].userReservationDetails.filter((x: any) => x.status.toLowerCase() === 'held');
+      this.reservations = response[0].userReservationDetails.filter((x: any) => x.status.toLowerCase() === 'waiting');
     }, error => {
       alert("An error occured");
     })

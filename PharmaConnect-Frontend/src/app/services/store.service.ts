@@ -49,6 +49,14 @@ export class StoreService {
     })
   }
 
+  updatePassword(requestBody: any, token: string | null): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/store/update/password`, requestBody, {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+  }
+
   completePurchase(reservationId: number): Observable<any> {
     return this.http.post<any>(`http://localhost:8080/reservation/store/drug-purchase`, {"reservationId": reservationId});
   }
