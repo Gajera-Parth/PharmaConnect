@@ -63,7 +63,7 @@ export class AboutMedicineComponent implements OnInit {
       this.filteredStores = [];
       this.userService.getStoresForMedicines(drug.drugId).subscribe(data => {
         for (let i of data) {
-          this.filteredStores.push({...i, bookQuantity: 0, lockAcquiredTime: 180})
+          this.filteredStores.push({...i, bookQuantity: 1, lockAcquiredTime: 10})
         }
         console.log(this.filteredStores);
       }, error => {
