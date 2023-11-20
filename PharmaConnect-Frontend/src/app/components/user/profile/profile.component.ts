@@ -10,6 +10,7 @@ import { UserService } from 'src/app/services/user.service';
 })
 export class UserProfileComponent implements OnInit {
   public customerProfileForm !: FormGroup;
+  public customerUpdatePassword!: FormGroup;
   public submitted: boolean = false;
   constructor(
     private route: ActivatedRoute,
@@ -22,18 +23,20 @@ export class UserProfileComponent implements OnInit {
     this.customerProfileForm = new FormGroup({
       fullname: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)]),
       mobile: new FormControl('', [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$"), Validators.minLength(8), Validators.maxLength(16)]),
       dob: new FormControl('', [Validators.required]),
       address: new FormControl('', [Validators.required]),
       zip: new FormControl('', [Validators.required])
+    });
+    this.customerUpdatePassword = new FormGroup({
+      currentPassword: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)]),
+      newPassword: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)])
     });
     this.userService.getUserProfile({"emailID": emailId}, token).subscribe((response) => {
       const userData = response.Success;
       this.customerProfileForm = new FormGroup({
         fullname: new FormControl(userData.name, [Validators.required]),
         email: new FormControl(userData.email, [Validators.required, Validators.email]),
-        password: new FormControl(userData.password, [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(6), Validators.maxLength(15)]),
         mobile: new FormControl(userData.phone, [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
         dob: new FormControl(userData.date_Of_Birth, [Validators.required]),
         address: new FormControl(userData.address, [Validators.required]),
@@ -55,7 +58,6 @@ export class UserProfileComponent implements OnInit {
     const userInfo =  {
       name: this.customerProfileForm.get('fullname')?.value,
       email: this.customerProfileForm.get('email')?.value,
-      password: this.customerProfileForm.get('password')?.value,
       address: this.customerProfileForm.get('address')?.value,
       zipcode: this.customerProfileForm.get('zip')?.value,
       updatedAt: new Date(Date.now()).toISOString().split('.')[0],
@@ -64,9 +66,25 @@ export class UserProfileComponent implements OnInit {
       phone: this.customerProfileForm.get('mobile')?.value,
     };
     this.userService.updateUserProfile(userInfo).subscribe(response => {
-      alert("Profile updated successfully.");
+      alert(response.message);
     }, error => {
-      alert("An error occured");
+      alert(error.message);
     });
+    const isUserPasswordUpdateAllowed = this.customerUpdatePassword.controls['currentPassword'].value && this.customerUpdatePassword.controls['currentPassword'].value !== '' &&
+      this.customerUpdatePassword.controls['newPassword'].value && this.customerUpdatePassword.controls['newPassword'].value !== '';
+
+    if (isUserPasswordUpdateAllowed) {
+      const token = localStorage.getItem("token");
+      const updatePasswordRequest = {
+        emailID: userInfo.email,
+        currentPassword: this.customerUpdatePassword.controls['currentPassword'].value,
+        newPassword: this.customerUpdatePassword.controls['newPassword'].value
+      };
+      this.userService.updatePassword(updatePasswordRequest, token).subscribe(response => {
+        alert(response.message);
+      }, error => {
+        alert(error.message);
+      });
+    }
   }
 }
