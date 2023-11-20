@@ -12,6 +12,7 @@ export class StoreinfoDialogComponent {
   rating: any;
   comment: string='';
   reviewGiven: boolean = false;
+  reviewList: any[] = [];
   user: any;
   date: any;
   constructor(  private dialogRef: MatDialogRef<StoreinfoDialogComponent>,
@@ -21,18 +22,20 @@ export class StoreinfoDialogComponent {
 
   ngOnInit(): void {
     this.storeService.getStoreReviews(this.store.store_id).subscribe(data => {
-
-      if(data.rating!==null && data.message!==null){
-        this.reviewGiven = true;
-        this.rating = data.rating;
-        this.comment = data.message; 
-        this.user = data.userName;
-        this.date = data.Date;
-      }
-
+      this.reviewList = data;
+      this.reviewGiven = this.userReviewExists(this.reviewList);   
     }, error => {
       alert("An error occurred");
     })
+  }
+
+  userReviewExists(list: any){
+    let user = localStorage.getItem("userId");
+    let temp = list.filter((x: { userId: string | null; }) => x.userId===user);
+    if(temp===null){
+      return false
+    }
+    return true
   }
 
   rate(index: number){
@@ -46,6 +49,8 @@ export class StoreinfoDialogComponent {
           console.log("Review submitted");
       });
     }
+
+    this.reviewGiven = true;
     
   }
 

@@ -25,21 +25,36 @@
         <hr/>
     </div>
 
-    <h3>Leave a rating:</h3>
-    <div class="reviews">
-        <mat-radio-group aria-label="Select an option">
-            <mat-radio-button value="1" [checked]="rating==1" (click)="rate(1)">1</mat-radio-button>
-            <mat-radio-button value="2" [checked]="rating==2" (click)="rate(2)">2</mat-radio-button>
-            <mat-radio-button value="3" [checked]="rating==3" (click)="rate(3)">3</mat-radio-button>
-            <mat-radio-button value="4" [checked]="rating==4" (click)="rate(4)">4</mat-radio-button>
-            <mat-radio-button value="5" [checked]="rating==5" (click)="rate(5)">5</mat-radio-button>
-        </mat-radio-group>
+    <div *ngIf="!reviewGiven">
+        <h3>Leave a rating:</h3>
+        <div class="reviews">
+            <mat-radio-group aria-label="Select an option">
+                <mat-radio-button value="1" [checked]="rating==1" (click)="rate(1)">1</mat-radio-button>
+                <mat-radio-button value="2" [checked]="rating==2" (click)="rate(2)">2</mat-radio-button>
+                <mat-radio-button value="3" [checked]="rating==3" (click)="rate(3)">3</mat-radio-button>
+                <mat-radio-button value="4" [checked]="rating==4" (click)="rate(4)">4</mat-radio-button>
+                <mat-radio-button value="5" [checked]="rating==5" (click)="rate(5)">5</mat-radio-button>
+            </mat-radio-group>
 
-        Comments:
-        <textarea placeholder="Enter your review" [(ngModel)]="comment" value="comment"></textarea>
+            Comments:
+            <textarea placeholder="Enter your review" [(ngModel)]="comment" value="comment"></textarea>
 
-        <button *ngIf="!reviewGiven" (click)="submit()">Submit</button>
-        <div *ngIf="reviewGiven">Review given by : {{user}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Date posted: {{date}}</div>
+            <button (click)="submit()">Submit</button>
+        </div>
     </div>
+    <div  *ngIf="reviewGiven">
+        <h3>Reviews</h3>
+        <div class="reviewList">
+            <div *ngFor="let review of reviewList" class="reviewItem">
+                <div class="reviewer">
+                    <div>{{review.userName}}</div>
+                    <div>Rating : {{review.rating}}</div>
+                </div>
+                <p>Comments:<br/>{{review.message}}</p>
+                <p style="font-size: 10px;">Date posted: {{review.date}}</p>
+            </div>
+        </div>
+    </div>
+    
     
 </mat-dialog-content>
