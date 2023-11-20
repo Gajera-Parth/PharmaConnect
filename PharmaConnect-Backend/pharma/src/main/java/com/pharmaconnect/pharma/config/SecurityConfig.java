@@ -14,10 +14,10 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import com.pharmaconnect.pharma.filters.JwtAuthenticationFilter;
-
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.security.authentication.AuthenticationProvider;
 
+import com.pharmaconnect.pharma.filter.JwtAuthenticationFilter;
 import com.pharmaconnect.pharma.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -26,6 +26,7 @@ import lombok.RequiredArgsConstructor;
 @EnableWebSecurity
 @EnableMethodSecurity
 @RequiredArgsConstructor
+@EnableTransactionManagement
 public class SecurityConfig {
 
 

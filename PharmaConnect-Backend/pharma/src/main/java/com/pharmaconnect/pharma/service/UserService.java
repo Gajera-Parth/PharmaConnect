@@ -53,7 +53,8 @@ public class UserService implements UserDetailsService {
                 user.setDate_Of_Birth(Date.valueOf(requestMap.get("date_Of_Birth")));
                 user.setName(requestMap.get("name"));
                 user.setEmail(requestMap.get("email"));
-                user.setPassword(passwordEncoder.encode(requestMap.get("password")));
+                //user.setPassword(passwordEncoder.encode(requestMap.get("password")));
+                user.setPassword(optional.get().getPassword());
                 user.setPhone(requestMap.get("phone"));
     
                 // Parse updatedAt and createdAt using DateTimeFormatter.ISO_LOCAL_DATE_TIME
@@ -82,12 +83,14 @@ public class UserService implements UserDetailsService {
     private boolean validateUserDetails(Map<String, String> requestMap) {
         if (requestMap.containsKey("address") && requestMap.containsKey("date_Of_Birth")
                 && requestMap.containsKey("email") && requestMap.containsKey("name")
-                && requestMap.containsKey("password") && requestMap.containsKey("phone")
+                && requestMap.containsKey("phone")
                 && requestMap.containsKey("zipcode")) {
 
             return true;
         }
         return false;
     }
+
+
 
 }

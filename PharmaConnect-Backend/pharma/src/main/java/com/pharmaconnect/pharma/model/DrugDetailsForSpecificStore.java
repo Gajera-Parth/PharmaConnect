@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.entity;
+package com.pharmaconnect.pharma.model;
 
 
 import java.sql.Date;

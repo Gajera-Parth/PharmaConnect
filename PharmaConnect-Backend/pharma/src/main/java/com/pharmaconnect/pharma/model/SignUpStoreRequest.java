@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.dto;
+package com.pharmaconnect.pharma.model;
 
 import java.time.LocalDateTime;
 

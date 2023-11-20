@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.dto;
+package com.pharmaconnect.pharma.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class JwtAuthenticationResponseStore {
-  String token;
-  Long storeId;
+public class SignInRequest {
+  String email;
+  String password;
 }

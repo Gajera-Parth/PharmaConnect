@@ -19,7 +19,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.pharmaconnect.pharma.dao.StoreDao;
 import com.pharmaconnect.pharma.entity.Store;
-import com.pharmaconnect.pharma.utils.WorkingHours;
+import com.pharmaconnect.pharma.model.WorkingHours;
+
 import lombok.RequiredArgsConstructor;
 
 

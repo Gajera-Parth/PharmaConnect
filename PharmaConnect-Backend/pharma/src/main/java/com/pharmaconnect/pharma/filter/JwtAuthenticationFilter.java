@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.filters;
+package com.pharmaconnect.pharma.filter;
 
 import org.springframework.stereotype.Component;
 
