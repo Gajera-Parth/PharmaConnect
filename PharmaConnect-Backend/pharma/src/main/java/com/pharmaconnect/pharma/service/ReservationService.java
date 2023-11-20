@@ -202,9 +202,13 @@ public class ReservationService {
         logReservationDetails(reservation, releaseTime, comparisonResult);
     
         // Check if the reservation can be released
-        if (comparisonResult > 0 && !("Purchase".equals(reservation.getStatus()) || "Release".equals(reservation.getStatus()))) {
+        if (shouldReleaseReservationLock(comparisonResult, reservation.getStatus())) {
             releaseReservationLock(reservation);
         }
+    }
+    
+    private boolean shouldReleaseReservationLock(int comparisonResult, String status) {
+        return comparisonResult > 0 && !("Purchase".equals(status) || "Release".equals(status));
     }
     
     // Helper method to log reservation details
