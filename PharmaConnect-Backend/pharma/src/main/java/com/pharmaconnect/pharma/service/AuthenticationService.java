@@ -38,65 +38,78 @@ public class AuthenticationService {
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
         public ResponseEntity<JwtAuthenticationResponseUser> signUpUser(SignUpUserRequest request) {
                 authenticationProvider.setUserDetailsService(userService);
-            
+        
                 if (containsNullValues(request)) {
                     return createBadRequestResponse("Null values found.");
                 }
-            
-                if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+        
+                if (userExists(request.getEmail())) {
                     return createExpectationFailedResponse("User already exists.");
                 }
-            
+        
+                User user = saveUser(request);
+        
+                String jwt = jwtService.generateToken(user);
+        
+                return ResponseEntity
+                        .status(HttpStatus.OK)
+                        .body(buildJwtAuthenticationResponseUser(jwt, user.getEmail()));
+            }
+        
+            private boolean userExists(String email) {
+                return userRepository.findByEmail(email).isPresent();
+            }
+        
+            private User saveUser(SignUpUserRequest request) {
                 User user = buildUserFromRequest(request);
-            
                 try {
-                    user = userService.save(user);
+                    return userService.save(user);
                 } catch (DataIntegrityViolationException ex) {
                     throw new UserRegistrationException("Failed to register the user.");
                 }
-            
-                String jwt = jwtService.generateToken(user);
-            
-                return ResponseEntity
-                        .status(HttpStatus.OK)
-                        .body(
-                                JwtAuthenticationResponseUser.builder()
-                                        .token(jwt)
-                                        .errorMessage(null)
-                                        .emailId(user.getEmail())
-                                        .build()
-                );
+            }
+        
+            private JwtAuthenticationResponseUser buildJwtAuthenticationResponseUser(String jwt, String email) {
+                return JwtAuthenticationResponseUser.builder()
+                        .token(jwt)
+                        .errorMessage(null)
+                        .emailId(email)
+                        .build();
             }
             
             private boolean containsNullValues(SignUpUserRequest request) {
-                return request.getAddress() == null || request.getAddress().isEmpty() ||
-                        request.getEmail() == null || request.getEmail().isEmpty() ||
-                        request.getName() == null || request.getName().isEmpty() ||
-                        request.getPassword() == null || request.getPassword().isEmpty() ||
-                        request.getPhone() == null || request.getPhone().isEmpty() ||
-                        request.getZipcode() == null || request.getZipcode().isEmpty() ||
-                        request.getCreatedAt() == null ||
-                        request.getUpdatedAt() == null ||
-                        request.getDate_Of_Birth() == null;
+                return isNullOrEmpty(request.getAddress())
+                        || isNullOrEmpty(request.getEmail())
+                        || isNullOrEmpty(request.getName())
+                        || isNullOrEmpty(request.getPassword())
+                        || isNullOrEmpty(request.getPhone())
+                        || isNullOrEmpty(request.getZipcode())
+                        || request.getCreatedAt() == null
+                        || request.getUpdatedAt() == null
+                        || request.getDate_Of_Birth() == null;
+            }
+            
+            private boolean isNullOrEmpty(String value) {
+                return value == null || value.isEmpty();
             }
             
             private ResponseEntity<JwtAuthenticationResponseUser> createBadRequestResponse(String errorMessage) {
-                return ResponseEntity
-                        .status(HttpStatus.BAD_REQUEST)
-                        .body(JwtAuthenticationResponseUser.builder()
-                                .token(null)
-                                .errorMessage(errorMessage)
-                                .build());
-            }
+                JwtAuthenticationResponseUser response = JwtAuthenticationResponseUser.builder()
+                        .token(null)
+                        .errorMessage(errorMessage)
+                        .build();
+            
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+            }            
             
             private ResponseEntity<JwtAuthenticationResponseUser> createExpectationFailedResponse(String errorMessage) {
-                return ResponseEntity
-                        .status(HttpStatus.EXPECTATION_FAILED)
-                        .body(JwtAuthenticationResponseUser.builder()
-                                .token(null)
-                                .errorMessage(errorMessage)
-                                .build());
-            }
+                JwtAuthenticationResponseUser response = JwtAuthenticationResponseUser.builder()
+                        .token(null)
+                        .errorMessage(errorMessage)
+                        .build();
+            
+                return ResponseEntity.status(HttpStatus.EXPECTATION_FAILED).body(response);
+            }            
             
             private User buildUserFromRequest(SignUpUserRequest request) {
                 return User.builder()
@@ -112,53 +125,89 @@ public class AuthenticationService {
                         .build();
             }
 
-        public JwtAuthenticationResponseUser signInUser(SignInUserRequest request) {
-
+            public JwtAuthenticationResponseUser signInUser(SignInUserRequest request) {
                 authenticationProvider.setUserDetailsService(userService);
-                authenticationManager.authenticate(
-                                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
-                var user = userRepository.findByEmail(request.getEmail())
-                                .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
-                var jwt = jwtService.generateToken(user);
-
-                JwtAuthenticationResponseUser responseBuilder=new JwtAuthenticationResponseUser() ;
+                authenticateUser(request.getEmail(), request.getPassword());
+        
+                User user = findUserByEmail(request.getEmail());
+        
+                JwtAuthenticationResponseUser responseBuilder = buildJwtAuthenticationResponse(user);
+        
+                return responseBuilder;
+            }
+        
+            private void authenticateUser(String email, String password) {
+                authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
+            }
+        
+            private User findUserByEmail(String email) {
+                return userRepository.findByEmail(email)
+                        .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
+            }
+        
+            private JwtAuthenticationResponseUser buildJwtAuthenticationResponse(User user) {
+                String jwt = jwtService.generateToken(user);
+        
+                JwtAuthenticationResponseUser responseBuilder = new JwtAuthenticationResponseUser();
                 responseBuilder.setToken(jwt);
                 responseBuilder.setEmailId(user.getEmail());
                 responseBuilder.setUserId(user.getUserId());
-
+        
                 return responseBuilder;
-                
-        }
+            }
 
-        public JwtAuthenticationResponseStore signUpStore(SignUpStoreRequest request) {
+            public JwtAuthenticationResponseStore signUpStore(SignUpStoreRequest request) {
                 authenticationProvider.setUserDetailsService(storeService);
-                var store = Store
-                                .builder()
-                                .store_name(request.getStore_name())
-                                .manager_name(request.getManager_name())
-                                .address(request.getAddress())
-                                .email(request.getEmail())
-                                .password(passwordEncoder.encode(request.getPassword()))
-                                .phone(request.getPhone())
-                                .zipcode(request.getZipcode())
-                                .registration_number(request.getRegistration_number())
-                                .createdAt(request.getCreatedAt())
-                                .updatedAt(request.getUpdatedAt())
-                                .build();
+        
+                Store store = buildStoreFromRequest(request);
+                store = saveStore(store);
+        
+                String jwt = jwtService.generateToken(store);
+        
+                return buildJwtAuthenticationResponseStore(jwt, store.getStoreId());
+            }
+        
+            private Store buildStoreFromRequest(SignUpStoreRequest request) {
+                return Store.builder()
+                        .store_name(request.getStore_name())
+                        .manager_name(request.getManager_name())
+                        .address(request.getAddress())
+                        .email(request.getEmail())
+                        .password(passwordEncoder.encode(request.getPassword()))
+                        .phone(request.getPhone())
+                        .zipcode(request.getZipcode())
+                        .registration_number(request.getRegistration_number())
+                        .createdAt(request.getCreatedAt())
+                        .updatedAt(request.getUpdatedAt())
+                        .build();
+            }
+        
+            private Store saveStore(Store store) {
+                return storeService.save(store);
+            }
+        
+            private JwtAuthenticationResponseStore buildJwtAuthenticationResponseStore(String jwt, Long storeId) {
+                return JwtAuthenticationResponseStore.builder().token(jwt).storeId(storeId).build();
+            }
 
-                store = storeService.save(store);
-                var jwt = jwtService.generateToken(store);
-                return JwtAuthenticationResponseStore.builder().token(jwt).storeId(store.getStoreId()).build();
-        }
-
-        public JwtAuthenticationResponseStore signInStore(SignInStoreRequest request) {
+            public JwtAuthenticationResponseStore signInStore(SignInStoreRequest request) {
                 authenticationProvider.setUserDetailsService(storeService);
-                authenticationManager.authenticate(
-                                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
-                var store = storeRepository.findByEmail(request.getEmail())
-                                .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
-                var jwt = jwtService.generateToken(store);
-                return JwtAuthenticationResponseStore.builder().token(jwt).storeId(store.getStoreId()).build();
-        }
+                authenticateStore(request.getEmail(), request.getPassword());
+        
+                Store store = findStoreByEmail(request.getEmail());
+        
+                String jwt = jwtService.generateToken(store);
+        
+                return buildJwtAuthenticationResponseStore(jwt, store.getStoreId());
+            }
+        
+            private void authenticateStore(String email, String password) {
+                authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
+            }
+        
+            private Store findStoreByEmail(String email) {
+                return storeRepository.findByEmail(email)
+                        .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
+            }
 
 }

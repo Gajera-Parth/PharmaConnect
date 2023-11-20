@@ -10,13 +10,19 @@ import java.util.Properties;
 @Configuration
 public class MailConfig {
 
+    private static final String SMTP_HOST = "smtp.gmail.com";
+    private static final int SMTP_PORT = 587;
+    private static final String USERNAME = "unnatikapadia97@gmail.com";
+    private static final String PASSWORD = "goom nhif pqsl zfel";
+
     @Bean
     public JavaMailSender javaMailSender() {
+
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
-        mailSender.setHost("smtp.gmail.com");
-        mailSender.setPort(587);
-        mailSender.setUsername("unnatikapadia97@gmail.com");
-        mailSender.setPassword("goom nhif pqsl zfel");
+        mailSender.setHost(SMTP_HOST);
+        mailSender.setPort(SMTP_PORT);
+        mailSender.setUsername(USERNAME);
+        mailSender.setPassword(PASSWORD);
 
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");
