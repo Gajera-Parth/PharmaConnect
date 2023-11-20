@@ -52,4 +52,12 @@ export class StoreService {
   completePurchase(reservationId: number): Observable<any> {
     return this.http.post<any>(`http://localhost:8080/reservation/store/drug-purchase`, {"reservationId": reservationId});
   }
+
+  getStoreReviews(storeId: string | null): Observable<any>{
+    return this.http.get<any>(`http://localhost:8080/reviews/getStoreReviews/${storeId}`)
+  }
+
+  addStoreReviews(data: any): Observable<any>{
+    return this.http.post<any>(`http://localhost:8080/reviews/addStoreReviews`, data)
+  }
 }

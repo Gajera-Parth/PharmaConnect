@@ -37,6 +37,9 @@
 
         Comments:
         <textarea placeholder="Enter your review" [(ngModel)]="comment" value="comment"></textarea>
+
+        <button *ngIf="!reviewGiven" (click)="submit()">Submit</button>
+        <div *ngIf="reviewGiven">Review given by : {{user}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Date posted: {{date}}</div>
     </div>
     
 </mat-dialog-content>
