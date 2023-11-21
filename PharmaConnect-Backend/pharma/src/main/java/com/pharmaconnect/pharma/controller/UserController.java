@@ -65,4 +65,16 @@ public class UserController {
                 HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @PostMapping(path = "/update/password")
+    public ResponseEntity<String> updatePassword(@RequestBody(required = true) Map<String, String> requestMap) {
+        try {
+            return userService.updateUserPassword(requestMap);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResponseEntity<>("{\"message\":\"" + "Something went wrong" + "\"}",
+                    HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+
 }

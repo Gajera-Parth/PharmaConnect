@@ -48,30 +48,35 @@ export class ProductsComponent implements OnInit {
         dialogRef.afterClosed().subscribe(
           res => {
             if (res.isSave) {
-              this.storeDrugs.push({
-                drug_id: res.data.drug_id,
-                drug_name: this.drugsData.filter(x => x.code === res.data.code)[0].drug_name,
-                code: res.data.code,
-                quantity: res.data.quantity,
-                unit_price: res.data.unit_price,
-                company_name: this.drugsData.filter(x => x.code === res.data.code)[0].company_name,
-                production_date: this.drugsData.filter(x => x.code === res.data.code)[0].production_date,
-                expiration_date: this.drugsData.filter(x => x.code === res.data.code)[0].expiration_date,
-                prescription: true
-              });
-              this.storeDrugs = [...this.storeDrugs];
-              console.log(this.storeDrugs);
-              const storeId: number = +localStorage.getItem("storeId")!;
-              const insertData = {
-                drug_id: res.data.drug_id,
-                store_id: storeId,
-                unit_price: res.data.unit_price,      
-                quantity: res.data.quantity,
-                code: res.data.code
-              };
-              this.storeService.addDrug(insertData).subscribe((data) => {
-                console.log('Drug Inserted successfully'); 
-              }, (error) => {});
+              if (this.storeDrugs.filter(x => x.code === res.data.code).length > 0) {
+                this.UpdateDrug(res, 'add');
+              } else {
+                console.log(res.data.drug_id);
+                this.storeDrugs.push({
+                  drugId: res.data.drug_id,
+                  drug_name: this.drugsData.filter(x => x.code === res.data.code)[0].drug_name,
+                  code: res.data.code,
+                  quantity: res.data.quantity,
+                  unit_price: res.data.unit_price,
+                  company_name: this.drugsData.filter(x => x.code === res.data.code)[0].company_name,
+                  production_date: this.drugsData.filter(x => x.code === res.data.code)[0].production_date,
+                  expiration_date: this.drugsData.filter(x => x.code === res.data.code)[0].expiration_date,
+                  prescription: true
+                });
+                this.storeDrugs = [...this.storeDrugs];
+                console.log(this.storeDrugs);
+                const storeId: number = +localStorage.getItem("storeId")!;
+                const insertData = {
+                  drug_id: res.data.drug_id,
+                  store_id: storeId,
+                  unit_price: res.data.unit_price,      
+                  quantity: res.data.quantity,
+                  code: res.data.code
+                };
+                this.storeService.addDrug(insertData).subscribe((data) => {
+                  console.log('Drug Inserted successfully');
+                }, (error) => {});
+              }
             }
             this.addDialog.closeAll();
           });
@@ -94,36 +99,40 @@ export class ProductsComponent implements OnInit {
           res => {
             console.log(res);
             if (res.isSave) {
-              let updateItem: any;
-              this.storeDrugs = this.storeDrugs.map(x=> {
-                if(x.code === res.data.code) {
-                  updateItem = {
-                    drug_id: x.drugId,
-                    company_name: x.company_name,
-                    expiration_date: x.expiration_date,
-                    unit_price: x.unit_price,
-                    quantity: res.data.quantity,
-                    drug_name: res.data.medicineName,
-                    code: res.data.code
-                  };
-                  return updateItem;
-                }
-                return x;
-              });
-              const storeId: number = +localStorage.getItem("storeId")!;
-              const updateData = {
-                drug_id: updateItem.drug_id,
-                store_id: storeId,
-                unit_price: updateItem.unit_price,      
-                quantity: updateItem.quantity,
-                code: updateItem.code
-              };
-              this.storeService.updateDrug(updateData).subscribe((data) => {
-                console.log('Drug Updated successfully'); 
-              }, (error) => {});
+              this.UpdateDrug(res, 'update');
             }
             this.updateDialog.closeAll();
         });
+    }
+
+    UpdateDrug(res: any, type: string) {
+      let updateItem: any;
+      this.storeDrugs = this.storeDrugs.map(x=> {
+        if(x.code === res.data.code) {
+          updateItem = {
+            drugId: x.drugId,
+            company_name: x.company_name,
+            expiration_date: x.expiration_date,
+            unit_price: res.data.unit_price,
+            quantity: type === 'update' ? res.data.quantity : res.data.quantity + x.quantity,
+            drug_name: res.data.medicineName,
+            code: res.data.code
+          };
+          return updateItem;
+        }
+        return x;
+      });
+      const storeId: number = +localStorage.getItem("storeId")!;
+      const updateData = {
+        drug_id: updateItem.drugId,
+        store_id: storeId,
+        unit_price: updateItem.unit_price,      
+        quantity: updateItem.quantity,
+        code: updateItem.code
+      };
+      this.storeService.updateDrug(updateData).subscribe((data) => {
+        console.log('Drug Updated successfully'); 
+      }, (error) => {});
     }
 
     DeleteDialog(id:number){
