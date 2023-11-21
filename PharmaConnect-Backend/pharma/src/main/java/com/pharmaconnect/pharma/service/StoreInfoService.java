@@ -47,7 +47,7 @@ public class StoreInfoService {
                 Integer drugId = storeDrugPrice.getStoreDrugPriceId().getDrugId();
                 Integer quantity=storeDrugPrice.getQuantity();
                 drug=drugsDao.findByDrugId(drugId);
-                drugDetailsForSpecificStore.add(new DrugDetailsForSpecificStore(drugId, drug.getDrug_name(), drug.getCode(), drug.getUnit_price(), drug.getCompany_name(), drug.getProduction_date(), drug.getExpiration_date(), drug.getPrescription(), drug.getDescription(), quantity));
+                drugDetailsForSpecificStore.add(new DrugDetailsForSpecificStore(drugId, drug.getDrug_name(), drug.getCode(), storeDrugPrice.getUnit_price(), drug.getCompany_name(), drug.getProduction_date(), drug.getExpiration_date(), drug.getPrescription(), drug.getDescription(), quantity));
                 //drugsforSpecificStore.add(drugId);             
             }
         }
