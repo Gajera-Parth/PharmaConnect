@@ -29,9 +29,9 @@ import lombok.RequiredArgsConstructor;
 public class StoreService implements UserDetailsService{
 
     @Autowired
-    private final StoreDao storeRepository;
+    private  StoreDao storeRepository;
 
-    private final PasswordEncoder passwordEncoder;
+    private PasswordEncoder passwordEncoder;
 
     public Store save(Store newStore) {
         if (newStore.getStoreId() == null) {
@@ -48,7 +48,39 @@ public class StoreService implements UserDetailsService{
          return storeRepository.findByEmail(username)
                         .orElseThrow(() -> new UsernameNotFoundException("Store not found"));
     }
-    
+
+    public ResponseEntity<String> updateStorePassword(Map<String, String> requestMap) {
+        if (validateStorePasswordDetails(requestMap)) {
+            Long storeId = Long.valueOf(requestMap.get("storeId"));
+            String currentPassword = requestMap.get("currentPassword");
+            String newPassword = requestMap.get("newPassword");
+
+            Optional<Store> optional = storeRepository.findById(storeId);
+
+            if (optional.isPresent()) {
+                Store store = optional.get();
+
+                // Check if the current password matches
+                if (passwordEncoder.matches(currentPassword, store.getPassword())) {
+                    // Update the password
+                    store.setPassword(passwordEncoder.encode(newPassword));
+                    storeRepository.save(store);
+
+                    return new ResponseEntity<>("{\"message\":\"Store Password Updated Successfully\"}", HttpStatus.OK);
+                } else {
+                    return new ResponseEntity<>("{\"message\":\"Current password is incorrect\"}", HttpStatus.BAD_REQUEST);
+                }
+            } else {
+                return new ResponseEntity<>("{\"message\":\"Store not found in the database.\"}", HttpStatus.BAD_REQUEST);
+            }
+        } else {
+            return new ResponseEntity<>("{\"message\":\"Invalid Data.\"}", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    public boolean validateStorePasswordDetails(Map<String, String> requestMap) {
+        return requestMap.containsKey("storeId") && requestMap.containsKey("currentPassword") && requestMap.containsKey("newPassword");
+    }
     
     public ResponseEntity<String> updateStoreProfile(Map<String, String> requestMap) {
 
@@ -97,27 +129,23 @@ public class StoreService implements UserDetailsService{
             return new ResponseEntity<>("{\"message\":\"Invalid Data.\"}", HttpStatus.BAD_REQUEST);
         }
     }
+
     private boolean validateStoreDetails(Map<String, String> requestMap) {
-        if (requestMap.containsKey("storeId") 
-                && requestMap.containsKey("email")
-                && requestMap.containsKey("address") 
-                && requestMap.containsKey("manager_name")
-                && requestMap.containsKey("password") 
-                && requestMap.containsKey("phone")
-                && requestMap.containsKey("registration_number")
-                && requestMap.containsKey("store_name")
-                && requestMap.containsKey("updatedAt")
-                && requestMap.containsKey("monday")
-                && requestMap.containsKey("tuesday")
-                && requestMap.containsKey("wednesday")
-                && requestMap.containsKey("thursday")
-                && requestMap.containsKey("friday")
-                && requestMap.containsKey("saturday")
-                && requestMap.containsKey("sunday")        
-                ) 
-                {
-            return true;
+        String[] requiredKeys = {
+            "storeId", "email", "address", "manager_name", "password", "phone",
+            "registration_number", "store_name", "updatedAt", "monday", "tuesday",
+            "wednesday", "thursday", "friday", "saturday", "sunday"
+        };
+    
+        for (String key : requiredKeys) {
+            if (!requestMap.containsKey(key)) {
+                return false;
+            }
         }
-        return false;
+    
+        return true;
     }
+
+
+
 }

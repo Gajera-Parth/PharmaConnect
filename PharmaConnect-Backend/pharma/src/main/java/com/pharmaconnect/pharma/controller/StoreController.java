@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,12 +42,12 @@ public class StoreController {
         return store;
     }
 
-    @GetMapping(path = "/availableDrugsFor/{storeId}")
+    @GetMapping(path = "/availableDrugsForStore/{storeId}")
     public List<DrugDetailsForSpecificStore> findDrugDetailsForSpecificStore(@PathVariable Long storeId) {
         return storeInfoService.findDrugDetailsForSpecificStore(storeId);
     }
 
-    @GetMapping(path = "/availableStoresFor/{drugId}")
+    @GetMapping(path = "/availableStoresForDrug/{drugId}")
     public List<StoreDetailsForSpecificDrug> findStoreDetailsForSpecificDrug(@PathVariable Long drugId) {
         return storeInfoService.findStoreDetailsForSpecificDrug(drugId);
     }
@@ -54,6 +55,17 @@ public class StoreController {
     @PostMapping(path = "/update/profile")
     public ResponseEntity<String> updateStoreProfile(@RequestBody(required = true) Map<String, String> requestMap) {
         return storeService.updateStoreProfile(requestMap);
+    }
+
+    @PostMapping(path = "/update/password")
+    public ResponseEntity<String> updateStorePassword(@RequestBody(required = true) Map<String, String> requestMap) {
+        try {
+            return storeService.updateStorePassword(requestMap);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResponseEntity<>("{\"message\":\"" + "Something went wrong" + "\"}",
+                    HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
 }
