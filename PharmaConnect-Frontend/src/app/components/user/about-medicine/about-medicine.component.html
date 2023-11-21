@@ -83,11 +83,11 @@
                 <div class="store-section" style="align-items: center;">
                     <div>
                         <mat-label>Quantity</mat-label>
-                        <input type="number" matInput class="input-box-margins" style="width: 5em;" [(ngModel)]="store.bookQuantity">
+                        <input type="number" matInput class="input-box-margins" min="1" style="width: 5em;" [(ngModel)]="store.bookQuantity">
                     </div>
                     <div>
                         <mat-label>Reserve for (in mins.)</mat-label>
-                        <input type="number" matInput class="input-box-margins" style="width: 10em;" [(ngModel)]="store.lockAcquiredTime">
+                        <input type="number" matInput class="input-box-margins" min="10" style="width: 10em;" [(ngModel)]="store.lockAcquiredTime">
                     </div>
                     <button mat-raised-button color="primary" (click)="reserveDrug(store)">Reserve</button>
                 </div>

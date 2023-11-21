@@ -63,11 +63,11 @@ export class StoreService {
   }
 
   getStoreReviews(storeId: string | null): Observable<any>{
-    return this.http.get<any>(`http://localhost:8080/reviews/getStoreReviews/${storeId}`)
+    return this.http.get<any>(`${environment.apiUrl}/reviews/getStoreReviews/${storeId}`)
   }
 
   addStoreReviews(data: any): Observable<any>{
-    return this.http.post<any>(`http://localhost:8080/reviews/addStoreReviews`, data)
+    return this.http.post<any>(`${environment.apiUrl}/reviews/addStoreReviews`, data)
   }
 
 }

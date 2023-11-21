@@ -19,7 +19,7 @@ export class DonatebloodDialogComponent {
     firstName: new FormControl('',Validators.required),
     lastName: new FormControl('',Validators.required),
     address: new FormControl('',Validators.required),
-    age: new FormControl('',[Validators.min(0)]),
+    age: new FormControl(18),
     email: new FormControl('',[Validators.required,Validators.email]),
     phone: new FormControl('',Validators.required),
     bloodgroup: new FormControl('',Validators.required),
