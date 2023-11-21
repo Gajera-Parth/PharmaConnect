@@ -1,6 +1,7 @@
 <mat-spinner *ngIf="isLoading"></mat-spinner>
 
 <div class="find-stores-page" *ngIf="!isLoading">
+    <h1>Find Stores</h1>
     <div class="filter-by">
         <label>Filter by:</label>
         <mat-radio-group aria-label="Select an option" color="primary" [(ngModel)]="filterBy" (change)="onFilterChange()">
