@@ -43,7 +43,7 @@ public class DrugServcie {
                 HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    private boolean validateNewDrug(Map<String, String> requestMap) {
+    public boolean validateNewDrug(Map<String, String> requestMap) {
         return requestMap.containsKey("code") &&
                requestMap.containsKey("store_id") &&
                requestMap.containsKey("unit_price") &&
@@ -51,7 +51,7 @@ public class DrugServcie {
                requestMap.containsKey("quantity");
     }
 
-    private StoreDrugPrice getStoreDrugPriceFromMap(Map<String, String> requestMap) {
+    StoreDrugPrice getStoreDrugPriceFromMap(Map<String, String> requestMap) {
         StoreDrugPrice storeDrugPrice = new StoreDrugPrice();
         storeDrugPrice.setStoreDrugPriceId(new StoreDrug(Integer.parseInt(requestMap.get("drug_id")),
                 Integer.parseInt(requestMap.get("store_id"))));
