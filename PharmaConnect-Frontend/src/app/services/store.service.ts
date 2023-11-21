@@ -61,4 +61,13 @@ export class StoreService {
   completePurchase(reservationId: number): Observable<any> {
     return this.http.post<any>(`${environment.apiUrl}/reservation/store/drug-purchase`, {"reservationId": reservationId});
   }
+
+  getStoreReviews(storeId: string | null): Observable<any>{
+    return this.http.get<any>(`${environment.apiUrl}/reviews/getStoreReviews/${storeId}`)
+  }
+
+  addStoreReviews(data: any): Observable<any>{
+    return this.http.post<any>(`${environment.apiUrl}/reviews/addStoreReviews`, data)
+  }
+
 }
