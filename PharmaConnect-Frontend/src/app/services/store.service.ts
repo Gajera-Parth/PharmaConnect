@@ -15,7 +15,7 @@ export class StoreService {
   }
 
   getDrugsForStore(storeId: string | null): Observable<any> {
-    return this.http.get<any>(`${environment.apiUrl}/store/availableDrugsFor/${storeId}`);
+    return this.http.get<any>(`${environment.apiUrl}/store/availableDrugsForStore/${storeId}`);
   }
 
   getStorePurchases(storeId: string | null): Observable<any> {
