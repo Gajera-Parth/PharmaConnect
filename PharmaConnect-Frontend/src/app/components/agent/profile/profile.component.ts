@@ -9,6 +9,7 @@ import { StoreService } from 'src/app/services/store.service';
   styleUrls: ['./profile.component.sass']
 })
 export class ProfileComponent implements OnInit {
+  public storeUpdatePassword !: FormGroup;
   public storeProfileForm !: FormGroup;
   public submitted: boolean = false;
   constructor(
@@ -23,7 +24,6 @@ export class ProfileComponent implements OnInit {
       storeName: new FormControl('', [Validators.required]),
       managerName: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(6), Validators.maxLength(15)]),
       mobile: new FormControl('', [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
       address: new FormControl('', [Validators.required]),
       zip: new FormControl('', [Validators.required]),
@@ -64,14 +64,16 @@ export class ProfileComponent implements OnInit {
         to: ''
       })
     });
+    this.storeUpdatePassword = new FormGroup({
+      currentPassword: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)]),
+      newPassword: new FormControl('', [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\W).+$"), Validators.minLength(8), Validators.maxLength(16)])
+    });
     this.storeService.getProfile(storeId, {"role": "ROLE_ADMIN"}, token).subscribe((data) => {
-      console.log(data);
       const workingHours = JSON.parse(data.working_hours);
       this.storeProfileForm = new FormGroup({
         storeName: new FormControl(data.store_name, [Validators.required]),
         managerName: new FormControl(data.manager_name, [Validators.required]),
         email: new FormControl(data.email, [Validators.required, Validators.email]),
-        password: new FormControl(data.password, [Validators.required, Validators.pattern("^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,10}$"), Validators.minLength(6), Validators.maxLength(15)]),
         mobile: new FormControl(data.phone, [Validators.required, Validators.pattern("^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$")]),
         address: new FormControl(data.address, [Validators.required]),
         zip: new FormControl(data.zipcode, [Validators.required]),
@@ -143,7 +145,6 @@ export class ProfileComponent implements OnInit {
       email: this.storeProfileForm.get('email')?.value,
       address: this.storeProfileForm.get('address')?.value,
       manager_name: this.storeProfileForm.get('managerName')?.value,
-      password: this.storeProfileForm.get('password')?.value,
       phone: this.storeProfileForm.get('mobile')?.value,
       registration_number: this.storeProfileForm.get('registrationNumber')?.value,
       store_name: this.storeProfileForm.get('storeName')?.value,
@@ -161,7 +162,23 @@ export class ProfileComponent implements OnInit {
       console.log(response);
     }, error => {
       alert("An error occured");
-    })
+    });
+    const isUserPasswordUpdateAllowed = this.storeUpdatePassword.controls['currentPassword'].value && this.storeUpdatePassword.controls['currentPassword'].value !== '' &&
+      this.storeUpdatePassword.controls['newPassword'].value && this.storeUpdatePassword.controls['newPassword'].value !== '';
+
+    if (isUserPasswordUpdateAllowed) {
+      const token = localStorage.getItem("token");
+      const updatePasswordRequest = {
+        storeId: storeId,
+        currentPassword: this.storeUpdatePassword.controls['currentPassword'].value,
+        newPassword: this.storeUpdatePassword.controls['newPassword'].value
+      };
+      this.storeService.updatePassword(updatePasswordRequest, token).subscribe(response => {
+        alert(response.message);
+      }, error => {
+        alert(error.message);
+      });
+    }
   }
 
   generateTimeString(day: string) {

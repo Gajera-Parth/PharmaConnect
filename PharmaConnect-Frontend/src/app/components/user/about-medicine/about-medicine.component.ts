@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
-import { BuyDialogComponent } from '../dialog/buy-dialog/buy-dialog.component';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
+import { StoreinfoDialogComponent } from '../dialog/storeinfo-dialog/storeinfo-dialog.component';
 
 @Component({
   selector: 'app-about-medicine',
@@ -57,13 +57,22 @@ export class AboutMedicineComponent implements OnInit {
     const dialogRef = this.InfoDialog.open(MedDialogComponent, dialogConfig);
   }
 
+  KnowMore(store:any) {
+    const dialogConfig = new MatDialogConfig();
+
+    dialogConfig.data = store;
+
+    const dialogRef = this.InfoDialog.open(StoreinfoDialogComponent, dialogConfig);
+  }
+  
+
   findStoresForDrugs(drug:any) {
       this.buyNowClicked = true;
       this.buy_med = drug;
       this.filteredStores = [];
       this.userService.getStoresForMedicines(drug.drugId).subscribe(data => {
         for (let i of data) {
-          this.filteredStores.push({...i, bookQuantity: 0, lockAcquiredTime: 180})
+          this.filteredStores.push({...i, bookQuantity: 1, lockAcquiredTime: 10})
         }
         console.log(this.filteredStores);
       }, error => {

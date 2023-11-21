@@ -1,0 +1,60 @@
+<div class="title">
+    <h2 mat-dialog-title>{{store.store_name}}</h2>
+    <mat-icon class="cross" (click)="close()">close</mat-icon>
+</div>
+<mat-dialog-content class="mat-typography">
+    <h3>Details</h3>
+    <div class="details">
+            <p>Address: {{store.address}}</p>
+            <p>Working Hours: {{store.working_hours}} hrs</p>
+    </div>
+    <h3>Contact</h3>
+    <div class="manager">
+        <div class="store-section">
+            <mat-icon aria-hidden="false" aria-label="Manager icon" fontIcon="manager"></mat-icon>
+            <p>{{store.manager_name}}</p>
+        </div>
+        <div class="store-section">
+            <mat-icon aria-hidden="false" aria-label="Email icon" fontIcon="email"></mat-icon>
+            <p>{{store.email}}</p>
+        </div>
+        <div class="store-section">
+            <mat-icon aria-hidden="false" aria-label="Phone icon" fontIcon="phone"></mat-icon>
+            <p>{{store.phone}}</p>
+        </div>
+        <hr/>
+    </div>
+
+    <div *ngIf="!reviewGiven">
+        <h3>Leave a rating:</h3>
+        <div class="reviews">
+            <mat-radio-group aria-label="Select an option">
+                <mat-radio-button value="1" [checked]="rating==1" (click)="rate(1)">1</mat-radio-button>
+                <mat-radio-button value="2" [checked]="rating==2" (click)="rate(2)">2</mat-radio-button>
+                <mat-radio-button value="3" [checked]="rating==3" (click)="rate(3)">3</mat-radio-button>
+                <mat-radio-button value="4" [checked]="rating==4" (click)="rate(4)">4</mat-radio-button>
+                <mat-radio-button value="5" [checked]="rating==5" (click)="rate(5)">5</mat-radio-button>
+            </mat-radio-group>
+
+            Comments:
+            <textarea placeholder="Enter your review" [(ngModel)]="comment" value="comment"></textarea>
+
+            <button (click)="submit()">Submit</button>
+        </div>
+    </div>
+    <div  *ngIf="reviewGiven">
+        <h3>Reviews</h3>
+        <div class="reviewList">
+            <div *ngFor="let review of reviewList" class="reviewItem">
+                <div class="reviewer">
+                    <div>{{review.userName}}</div>
+                    <div>Rating : {{review.rating}}</div>
+                </div>
+                <p>Comments:<br/>{{review.message}}</p>
+                <p style="font-size: 10px;">Date posted: {{review.date}}</p>
+            </div>
+        </div>
+    </div>
+    
+    
+</mat-dialog-content>

@@ -92,7 +92,7 @@ public class StoreService implements UserDetailsService{
                 store.setEmail(requestMap.get("email"));
                 store.setAddress(requestMap.get("address"));
                 store.setManager_name(requestMap.get("manager_name"));
-                store.setPassword(passwordEncoder.encode(requestMap.get("password")));
+                store.setPassword(passwordEncoder.encode(optional.get().getPassword()));
                 store.setPhone(requestMap.get("phone"));
                 store.setRegistration_number(requestMap.get("registration_number"));
                 store.setStore_name(requestMap.get("store_name"));
@@ -131,16 +131,24 @@ public class StoreService implements UserDetailsService{
     }
 
     private boolean validateStoreDetails(Map<String, String> requestMap) {
-        String[] requiredKeys = {
-            "storeId", "email", "address", "manager_name", "password", "phone",
-            "registration_number", "store_name", "updatedAt", "monday", "tuesday",
-            "wednesday", "thursday", "friday", "saturday", "sunday"
-        };
-    
-        for (String key : requiredKeys) {
-            if (!requestMap.containsKey(key)) {
-                return false;
-            }
+        if (requestMap.containsKey("storeId") 
+                && requestMap.containsKey("email")
+                && requestMap.containsKey("address") 
+                && requestMap.containsKey("manager_name")
+                && requestMap.containsKey("phone")
+                && requestMap.containsKey("registration_number")
+                && requestMap.containsKey("store_name")
+                && requestMap.containsKey("updatedAt")
+                && requestMap.containsKey("monday")
+                && requestMap.containsKey("tuesday")
+                && requestMap.containsKey("wednesday")
+                && requestMap.containsKey("thursday")
+                && requestMap.containsKey("friday")
+                && requestMap.containsKey("saturday")
+                && requestMap.containsKey("sunday")
+                ) 
+                {
+            return true;
         }
     
         return true;

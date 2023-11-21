@@ -1,5 +1,5 @@
 <div class="list-item">
-    <h1><a routerLink="/signup">{{store.displayName.text}}</a></h1>
+    <h1><a>{{store.displayName.text}}</a></h1>
     <div *ngIf="store.formattedAddress" class="address">
         <mat-icon aria-hidden="false" aria-label="Home icon" fontIcon="home"></mat-icon>
         <p>{{store.formattedAddress}}</p>
@@ -13,11 +13,11 @@
         <p><b>{{store.rating}}</b> stars on Google</p>
     </div>
     <div class="isOpen">
-        <div class="open" *ngIf="store.regularOpeningHours.openNow">
+        <div class="open" *ngIf="store.regularOpeningHours && store.regularOpeningHours.openNow">
             <mat-icon aria-hidden="false" aria-label="Clock icon" fontIcon="watch"></mat-icon>
             <p class="open"><b>Open Now</b></p>
         </div>
-        <div class="closed" *ngIf="!store.regularOpeningHours.openNow">
+        <div class="closed" *ngIf="store.regularOpeningHours && !store.regularOpeningHours.openNow">
             <mat-icon aria-hidden="false" aria-label="Clock icon" fontIcon="watch"></mat-icon>
             <p class="closed"><b>Closed</b></p>
         </div>
