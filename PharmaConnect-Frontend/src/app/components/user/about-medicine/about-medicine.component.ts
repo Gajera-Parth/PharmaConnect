@@ -3,6 +3,7 @@ import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
+import { StoreinfoDialogComponent } from '../dialog/storeinfo-dialog/storeinfo-dialog.component';
 
 @Component({
   selector: 'app-about-medicine',
@@ -55,6 +56,15 @@ export class AboutMedicineComponent implements OnInit {
 
     const dialogRef = this.InfoDialog.open(MedDialogComponent, dialogConfig);
   }
+
+  KnowMore(store:any) {
+    const dialogConfig = new MatDialogConfig();
+
+    dialogConfig.data = store;
+
+    const dialogRef = this.InfoDialog.open(StoreinfoDialogComponent, dialogConfig);
+  }
+  
 
   findStoresForDrugs(drug:any) {
       this.buyNowClicked = true;

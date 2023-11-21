@@ -21,7 +21,7 @@
                     </mat-card-title>
                     <mat-card-subtitle>
                         <div>{{drug.company_name}}</div>
-                        <a class="learn-more" (click)="LearnMore(drug)">Learn More</a>
+                        <a class="more-info" (click)="LearnMore(drug)">Learn More</a>
                     </mat-card-subtitle>
                 </div>
                 <div class="right">
@@ -58,6 +58,7 @@
                     </mat-card-title>
                     <mat-card-subtitle>
                         <div>{{store.address}}, {{store.zipcode}}</div>
+                        <div><a class="more-info" (click)="KnowMore(store)">Know More</a></div>
                     </mat-card-subtitle>
                 </div>
                 <div class="right">
@@ -78,19 +79,6 @@
                 </div>
             </mat-card-header>
             <mat-card-content class="dashboard-card-content">
-                <hr/>
-                <div class="store-section">
-                    <mat-icon aria-hidden="false" aria-label="Manager icon" fontIcon="manager"></mat-icon>
-                    <p>{{store.manager_name}}</p>
-                </div>
-                <div class="store-section">
-                    <mat-icon aria-hidden="false" aria-label="Email icon" fontIcon="email"></mat-icon>
-                    <p>{{store.email}}</p>
-                </div>
-                <div class="store-section">
-                    <mat-icon aria-hidden="false" aria-label="Phone icon" fontIcon="phone"></mat-icon>
-                    <p>{{store.phone}}</p>
-                </div>
                 <hr/>
                 <div class="store-section" style="align-items: center;">
                     <div>
