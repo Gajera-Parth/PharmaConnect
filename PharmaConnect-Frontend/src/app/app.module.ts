@@ -52,7 +52,6 @@ import { FindStoresComponent } from './components/user/find-stores/find-stores.c
 import { StoreListItemComponent } from './components/user/find-stores/store-list-item/store-list-item.component';
 import { MedDialogComponent } from './components/user/dialog/med-dialog/med-dialog.component';
 import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
-import { BuyDialogComponent } from './components/user/dialog/buy-dialog/buy-dialog.component';
 import { DonatebloodDialogComponent } from './components/user/dialog/donateblood-dialog/donateblood-dialog.component';
 import { UserProfileComponent } from './components/user/profile/profile.component';
 import { ReservationsComponent } from './components/agent/reservations/reservations.component';
@@ -88,7 +87,6 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
         UserProfileComponent,
         MedDialogComponent,
         BloodDonationComponent,
-        BuyDialogComponent,
         DonatebloodDialogComponent,
         FindStoresComponent,
         StoreListItemComponent,

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
-import { BuyDialogComponent } from '../dialog/buy-dialog/buy-dialog.component';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
 
