@@ -2,6 +2,7 @@ package com.pharmaconnect.pharma.entity;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.*;
@@ -18,10 +19,11 @@ import lombok.ToString;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
 @ToString
 @Builder
 @Table(name = "RESERVATION")
+@Entity
+@DynamicUpdate
 public class Reservation {
 
     @Id

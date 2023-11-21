@@ -12,18 +12,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.hibernate.Cache;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.FileCopyUtils;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -38,14 +42,21 @@ import com.pharmaconnect.pharma.entity.Store;
 import com.pharmaconnect.pharma.entity.StoreDrug;
 import com.pharmaconnect.pharma.entity.StoreDrugPrice;
 import com.pharmaconnect.pharma.entity.User;
-import com.pharmaconnect.pharma.utils.ReservationEmailDetails;
-import com.pharmaconnect.pharma.utils.StoreReservationDetails;
-import com.pharmaconnect.pharma.utils.UserReservationDetails;
-
+import com.pharmaconnect.pharma.model.ReservationEmailDetails;
+import com.pharmaconnect.pharma.model.StoreReservationDetails;
+import com.pharmaconnect.pharma.model.UserReservationDetails;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
 
 @Service
+@Component
 public class ReservationService {
 
     @Autowired
@@ -66,6 +77,12 @@ public class ReservationService {
     @Autowired
     private StoreDao storeDao;
 
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private EntityManager entityManager;
+
     @Value("${mail.username}")
     private String sender;
 
@@ -83,7 +100,7 @@ public class ReservationService {
                 reservation.setStoreId(Long.parseLong(requestMap.get("store_id")));
                 reservation.setDrugId(Integer.parseInt(requestMap.get("drug_id")));
                 reservation.setUserEmail(requestMap.get("user_email"));
-                reservation.setStatus("Held");
+                reservation.setStatus("Waiting");
                 reservation.setLockAcquiredTime(LocalDateTime.now());
                 reservation.setQuantityNeeded(Integer.parseInt(requestMap.get("quantity")));
                 lockReleaseTime = LocalDateTime.now().plusMinutes(Integer.parseInt(requestMap.get("lockAcquiredTime")));
@@ -114,6 +131,7 @@ public class ReservationService {
                 reservationEmailDetails.setReservationId(reservation.getReservationId());
 
                 sendHtmlMail(reservationEmailDetails);
+                checkLocksAndRelease();
 
                 return new ResponseEntity<String>("{\"message\":\"" + "Medicine is Reserved Successfully" + "\"}",
                         HttpStatus.OK);
@@ -133,9 +151,29 @@ public class ReservationService {
 
     }
 
+    @Transactional(propagation = Propagation.REQUIRED)
     @Scheduled(fixedDelay = 60000) // Run every minute, adjust as needed
     public void checkLocksAndRelease() {
 
+        
+        // Session session = sessionFactory.openSession();
+        sessionFactory.getCache().evictAllRegions();
+        // if (session != null) {
+        //     session.clear();
+        //      System.out.println("________________________________session cleared::::" 
+        //         + "\n_____________________________________________________________________");
+        // }
+
+        // // Evict data from all query regions in the second-level cache
+        // Cache cache = sessionFactory.getCache();
+        // if (cache != null) {
+        //     cache.evictAllRegions();
+        //      System.out.println("________________________________cache cleared::::" 
+        //         + "\n_____________________________________________________________________");
+
+        // }
+    
+       
         List<Reservation> reservationsToRelease = reservationRepository.findReservationsToRelease();
 
         System.out.println("________________________________\nReservationsToRelease::::" + reservationsToRelease
@@ -157,8 +195,8 @@ public class ReservationService {
 
                     System.out.println("Inside if loop ,Reservation Status::::" + reservation.getStatus());
                     // Release the lock by updating the status to "Release"
-                    reservation.setStatus("Release");
-                    reservationRepository.save(reservation);
+                   reservation.setStatus("Release");
+                   reservationRepository.save(reservation);
 
                     Integer store_id = reservation.getStoreId().intValue();
                     Integer drug_id = reservation.getDrugId();
@@ -177,44 +215,6 @@ public class ReservationService {
         }
     }
 
-    // @Async
-    // public void continuouslyCheckLocksAndRelease() {
-    // while (true) {
-    // try {
-    // LocalDateTime currentTime = LocalDateTime.now();
-    // List<Reservation> reservationsToRelease =
-    // reservationRepository.findReservationsToRelease(currentTime);
-
-    // for (Reservation reservation : reservationsToRelease) {
-    // if (!"Purchase".equals(reservation.getStatus())) {
-    // releaseLock(reservation);
-    // }
-    // }
-
-    // // Sleep for a specific interval (e.g., 1 minute)
-    // Thread.sleep(60000);
-    // } catch (InterruptedException e) {
-    // Thread.currentThread().interrupt();
-    // }
-    // }
-    // }
-
-    // private void releaseLock(Reservation reservation) {
-    // // Release the lock by updating the status to "Release"
-    // reservationRepository.save(reservation);
-
-    // Integer store_id = reservation.getStoreId().intValue();
-    // Integer drug_id = reservation.getDrugId();
-
-    // Optional<StoreDrugPrice> optional =
-    // storeDrugPriceDao.findByStoreDrugPriceId(new StoreDrug(drug_id, store_id));
-    // if (optional.isPresent()) {
-    // StoreDrugPrice updatedValues = optional.get();
-    // updatedValues.setQuantity(updatedValues.getQuantity() +
-    // reservation.getQuantityNeeded());
-    // storeDrugPriceDao.save(updatedValues);
-    // }
-    // }
 
     public ResponseEntity<String> purchaseMedicine(Map<String, String> requestMap) {
         Optional<Reservation> reservationOptional = reservationRepository

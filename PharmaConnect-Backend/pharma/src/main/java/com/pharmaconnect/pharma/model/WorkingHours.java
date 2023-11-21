@@ -1,4 +1,4 @@
-package com.pharmaconnect.pharma.utils;
+package com.pharmaconnect.pharma.model;
 
 
 import lombok.AllArgsConstructor;

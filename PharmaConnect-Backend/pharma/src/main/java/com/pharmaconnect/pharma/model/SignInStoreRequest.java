@@ -1,4 +1,7 @@
-package com.pharmaconnect.pharma.dto;
+package com.pharmaconnect.pharma.model;
+
+
+
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +12,9 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class SignInRequest {
-  String email;
-  String password;
+public class SignInStoreRequest {
+
+    String email;
+    String password;
+
 }

@@ -6,13 +6,12 @@ import java.util.Optional;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-
-import com.pharmaconnect.pharma.dto.JwtAuthenticationResponseStore;
-import com.pharmaconnect.pharma.dto.JwtAuthenticationResponseUser;
-import com.pharmaconnect.pharma.dto.SignInStoreRequest;
-import com.pharmaconnect.pharma.dto.SignInUserRequest;
-import com.pharmaconnect.pharma.dto.SignUpStoreRequest;
-import com.pharmaconnect.pharma.dto.SignUpUserRequest;
+import com.pharmaconnect.pharma.model.JwtAuthenticationResponseStore;
+import com.pharmaconnect.pharma.model.JwtAuthenticationResponseUser;
+import com.pharmaconnect.pharma.model.SignInStoreRequest;
+import com.pharmaconnect.pharma.model.SignInUserRequest;
+import com.pharmaconnect.pharma.model.SignUpStoreRequest;
+import com.pharmaconnect.pharma.model.SignUpUserRequest;
 import com.pharmaconnect.pharma.service.AuthenticationService;
 
 import lombok.RequiredArgsConstructor;

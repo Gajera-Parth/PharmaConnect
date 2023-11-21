@@ -24,8 +24,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService {
 
-    private final UserDao userRepository;
-    private final PasswordEncoder passwordEncoder;
+    private  UserDao userRepository;
+    private  PasswordEncoder passwordEncoder;
 
     public User save(User newUser) {
         if (newUser.getUserId() == null) {
@@ -46,30 +46,31 @@ public class UserService implements UserDetailsService {
 
         if (validateUserDetails(requestMap)) {
             Optional<User> optional = userRepository.findByEmail(requestMap.get("email"));
-    
+
             if (optional.isPresent()) {
                 User user = optional.get();
                 user.setAddress(requestMap.get("address"));
                 user.setDate_Of_Birth(Date.valueOf(requestMap.get("date_Of_Birth")));
                 user.setName(requestMap.get("name"));
                 user.setEmail(requestMap.get("email"));
-                user.setPassword(passwordEncoder.encode(requestMap.get("password")));
+                //user.setPassword(passwordEncoder.encode(requestMap.get("password")));
+                user.setPassword(optional.get().getPassword());
                 user.setPhone(requestMap.get("phone"));
-    
+
                 // Parse updatedAt and createdAt using DateTimeFormatter.ISO_LOCAL_DATE_TIME
                 try {
                     LocalDateTime updatedDateTime = LocalDateTime.parse(requestMap.get("updatedAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
                     LocalDateTime createdDateTime = LocalDateTime.parse(requestMap.get("createdAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-    
+
                     user.setUpdatedAt(updatedDateTime);
                     user.setCreatedAt(createdDateTime);
                 } catch (DateTimeParseException e) {
                     return new ResponseEntity<>("{\"message\":\"Invalid date format.\"}", HttpStatus.BAD_REQUEST);
                 }
-    
+
                 user.setZipcode(requestMap.get("zipcode"));
                 userRepository.save(user);
-    
+
                 return new ResponseEntity<>("{\"message\":\"User Details Updated Successfully\"}", HttpStatus.OK);
             } else {
                 return new ResponseEntity<>("{\"message\":\"User not found in the database.\"}", HttpStatus.BAD_REQUEST);
@@ -82,12 +83,50 @@ public class UserService implements UserDetailsService {
     private boolean validateUserDetails(Map<String, String> requestMap) {
         if (requestMap.containsKey("address") && requestMap.containsKey("date_Of_Birth")
                 && requestMap.containsKey("email") && requestMap.containsKey("name")
-                && requestMap.containsKey("password") && requestMap.containsKey("phone")
+                && requestMap.containsKey("phone")
                 && requestMap.containsKey("zipcode")) {
 
             return true;
         }
         return false;
     }
+
+
+
+    public ResponseEntity<String> updateUserPassword(Map<String, String> requestMap) {
+        try {
+            String email = requestMap.get("emailID");
+            String currentPassword = requestMap.get("currentPassword");
+            String newPassword = requestMap.get("newPassword");
+
+            Optional<User> userOptional = userRepository.findByEmail(email);
+            if (userOptional.isPresent()) {
+                User user = userOptional.get();
+
+                // Check if the current password matches
+                if (passwordEncoder.matches(currentPassword, user.getPassword())) {
+                    // Update the password
+                    user.setPassword(passwordEncoder.encode(newPassword));
+                    userRepository.save(user);
+
+                    return new ResponseEntity<>("{\"message\":\"Password updated successfully\"}",
+                            HttpStatus.OK);
+                } else {
+                    return new ResponseEntity<>("{\"message\":\"Current password is incorrect\"}",
+                            HttpStatus.BAD_REQUEST);
+                }
+            } else {
+                return new ResponseEntity<>("{\"message\":\"User not found\"}", HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResponseEntity<>("{\"message\":\"Error updating password\"}",
+                    HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+
+
+
 
 }
