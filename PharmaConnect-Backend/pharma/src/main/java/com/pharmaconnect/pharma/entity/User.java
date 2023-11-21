@@ -4,24 +4,16 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.ToString;
-
 import java.util.Collection;
 import java.util.List;
-
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import java.sql.Date;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 
-import ch.qos.logback.core.subst.Token.Type;
 
 @Data
 @NoArgsConstructor
@@ -70,7 +62,6 @@ public class User implements UserDetails{
   
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        ROLE="ROLE_USER";
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));
     }
 
@@ -87,14 +78,12 @@ public class User implements UserDetails{
 
     @Override
     public boolean isAccountNonExpired() {
-        return true;
-        
+        return true;       
     }
 
     @Override
     public boolean isAccountNonLocked() {
-         return true;
-      
+         return true;      
     }
 
     @Override
@@ -107,7 +96,4 @@ public class User implements UserDetails{
          return true;
     }
 
-
-    public User(User user) {
-    }
 }
