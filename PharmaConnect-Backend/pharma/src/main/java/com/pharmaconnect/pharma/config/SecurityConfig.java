@@ -7,12 +7,16 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.authentication.configuration.EnableGlobalAuthentication;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.expression.WebSecurityExpressionRoot;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -43,9 +47,9 @@ public class SecurityConfig {
         authenticationProvider.setUserDetailsService(userService);
         authenticationProvider.setPasswordEncoder(passwordEncoder);
         return authenticationProvider;
-
     }
 
+    
  
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception{
@@ -62,17 +66,17 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-                .authorizeHttpRequests(authorize -> authorize
+                .authorizeHttpRequests(authorize -> authorize 
                         .requestMatchers(HttpMethod.POST, "/api/auth/v1/signup/**", "/api/auth/v1/signin/**","/user/*","/store/drug/**","/user/update/**","/reservation/user/drug-reserve","/reservation/store/drug-purchase","bookings/addBookings","/reviews/addStoreReviews").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/test/**", "/store/drug/**", "purchases/**","/user/profile/","/store/**","/store/*","/storelocation/*","/bookings/*", "/bookings/getBookingsByID/{id}","/purchases/getStorePurchases/{StoreID}","/reservation/user/reserved-bookings/{userEmail}","/reservation/store/reserved-bookings/{storeId}","/reviews/getStoreReviews/{storeId}", "/reviews/*").permitAll()
                         .requestMatchers(HttpMethod.DELETE, "/store/drug/**").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers(HttpMethod.POST,"/user/profile/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/store/profile/**").permitAll()  // Exclude this API from authentication
+                        .anyRequest().authenticated()     
 
                 )
                 .addFilterBefore(JwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
-
-    
 }
