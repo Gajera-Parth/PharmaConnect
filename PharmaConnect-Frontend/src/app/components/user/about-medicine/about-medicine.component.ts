@@ -4,6 +4,7 @@ import { MedDialogComponent } from '../dialog/med-dialog/med-dialog.component';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
 import { StoreinfoDialogComponent } from '../dialog/storeinfo-dialog/storeinfo-dialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-about-medicine',
@@ -25,7 +26,8 @@ export class AboutMedicineComponent implements OnInit {
   constructor(
     private InfoDialog: MatDialog,
     private router: Router,
-    private userService: UserService
+    private userService: UserService,
+    private _snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -33,7 +35,7 @@ export class AboutMedicineComponent implements OnInit {
         this.drugs = data;
         this.filteredData = this.drugs;
       }, error => {
-        alert("An error occured");
+        this._snackBar.open("Error occured");
       })
   }
 
@@ -76,7 +78,7 @@ export class AboutMedicineComponent implements OnInit {
         }
         console.log(this.filteredStores);
       }, error => {
-        alert("An error occurred");
+        this._snackBar.open("Error occured");
       })
   }
 
@@ -89,10 +91,10 @@ export class AboutMedicineComponent implements OnInit {
       lockAcquiredTime: store.lockAcquiredTime
     };
     this.userService.reserveMedicine(reserveRequest).subscribe(response => {
-      alert("Drug has been successfully reserved");
+      this._snackBar.open("Drug has been successfully reserved","Close");
       this.findStoresForDrugs(this.buy_med);
     }, error => {
-      alert("An error occured");
+      this._snackBar.open("An error occured");
     });
     console.log(reserveRequest);
   }

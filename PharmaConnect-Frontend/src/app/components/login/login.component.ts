@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthenticationService } from '../../services/authentication.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-login',
@@ -15,7 +16,8 @@ export class LoginComponent implements OnInit {
   constructor(
     private authService: AuthenticationService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private _snackBar: MatSnackBar
   ) { }
 
   ngOnInit() {
@@ -41,7 +43,9 @@ export class LoginComponent implements OnInit {
     };
     this.authService.login(credentials, this.role)
       .subscribe((data: any) => {
-        //alert("Successfully logged in");
+        this._snackBar.open("Successfully logged in", "",{
+          duration: 3000
+        });
         this.loginForm.reset();
         this.submitted = false;
         if (localStorage) {
@@ -58,7 +62,7 @@ export class LoginComponent implements OnInit {
           this.router.navigate(['store', 'dashboard']);
         }
       }, (error) => {
-        alert("An error has occured");
+        this._snackBar.open("Invalid credentials", "Close");
       });
   }
 

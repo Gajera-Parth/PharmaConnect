@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from 'src/app/services/user.service';
 
 @Component({
@@ -10,7 +11,7 @@ export class PreviousOrdersComponent implements OnInit {
 
   orders: any[] = [];
   constructor(
-    private userService: UserService
+    private userService: UserService,private _snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -18,7 +19,7 @@ export class PreviousOrdersComponent implements OnInit {
       this.userService.getUserBookings(emailId).subscribe(response => {
         this.orders = response[0].userReservationDetails.filter((x: any) => x.status.toLowerCase() !== 'waiting');
       }, error => {
-        alert("An error occured");
+        this._snackBar.open("Erro occured");
       })
   }
 

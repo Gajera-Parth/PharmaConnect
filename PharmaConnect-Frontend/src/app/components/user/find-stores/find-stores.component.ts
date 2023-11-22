@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from 'src/app/services/user.service';
 
 @Component({
@@ -13,7 +14,7 @@ export class FindStoresComponent implements OnInit {
   filterBy = "POPULARITY";
 
   constructor(
-    private userService: UserService
+    private userService: UserService, private _snackBar: MatSnackBar
   ) { }
 
   ngOnInit() {
@@ -65,7 +66,7 @@ export class FindStoresComponent implements OnInit {
     this.userService.getMedicalStoresInCurrentLocation(requestBody).subscribe((response) => {
       this.medicalStores = response.places;
     }, (error) => {
-      alert("Error while fetching store data.");
+      this._snackBar.open("Error while fetching store data.");
     })
   }
 
