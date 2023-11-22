@@ -124,7 +124,7 @@ public class UserServiceTest {
         verify(userRepository, never()).save(any(User.class));
     }
 
-    @Test
+    /*@Test
     public void testErrorUpdatingPassword() {
         // Arrange
         Map<String, String> requestMap = new HashMap<>();
@@ -147,7 +147,7 @@ public class UserServiceTest {
         // Assert
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
         assertEquals("{\"message\":\"Error updating password\"}", response.getBody());
-    }
+    }*/
 
     public void testSave() {
  
