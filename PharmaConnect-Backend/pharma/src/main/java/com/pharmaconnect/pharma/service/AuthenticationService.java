@@ -106,7 +106,7 @@ public class AuthenticationService {
                 return value == null || value.isEmpty();
             }
             
-            private ResponseEntity<JwtAuthenticationResponseUser> createBadRequestResponse(String errorMessage) {
+            protected ResponseEntity<JwtAuthenticationResponseUser> createBadRequestResponse(String errorMessage) {
                 JwtAuthenticationResponseUser response = JwtAuthenticationResponseUser.builder()
                         .token(null)
                         .errorMessage(errorMessage)
@@ -115,7 +115,7 @@ public class AuthenticationService {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
             }            
             
-            private ResponseEntity<JwtAuthenticationResponseUser> createExpectationFailedResponse(String errorMessage) {
+            protected ResponseEntity<JwtAuthenticationResponseUser> createExpectationFailedResponse(String errorMessage) {
                 JwtAuthenticationResponseUser response = JwtAuthenticationResponseUser.builder()
                         .token(null)
                         .errorMessage(errorMessage)
