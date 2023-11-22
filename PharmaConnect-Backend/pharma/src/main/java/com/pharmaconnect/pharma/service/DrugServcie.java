@@ -41,7 +41,7 @@ public class DrugServcie {
                 .body("{\"message\":\"Something went wrong in Drug Service Implementation.\"}");
     }
 
-    private boolean validateNewDrug(Map<String, String> requestMap) {
+    public boolean validateNewDrug(Map<String, String> requestMap) {
         return requestMap.containsKey("code") &&
                requestMap.containsKey("store_id") &&
                requestMap.containsKey("unit_price") &&
@@ -49,7 +49,7 @@ public class DrugServcie {
                requestMap.containsKey("quantity");
     }
 
-    private StoreDrugPrice getStoreDrugPriceFromMap(Map<String, String> requestMap) {
+    StoreDrugPrice getStoreDrugPriceFromMap(Map<String, String> requestMap) {
         StoreDrugPrice storeDrugPrice = new StoreDrugPrice();
         storeDrugPrice.setStoreDrugPriceId(new StoreDrug(
                 Integer.parseInt(requestMap.get("drug_id")),
