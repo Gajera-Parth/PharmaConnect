@@ -2,21 +2,15 @@ package com.pharmaconnect.pharma.service;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Date;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
-import org.hibernate.Cache;
-import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,14 +39,10 @@ import com.pharmaconnect.pharma.entity.User;
 import com.pharmaconnect.pharma.model.ReservationEmailDetails;
 import com.pharmaconnect.pharma.model.StoreReservationDetails;
 import com.pharmaconnect.pharma.model.UserReservationDetails;
-import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
 
 
 @Service
@@ -80,9 +70,7 @@ public class ReservationService {
     @Autowired
     private SessionFactory sessionFactory;
 
-    @Autowired
-    private EntityManager entityManager;
-
+  
     @Value("${mail.username}")
     private String sender;
 
@@ -262,8 +250,8 @@ public class ReservationService {
             // Using MimeMessageHelper to set the content and details
             MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
             helper.setFrom(sender);
-            // helper.setTo(reservationEmailDetails.getUserEmail());
-            helper.setTo("unnatikapadia97@gmail.com");
+            helper.setTo(reservationEmailDetails.getUserEmail());
+            //helper.setTo("unnatikapadia97@gmail.com");
             helper.setSubject("Medicine Reservation Confirmation");
             helper.setText(emailBody, true); // true indicates HTML content
 

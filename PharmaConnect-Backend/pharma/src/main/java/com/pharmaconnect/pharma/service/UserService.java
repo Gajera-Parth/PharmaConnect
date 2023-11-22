@@ -5,8 +5,12 @@ import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -24,7 +28,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService {
 
+    @Autowired
     private  UserDao userRepository;
+
+    @Autowired
     private  PasswordEncoder passwordEncoder;
 
     public User save(User newUser) {
@@ -80,19 +87,6 @@ public class UserService implements UserDetailsService {
         }
     }
 
-    private boolean validateUserDetails(Map<String, String> requestMap) {
-        if (requestMap.containsKey("address") && requestMap.containsKey("date_Of_Birth")
-                && requestMap.containsKey("email") && requestMap.containsKey("name")
-                && requestMap.containsKey("phone")
-                && requestMap.containsKey("zipcode")) {
-
-            return true;
-        }
-        return false;
-    }
-
-
-
     public ResponseEntity<String> updateUserPassword(Map<String, String> requestMap) {
         try {
             String email = requestMap.get("emailID");
@@ -125,8 +119,11 @@ public class UserService implements UserDetailsService {
         }
     }
 
-
-
-
-
+    private boolean validateUserDetails(Map<String, String> requestMap) {
+        List<String> requiredKeys = Arrays.asList(
+            "address", "date_Of_Birth", "email", "name", "phone", "zipcode"
+        );
+    
+        return requiredKeys.stream().allMatch(requestMap::containsKey);
+    }    
 }

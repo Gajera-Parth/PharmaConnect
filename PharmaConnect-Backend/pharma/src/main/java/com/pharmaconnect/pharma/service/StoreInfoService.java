@@ -2,6 +2,8 @@ package com.pharmaconnect.pharma.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.pharmaconnect.pharma.dao.DrugsDao;
@@ -17,23 +19,22 @@ import com.pharmaconnect.pharma.model.StoreDetailsForSpecificDrug;
 public class StoreInfoService {
 
     @Autowired
-    StoreDao storeDao;
+StoreDao storeDao;
 
-    @Autowired
-    StoreDrugPriceDao storeDrugPriceDao;
-    
-    @Autowired
-    DrugsDao drugsDao;
+@Autowired
+StoreDrugPriceDao storeDrugPriceDao;
 
-    public Store findByStoreId(Long storeId){
-        Store store=null;
-        try{
-             return storeDao.findByStoreId(storeId); 
-        }catch(Exception e){
-            e.printStackTrace();
-        }
-       return store;
+@Autowired
+DrugsDao drugsDao;
+
+public Store findByStoreId(Long storeId) {
+    try {
+        return storeDao.findByStoreId(storeId);
+    } catch (Exception e) {
+        e.printStackTrace();
     }
+    return null;
+}
 
     public List<DrugDetailsForSpecificStore> findDrugDetailsForSpecificStore(Long storeId){
         List<DrugDetailsForSpecificStore> drugDetailsForSpecificStore=new ArrayList<DrugDetailsForSpecificStore>();
@@ -73,5 +74,6 @@ public class StoreInfoService {
         return storeDetailsForSpecificDrug;
     }
     
+
     
 }

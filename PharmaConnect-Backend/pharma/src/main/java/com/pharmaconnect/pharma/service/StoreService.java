@@ -4,7 +4,9 @@ package com.pharmaconnect.pharma.service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -31,6 +33,7 @@ public class StoreService implements UserDetailsService{
     @Autowired
     private  StoreDao storeRepository;
 
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     public Store save(Store newStore) {
@@ -154,7 +157,4 @@ public class StoreService implements UserDetailsService{
     
         return false;
     }
-
-
-
 }
