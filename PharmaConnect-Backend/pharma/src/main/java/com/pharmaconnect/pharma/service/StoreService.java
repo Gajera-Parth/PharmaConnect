@@ -138,26 +138,12 @@ public class StoreService implements UserDetailsService{
     }
     
     private boolean validateStoreDetails(Map<String, String> requestMap) {
-        if (requestMap.containsKey("storeId") 
-                && requestMap.containsKey("email")
-                && requestMap.containsKey("address") 
-                && requestMap.containsKey("manager_name")
-                && requestMap.containsKey("password") 
-                && requestMap.containsKey("phone")
-                && requestMap.containsKey("registration_number")
-                && requestMap.containsKey("store_name")
-                && requestMap.containsKey("updatedAt")
-                && requestMap.containsKey("monday")
-                && requestMap.containsKey("tuesday")
-                && requestMap.containsKey("wednesday")
-                && requestMap.containsKey("thursday")
-                && requestMap.containsKey("friday")
-                && requestMap.containsKey("saturday")
-                && requestMap.containsKey("sunday")        
-                ) 
-                {
-            return true;
-        }
-        return false;
+        List<String> requiredKeys = Arrays.asList(
+            "storeId", "email", "address", "manager_name", "password", "phone",
+            "registration_number", "store_name", "updatedAt", "monday", "tuesday",
+            "wednesday", "thursday", "friday", "saturday", "sunday"
+        );
+    
+        return requiredKeys.stream().allMatch(requestMap::containsKey);
     }
 }
