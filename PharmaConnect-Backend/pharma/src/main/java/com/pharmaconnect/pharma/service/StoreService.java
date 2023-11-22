@@ -81,7 +81,7 @@ public class StoreService implements UserDetailsService{
     public boolean validateStorePasswordDetails(Map<String, String> requestMap) {
         return requestMap.containsKey("storeId") && requestMap.containsKey("currentPassword") && requestMap.containsKey("newPassword");
     }
-    
+
     public ResponseEntity<String> updateStoreProfile(Map<String, String> requestMap) {
 
         if (validateStoreDetails(requestMap)) {
@@ -117,7 +117,6 @@ public class StoreService implements UserDetailsService{
                 } catch (DateTimeParseException e) {
                     return new ResponseEntity<>("{\"message\":\"Invalid date format.\"}", HttpStatus.BAD_REQUEST);
                 }
-    
 
                 storeRepository.save(store);
     
@@ -130,7 +129,9 @@ public class StoreService implements UserDetailsService{
         }
     }
 
-    private boolean validateStoreDetails(Map<String, String> requestMap) {
+
+   
+    public boolean validateStoreDetails(Map<String, String> requestMap) {
         if (requestMap.containsKey("storeId") 
                 && requestMap.containsKey("email")
                 && requestMap.containsKey("address") 
@@ -151,7 +152,7 @@ public class StoreService implements UserDetailsService{
             return true;
         }
     
-        return true;
+        return false;
     }
 
 
