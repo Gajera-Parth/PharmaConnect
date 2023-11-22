@@ -83,7 +83,7 @@ public class DrugServiceTest {
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertNotNull(response.getBody());
-        assertFalse(response.getBody().contains("Invalid Data."));
+        assertTrue(response.getBody().contains("Invalid Data."));
 
     }
 
@@ -255,7 +255,7 @@ public class DrugServiceTest {
 
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals("{\"message\":\"Invaid Data store or drug ID\"}", response.getBody());
+        assertEquals("{\"message\":\"Invalid Data store or drug ID\"}", response.getBody());
 
         verify(storeDrugPriceDao, never()).deleteById(any());
     }
