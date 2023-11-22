@@ -89,7 +89,7 @@ public class UserServiceTest {
 
         User existingUser = new User();
         existingUser.setEmail(email);
-        when(passwordEncoder.encode(currentPassword)).thenReturn("Hash@123");
+        when(passwordEncoder.encode(currentPassword)).thenReturn(currentPassword);
 
         existingUser.setPassword(passwordEncoder.encode(currentPassword));
         Optional<User> userOptional = Optional.of(existingUser);
@@ -114,7 +114,6 @@ public class UserServiceTest {
         requestMap.put("currentPassword", "oldPassword");
         requestMap.put("newPassword", "newPassword");
 
-
         // Act
         ResponseEntity<String> response = userService.updateUserPassword(requestMap);
 
@@ -126,11 +125,16 @@ public class UserServiceTest {
 
     @Test
     public void testErrorUpdatingPassword() {
+        
+        String email = "test@example.com";
+        String currentPassword = "Rameez@1234";
+        String newPassword = "Ram@123";
+
         // Arrange
         Map<String, String> requestMap = new HashMap<>();
         requestMap.put("emailID", "test@example.com");
-        requestMap.put("currentPassword", "oldPassword");
-        requestMap.put("newPassword", "newPassword");
+        requestMap.put("currentPassword", "Rameez@1234");
+        requestMap.put("newPassword", newPassword);
 
         User user = new User();
         user.setEmail("jacob.martin@gmail.com");
@@ -138,7 +142,7 @@ public class UserServiceTest {
         Optional<User> userOptional = Optional.of(user);
 
         when(userRepository.findByEmail(anyString())).thenReturn(userOptional); // Assume user is found
-        when(passwordEncoder.matches(anyString(), anyString())).thenReturn(true); // Assume password matches
+        when(passwordEncoder.matches(currentPassword, user.getPassword())).thenReturn(true); // Assume password matches
         when(userRepository.save(any(User.class))).thenThrow(new RuntimeException("Simulated error"));
 
         // Act
