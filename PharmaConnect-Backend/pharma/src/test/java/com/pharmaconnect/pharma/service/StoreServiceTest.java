@@ -253,7 +253,6 @@ public class StoreServiceTest {
         when(storeRepository.findById(anyLong())).thenReturn(Optional.of(store));
 
         // Mock repository behavior for an existing store
-        when(passwordEncoder.encode(any())).thenReturn("TestPassword");
         when(storeRepository.save(any())).thenReturn(store);
 
         ResponseEntity<String> response = storeService.updateStoreProfile(requestMap);
