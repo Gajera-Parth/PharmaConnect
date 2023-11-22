@@ -82,6 +82,38 @@ public class UserService implements UserDetailsService {
         }
     }
 
+    public ResponseEntity<String> updateUserPassword(Map<String, String> requestMap) {
+        try {
+            String email = requestMap.get("emailID");
+            String currentPassword = requestMap.get("currentPassword");
+            String newPassword = requestMap.get("newPassword");
+
+            Optional<User> userOptional = userRepository.findByEmail(email);
+            if (userOptional.isPresent()) {
+                User user = userOptional.get();
+
+                // Check if the current password matches
+                if (passwordEncoder.matches(currentPassword, user.getPassword())) {
+                    // Update the password
+                    user.setPassword(passwordEncoder.encode(newPassword));
+                    userRepository.save(user);
+
+                    return new ResponseEntity<>("{\"message\":\"Password updated successfully\"}",
+                            HttpStatus.OK);
+                } else {
+                    return new ResponseEntity<>("{\"message\":\"Current password is incorrect\"}",
+                            HttpStatus.BAD_REQUEST);
+                }
+            } else {
+                return new ResponseEntity<>("{\"message\":\"User not found\"}", HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResponseEntity<>("{\"message\":\"Error updating password\"}",
+                    HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
     private boolean validateUserDetails(Map<String, String> requestMap) {
         List<String> requiredKeys = Arrays.asList(
             "address", "date_Of_Birth", "email", "name", "phone", "zipcode"
