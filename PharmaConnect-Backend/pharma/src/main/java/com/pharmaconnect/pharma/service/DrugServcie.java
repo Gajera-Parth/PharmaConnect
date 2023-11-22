@@ -29,18 +29,16 @@ public class DrugServcie {
         try {
             if (validateNewDrug(requestMap)) {
                 storeDrugPriceDao.save(getStoreDrugPriceFromMap(requestMap));
-                return new ResponseEntity<String>("{\"message\":\"" + "Drug Details Added" + "\"}", HttpStatus.OK);
-
+                return ResponseEntity.ok("{\"message\":\"Drug Details Added\"}");
             } else {
-                return new ResponseEntity<String>("{\"message\":\"" + "Invaid Data." + "\"}", HttpStatus.BAD_REQUEST);
+                return ResponseEntity.badRequest().body("{\"message\":\"Invalid Data.\"}");
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        return new ResponseEntity<String>(
-                "{\"message\":\"" + "Something went wrong in Drug Service Implementation." + "\"}",
-                HttpStatus.INTERNAL_SERVER_ERROR);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("{\"message\":\"Something went wrong in Drug Service Implementation.\"}");
     }
 
     private boolean validateNewDrug(Map<String, String> requestMap) {
@@ -53,7 +51,8 @@ public class DrugServcie {
 
     private StoreDrugPrice getStoreDrugPriceFromMap(Map<String, String> requestMap) {
         StoreDrugPrice storeDrugPrice = new StoreDrugPrice();
-        storeDrugPrice.setStoreDrugPriceId(new StoreDrug(Integer.parseInt(requestMap.get("drug_id")),
+        storeDrugPrice.setStoreDrugPriceId(new StoreDrug(
+                Integer.parseInt(requestMap.get("drug_id")),
                 Integer.parseInt(requestMap.get("store_id"))));
         storeDrugPrice.setUnit_price(Float.parseFloat(requestMap.get("unit_price")));
         storeDrugPrice.setCode(requestMap.get("code"));
@@ -67,43 +66,40 @@ public class DrugServcie {
 
     public ResponseEntity<String> updateStoreDrugPrice(Map<String, String> requestMap) {
         if (validateNewDrug(requestMap)) {
-            Optional optional = storeDrugPriceDao.findByStoreDrugPriceId(new StoreDrug(
-                    Integer.parseInt(requestMap.get("drug_id")), Integer.parseInt(requestMap.get("store_id"))));
-            if (!optional.isEmpty()) {
+            Optional<StoreDrugPrice> optional = getStoreDrugPriceFromMapAndFind(requestMap);
+            if (optional.isPresent()) {
                 storeDrugPriceDao.save(getStoreDrugPriceFromMap(requestMap));
-                return new ResponseEntity<String>("{\"message\":\"" + "Store Drug Price Details Updated" + "\"}",
-                        HttpStatus.OK);
+                return ResponseEntity.ok("{\"message\":\"Store Drug Price Details Updated\"}");
             } else {
-                return new ResponseEntity<String>(
-                        "{\"message\":\"" + "Not able to found the drug in the database." + "\"}",
-                        HttpStatus.BAD_REQUEST);
+                return ResponseEntity.badRequest()
+                        .body("{\"message\":\"Not able to found the drug in the database.\"}");
             }
-
         } else {
-            return new ResponseEntity<String>("{\"message\":\"" + "Invaid Data." + "\"}", HttpStatus.BAD_REQUEST);
+            return ResponseEntity.badRequest().body("{\"message\":\"Invalid Data.\"}");
         }
+    }
+
+    private Optional<StoreDrugPrice> getStoreDrugPriceFromMapAndFind(Map<String, String> requestMap) {
+        return storeDrugPriceDao.findByStoreDrugPriceId(new StoreDrug(
+                Integer.parseInt(requestMap.get("drug_id")),
+                Integer.parseInt(requestMap.get("store_id"))));
     }
 
     public ResponseEntity<String> deleteStoreDrugPriceId(int drugId, int storeId) {
         try {
-
             if (drugId >= 0 && storeId >= 0) {
                 storeDrugPriceDao.deleteById(new StoreDrug(drugId, storeId));
-                return new ResponseEntity<String>("{\"message\":\"" + "Store Drug Price Details Deleted" + "\"}",
-                        HttpStatus.OK);
-
+                return ResponseEntity.ok("{\"message\":\"Store Drug Price Details Deleted\"}");
             } else {
-                return new ResponseEntity<String>("{\"message\":\"" + "Invaid Data store or drug ID" + "\"}",
-                        HttpStatus.BAD_REQUEST);
+                return ResponseEntity.badRequest()
+                        .body("{\"message\":\"Invalid Data store or drug ID\"}");
             }
-
         } catch (Exception ex) {
             ex.printStackTrace();
         }
 
-        return new ResponseEntity<String>(
-                "{\"message\":\"" + "Something went wrong in Drug Service Implementation." + "\"}",
-                HttpStatus.INTERNAL_SERVER_ERROR);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("{\"message\":\"Something went wrong in Drug Service Implementation.\"}");
     }
 
 }

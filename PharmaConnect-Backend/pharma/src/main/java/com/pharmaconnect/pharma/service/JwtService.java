@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
@@ -44,14 +45,23 @@ public class JwtService {
   }
 
   private String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
-      return Jwts
-        .builder()
-        .setClaims(extraClaims)
-        .setSubject(userDetails.getUsername())
-        .setIssuedAt(new Date(System.currentTimeMillis()))
-        .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-        .signWith(getSigningKey(), SignatureAlgorithm.HS256)
-        .compact();
+    JwtBuilder jwtBuilder = Jwts.builder();
+
+    // Set extra claims
+    jwtBuilder.setClaims(extraClaims);
+
+    // Set subject
+    jwtBuilder.setSubject(userDetails.getUsername());
+
+    // Set issued and expiration dates
+    Date now = new Date(System.currentTimeMillis());
+    jwtBuilder.setIssuedAt(now);
+    jwtBuilder.setExpiration(new Date(now.getTime() + jwtExpirationMs));
+
+    // Sign with the key
+    jwtBuilder.signWith(getSigningKey(), SignatureAlgorithm.HS256);
+
+    return jwtBuilder.compact();
   }
 
   private boolean isTokenExpired(String token) {

@@ -25,9 +25,7 @@ public class EmailService {
     // To send a simple email
     public String sendHtmlMail(EmailDetails details) {
         try {
-            // Read HTML template
             String template = readHtmlTemplate("email-template.html");
-
             // Replace placeholders with actual data
             String emailBody = template.replace("[FirstName]", details.getFirstName())
                     .replace("[LastName]", details.getLastName())
@@ -39,23 +37,28 @@ public class EmailService {
                     .replace("[PreviouslyDonated]", details.getDonatedPreviously().toString());
             // Add more replacements as needed
 
-            // Create a MIME message
-            MimeMessage mimeMessage = javaMailSender.createMimeMessage();
+            MimeMessage mimeMessage = createMimeMessage(details);
+            setMimeMessageContent(mimeMessage, details.getRecipient(), details.getSubject(), emailBody);
 
-            // Using MimeMessageHelper to set the content and details
-            MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
-            helper.setFrom(sender);
-            helper.setTo(details.getRecipient());
-            helper.setSubject(details.getSubject());
-            helper.setText(emailBody, true); // true indicates HTML content
-
-            // Sending the mail
             javaMailSender.send(mimeMessage);
 
             return "Mail Sent Successfully...";
         } catch (MessagingException | IOException e) {
             return "Error while Sending Mail";
         }
+    }
+
+    private MimeMessage createMimeMessage(EmailDetails details) {
+        return javaMailSender.createMimeMessage();
+    }
+
+    private void setMimeMessageContent(MimeMessage mimeMessage, String recipient, String subject, String emailBody)
+            throws MessagingException {
+        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
+        helper.setFrom(sender);
+        helper.setTo(recipient);
+        helper.setSubject(subject);
+        helper.setText(emailBody, true); // true indicates HTML content
     }
 
     private String readHtmlTemplate(String templatePath) throws IOException {

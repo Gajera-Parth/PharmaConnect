@@ -4,7 +4,9 @@ package com.pharmaconnect.pharma.service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -83,77 +85,65 @@ public class StoreService implements UserDetailsService{
     }
     
     public ResponseEntity<String> updateStoreProfile(Map<String, String> requestMap) {
-
-        if (validateStoreDetails(requestMap)) {
-            Optional<Store> optional = storeRepository.findById(Long.valueOf(requestMap.get("storeId")));
-    
-            if (optional.isPresent()) {
-                Store store = optional.get();
-                store.setEmail(requestMap.get("email"));
-                store.setAddress(requestMap.get("address"));
-                store.setManager_name(requestMap.get("manager_name"));
-                store.setPassword(passwordEncoder.encode(optional.get().getPassword()));
-                store.setPhone(requestMap.get("phone"));
-                store.setRegistration_number(requestMap.get("registration_number"));
-                store.setStore_name(requestMap.get("store_name"));
-                store.setZipcode(requestMap.get("zipcode"));
-                ObjectMapper objectMapper = new ObjectMapper();
-                objectMapper.registerModule(new JavaTimeModule());              
-                WorkingHours workingHours=new WorkingHours(requestMap.get("monday"), requestMap.get("tuesday"), requestMap.get("wednesday"), requestMap.get("thursday"), requestMap.get("friday"), requestMap.get("saturday"), requestMap.get("sunday"));
-                try {
-                    String workingHoursJson = objectMapper.writeValueAsString(workingHours);
-                    store.setWorking_hours(workingHoursJson);
-    
-                } catch (JsonProcessingException e) {
-                    return new ResponseEntity<>("{\"message\":\"JSON Parsing Exception.\"}", HttpStatus.BAD_REQUEST);
-                }
-                
-                // Parse updatedAt and createdAt using DateTimeFormatter.ISO_LOCAL_DATE_TIME
-                try {
-                    LocalDateTime updatedDateTime = LocalDateTime.parse(requestMap.get("updatedAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-                    store.setCreatedAt(optional.get().getCreatedAt());
-                    store.setUpdatedAt(updatedDateTime);
-                    
-                } catch (DateTimeParseException e) {
-                    return new ResponseEntity<>("{\"message\":\"Invalid date format.\"}", HttpStatus.BAD_REQUEST);
-                }
-    
-
-                storeRepository.save(store);
-    
-                return new ResponseEntity<>("{\"message\":\"Store Details Updated Successfully\"}", HttpStatus.OK);
-            } else {
-                return new ResponseEntity<>("{\"message\":\"Store not found in the database.\"}", HttpStatus.BAD_REQUEST);
-            }
-        } else {
+        if (!validateStoreDetails(requestMap)) {
             return new ResponseEntity<>("{\"message\":\"Invalid Data.\"}", HttpStatus.BAD_REQUEST);
         }
-    }
-
-    private boolean validateStoreDetails(Map<String, String> requestMap) {
-        if (requestMap.containsKey("storeId") 
-                && requestMap.containsKey("email")
-                && requestMap.containsKey("address") 
-                && requestMap.containsKey("manager_name")
-                && requestMap.containsKey("phone")
-                && requestMap.containsKey("registration_number")
-                && requestMap.containsKey("store_name")
-                && requestMap.containsKey("updatedAt")
-                && requestMap.containsKey("monday")
-                && requestMap.containsKey("tuesday")
-                && requestMap.containsKey("wednesday")
-                && requestMap.containsKey("thursday")
-                && requestMap.containsKey("friday")
-                && requestMap.containsKey("saturday")
-                && requestMap.containsKey("sunday")
-                ) 
-                {
-            return true;
+    
+        Optional<Store> optional = storeRepository.findById(Long.valueOf(requestMap.get("storeId")));
+        if (!optional.isPresent()) {
+            return new ResponseEntity<>("{\"message\":\"Store not found in the database.\"}", HttpStatus.BAD_REQUEST);
         }
     
-        return true;
+        Store store = optional.get();
+        store.setEmail(requestMap.get("email"));
+        store.setAddress(requestMap.get("address"));
+        store.setManager_name(requestMap.get("manager_name"));
+        store.setPassword(passwordEncoder.encode(optional.get().getPassword()));
+        store.setPhone(requestMap.get("phone"));
+        store.setRegistration_number(requestMap.get("registration_number"));
+        store.setStore_name(requestMap.get("store_name"));
+        store.setZipcode(requestMap.get("zipcode"));
+    
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.registerModule(new JavaTimeModule());
+        
+        WorkingHours workingHours = new WorkingHours(
+                requestMap.get("monday"),
+                requestMap.get("tuesday"),
+                requestMap.get("wednesday"),
+                requestMap.get("thursday"),
+                requestMap.get("friday"),
+                requestMap.get("saturday"),
+                requestMap.get("sunday")
+        );
+    
+        try {
+            String workingHoursJson = objectMapper.writeValueAsString(workingHours);
+            store.setWorking_hours(workingHoursJson);
+        } catch (JsonProcessingException e) {
+            return new ResponseEntity<>("{\"message\":\"JSON Parsing Exception.\"}", HttpStatus.BAD_REQUEST);
+        }
+    
+        try {
+            LocalDateTime updatedDateTime = LocalDateTime.parse(requestMap.get("updatedAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            store.setCreatedAt(optional.get().getCreatedAt());
+            store.setUpdatedAt(updatedDateTime);
+        } catch (DateTimeParseException e) {
+            return new ResponseEntity<>("{\"message\":\"Invalid date format.\"}", HttpStatus.BAD_REQUEST);
+        }
+    
+        storeRepository.save(store);
+    
+        return new ResponseEntity<>("{\"message\":\"Store Details Updated Successfully\"}", HttpStatus.OK);
     }
-
-
-
+    
+    private boolean validateStoreDetails(Map<String, String> requestMap) {
+        List<String> requiredKeys = Arrays.asList(
+            "storeId", "email", "address", "manager_name", "password", "phone",
+            "registration_number", "store_name", "updatedAt", "monday", "tuesday",
+            "wednesday", "thursday", "friday", "saturday", "sunday"
+        );
+    
+        return requiredKeys.stream().allMatch(requestMap::containsKey);
+    }
 }

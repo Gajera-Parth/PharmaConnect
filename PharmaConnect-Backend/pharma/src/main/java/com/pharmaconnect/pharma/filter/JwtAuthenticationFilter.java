@@ -30,57 +30,60 @@ import com.pharmaconnect.pharma.service.UserService;
 @Slf4j
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
   
-  private final JwtService jwtService;
-  private final UserService userService;
-  private final StoreService storeService;
-  
+  private static final String AUTHORIZATION_HEADER = "Authorization";
+    private static final String BEARER_PREFIX = "Bearer ";
 
+    private final JwtService jwtService;
+    private final UserService userService;
+    private final StoreService storeService;
 
-  @Override
-  protected void doFilterInternal(HttpServletRequest request,
-        HttpServletResponse response, 
-        FilterChain filterChain)
-        throws ServletException, IOException {
-      final String authHeader = request.getHeader("Authorization");
-      final String jwt;
-      final String userEmail;
-      if (StringUtils.isEmpty(authHeader) || !StringUtils.startsWith(authHeader, "Bearer ")) {
-          filterChain.doFilter(request, response);
-          return;
-      }
-      jwt = authHeader.substring(7);
-      log.debug("JWT - {}", jwt.toString());
-      userEmail = jwtService.extractUserName(jwt);
-      UserDetails userDetails;
-      if (StringUtils.isNotEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
+    // Constructor
 
-         log.debug("URL - {}", request.getContextPath().toString());
-        if(request.getServletPath().contains("/user")){
-            userDetails = userService.loadUserByUsername(userEmail);
-        }else{
-          userDetails = storeService.loadUserByUsername(userEmail);
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain)
+            throws ServletException, IOException {
+        final String authHeader = request.getHeader(AUTHORIZATION_HEADER);
+
+        if (StringUtils.startsWith(authHeader, BEARER_PREFIX)) {
+            String jwt = authHeader.substring(BEARER_PREFIX.length());
+            log.debug("JWT - {}", jwt);
+
+            String userEmail = jwtService.extractUserName(jwt);
+
+            if (StringUtils.isNotEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
+                log.debug("URL - {}", request.getContextPath());
+
+                UserDetails userDetails;
+                if (request.getServletPath().startsWith("/user")) {
+                    userDetails = userService.loadUserByUsername(userEmail);
+                } else {
+                    userDetails = storeService.loadUserByUsername(userEmail);
+                }
+
+                if (jwtService.isTokenValid(jwt, userDetails)) {
+                    log.debug("User - {}", userDetails);
+                    setAuthenticationContext(request, userDetails);
+                }
+            }
         }
 
-         // userDetails = storeService.loadUserByUsername(userEmail);       
-          if (jwtService.isTokenValid(jwt, userDetails)) {
-            log.debug("User - {}", userDetails);
-            SecurityContext context = SecurityContextHolder.createEmptyContext();
-            UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                    userDetails, null, userDetails.getAuthorities());
-            authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-            context.setAuthentication(authToken);
-            SecurityContextHolder.setContext(context);
-          }
-      }
-      try{
-      filterChain.doFilter(request, response);
-      }catch(Exception e){
-        e.printStackTrace();
-      }
-  }
+        try {
+            filterChain.doFilter(request, response);
+        } catch (Exception e) {
+            log.error("Exception during filter chain processing", e);
+            throw e;
+        }
+    }
 
-
-
-
+    private void setAuthenticationContext(HttpServletRequest request, UserDetails userDetails) {
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                userDetails, null, userDetails.getAuthorities());
+        authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+        context.setAuthentication(authToken);
+        SecurityContextHolder.setContext(context);
+    }
 
 }
