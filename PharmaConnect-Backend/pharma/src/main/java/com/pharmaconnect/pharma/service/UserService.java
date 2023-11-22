@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -26,7 +28,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService {
 
+    @Autowired
     private  UserDao userRepository;
+
+    @Autowired
     private  PasswordEncoder passwordEncoder;
 
     public User save(User newUser) {

@@ -26,13 +26,26 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AuthenticationService {
 
-        private final UserDao userRepository;
-        private final UserService userService;
-        private final StoreDao storeRepository;
-        private final StoreService storeService;
-        private final PasswordEncoder passwordEncoder;
-        private final JwtService jwtService;
-        private final AuthenticationManager authenticationManager;
+        @Autowired
+        private  UserDao userRepository;
+
+        @Autowired
+        private  UserService userService;
+
+        @Autowired
+        private  StoreDao storeRepository;
+
+        @Autowired
+        private  StoreService storeService;
+
+        @Autowired
+        private  PasswordEncoder passwordEncoder;
+
+        @Autowired
+        private  JwtService jwtService;
+
+        @Autowired
+        private  AuthenticationManager authenticationManager;
 
         @Autowired
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();

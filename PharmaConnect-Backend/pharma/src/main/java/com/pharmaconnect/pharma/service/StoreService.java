@@ -33,6 +33,7 @@ public class StoreService implements UserDetailsService{
     @Autowired
     private  StoreDao storeRepository;
 
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     public Store save(Store newStore) {

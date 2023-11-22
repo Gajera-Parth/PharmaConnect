@@ -56,28 +56,24 @@ public Store findByStoreId(Long storeId) {
         return drugDetailsForSpecificStore;
     }
 
-    public List<StoreDetailsForSpecificDrug> findStoreDetailsForSpecificDrug(Long drugId) {
-        return storeDrugPriceDao.findAll().stream()
-            .filter(price -> price.getStoreDrugPriceId().getDrugId().equals(drugId))
-            .map(price -> {
-                Store store = storeDao.findByStoreId(price.getStoreDrugPriceId().getStoreId().longValue());
-                return new StoreDetailsForSpecificDrug(
-                        price.getStoreDrugPriceId().getDrugId().longValue(),
-                        price.getStoreDrugPriceId().getStoreId(),
-                        store.getStore_name(),
-                        store.getEmail(),
-                        store.getRegistration_number(),
-                        price.getUnit_price(),
-                        price.getQuantity(),
-                        store.getManager_name(),
-                        store.getPhone(),
-                        store.getAddress(),
-                        store.getZipcode()
-                );
-            })
-            .collect(Collectors.toList());
+    public List<StoreDetailsForSpecificDrug> findStoreDetailsForSpecificDrug(Long drugId){
+        List<StoreDrugPrice> storeDrugPrices = storeDrugPriceDao.findAll();
+        List<StoreDetailsForSpecificDrug> storeDetailsForSpecificDrug=new ArrayList<>();
+        for (StoreDrugPrice storeDrugPrice : storeDrugPrices) {
+            if (storeDrugPrice.getStoreDrugPriceId().getDrugId().longValue()==drugId) {
+                Store store=new Store();
+                // Access the StoreDrug entity and perform operations
+                Integer storeId = storeDrugPrice.getStoreDrugPriceId().getStoreId();
+                Float unit_price=storeDrugPrice.getUnit_price();
+                Integer quantity=storeDrugPrice.getQuantity();
+                store=storeDao.findByStoreId(storeId.longValue());
+                storeDetailsForSpecificDrug.add(new StoreDetailsForSpecificDrug(storeDrugPrice.getStoreDrugPriceId().getDrugId().longValue(), storeId,store.getStore_name(),store.getEmail(),store.getRegistration_number() ,unit_price, quantity, store.getManager_name(), store.getPhone(), store.getAddress(), store.getZipcode()));    
+                
+            }
+        }
+        return storeDetailsForSpecificDrug;
     }
-
     
+
     
 }
