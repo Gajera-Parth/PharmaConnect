@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthenticationService } from '../../services/authentication.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-signup',
@@ -18,7 +19,8 @@ export class SignupComponent implements OnInit {
   constructor(
     private authService: AuthenticationService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private _snackBar: MatSnackBar
   ){ }
 
   ngOnInit() {
@@ -73,22 +75,14 @@ export class SignupComponent implements OnInit {
     console.log(userInfo);
     this.authService.signup(userInfo)
       .subscribe((data: any) => {
-        // alert("Successfully signed up");
+        this._snackBar.open("Successfully signed up","", {duration: 3000});
         this.customerSignupForm.reset();
         this.storeSignupForm.reset();
         this.submitted = false;
         this.router.navigate(['login']);
       }, (error) => {
-        alert(`An error has occured: ${error}`);
+        this._snackBar.open("Error. Try again");
       });
-    // this.http.post<any>("",this.signupForm.value)
-    // .subscribe(res=>{
-    //   alert("Successfully Signed Up")
-    //   this.signupForm.reset()
-    //   this.router.navigate(['login'])
-    // },err=>{
-    //   alert("Something went wrong")
-    // })
   }
 
   changeRole(event: any) {

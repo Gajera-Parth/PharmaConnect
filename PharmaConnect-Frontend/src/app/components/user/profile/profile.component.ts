@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from 'src/app/services/user.service';
 
@@ -15,7 +16,8 @@ export class UserProfileComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private userService: UserService
+    private userService: UserService,
+    private _snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     const emailId = localStorage.getItem("emailId");
@@ -66,9 +68,9 @@ export class UserProfileComponent implements OnInit {
       phone: this.customerProfileForm.get('mobile')?.value,
     };
     this.userService.updateUserProfile(userInfo).subscribe(response => {
-      alert(response.message);
+      this._snackBar.open(response.message);
     }, error => {
-      alert(error.message);
+      this._snackBar.open(error.message);
     });
     const isUserPasswordUpdateAllowed = this.customerUpdatePassword.controls['currentPassword'].value && this.customerUpdatePassword.controls['currentPassword'].value !== '' &&
       this.customerUpdatePassword.controls['newPassword'].value && this.customerUpdatePassword.controls['newPassword'].value !== '';
@@ -81,9 +83,9 @@ export class UserProfileComponent implements OnInit {
         newPassword: this.customerUpdatePassword.controls['newPassword'].value
       };
       this.userService.updatePassword(updatePasswordRequest, token).subscribe(response => {
-        alert(response.message);
+        this._snackBar.open(response.message);
       }, error => {
-        alert(error.message);
+        this._snackBar.open(error.message);
       });
     }
   }

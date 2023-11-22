@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StoreService } from 'src/app/services/store.service';
 
@@ -15,7 +16,8 @@ export class ProfileComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private storeService: StoreService
+    private storeService: StoreService,
+    private _snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     const storeId = localStorage.getItem("storeId");
@@ -160,8 +162,10 @@ export class ProfileComponent implements OnInit {
     };
     this.storeService.updateProfile(storeInfo, token).subscribe(response => {
       console.log(response);
+      this._snackBar.open("Profile Updated Successfully","",{duration:2000})
     }, error => {
-      alert("An error occured");
+      this._snackBar.open("Error. Try Again");
+      // alert("An error has occured");
     });
     const isUserPasswordUpdateAllowed = this.storeUpdatePassword.controls['currentPassword'].value && this.storeUpdatePassword.controls['currentPassword'].value !== '' &&
       this.storeUpdatePassword.controls['newPassword'].value && this.storeUpdatePassword.controls['newPassword'].value !== '';
@@ -174,9 +178,9 @@ export class ProfileComponent implements OnInit {
         newPassword: this.storeUpdatePassword.controls['newPassword'].value
       };
       this.storeService.updatePassword(updatePasswordRequest, token).subscribe(response => {
-        alert(response.message);
+        this._snackBar.open("Profile Updated Successfully","",{duration:2000});
       }, error => {
-        alert(error.message);
+        this._snackBar.open("Error. Try Again");
       });
     }
   }

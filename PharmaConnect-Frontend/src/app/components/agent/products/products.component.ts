@@ -4,6 +4,8 @@ import { NewMedComponent } from './dialog/new-med/new-med.component';
 import { DeleteMedComponent } from './dialog/delete-med/delete-med.component';
 import { UpdateMedComponent } from './dialog/update-med/update-med.component';
 import { StoreService } from 'src/app/services/store.service';
+import { MatCardSmImage } from '@angular/material/card';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-products',
@@ -18,19 +20,20 @@ export class ProductsComponent implements OnInit {
     private addDialog: MatDialog,
     private updateDialog: MatDialog,
     private deleteDialog: MatDialog,
-    private storeService: StoreService
+    private storeService: StoreService,
+    private _snackBar: MatSnackBar
   ) {}
   ngOnInit(): void {
     const storeId = localStorage.getItem("storeId");
     this.storeService.getDrugsForStore(storeId).subscribe((data: any) => {
       this.storeDrugs = data;
     }, (error) => {
-      alert(`An error has occured: ${error}`);
+      this._snackBar.open(error);
     });
     this.storeService.getAllDrugs().subscribe((data: any) => {
       this.drugsData = data;
     }, (error) => {
-      alert(`An error has occured: ${error}`);
+      this._snackBar.open(error);
     });
   }
 
@@ -75,7 +78,10 @@ export class ProductsComponent implements OnInit {
                 };
                 this.storeService.addDrug(insertData).subscribe((data) => {
                   console.log('Drug Inserted successfully');
-                }, (error) => {});
+                  this._snackBar.open('Drug Inserted successfully',"",{duration:3000});
+                }, (error) => {
+                  this._snackBar.open("Error adding.");
+                });
               }
             }
             this.addDialog.closeAll();
@@ -131,8 +137,11 @@ export class ProductsComponent implements OnInit {
         code: updateItem.code
       };
       this.storeService.updateDrug(updateData).subscribe((data) => {
-        console.log('Drug Updated successfully'); 
-      }, (error) => {});
+        console.log('Drug Updated successfully');
+        this._snackBar.open("Drug Updated successfully","",{duration:3000});
+      }, (error) => {
+        this._snackBar.open("Error updating.");
+      });
     }
 
     DeleteDialog(id:number){
@@ -153,7 +162,10 @@ export class ProductsComponent implements OnInit {
                   const storeId: number = +localStorage.getItem("storeId")!;
                     this.storeService.deleteDrug(drug[0].drugId, storeId).subscribe((data) => {
                     console.log('Drug Deleted successfully');
-                  }, (error) => {});
+                    this._snackBar.open('Drug Deleted successfully',"",{duration:3000});
+                  }, (error) => {
+                    this._snackBar.open("Error deleting.");
+                  });
                 }
                 this.storeDrugs = this.storeDrugs.filter(x => x.code != id);
             }

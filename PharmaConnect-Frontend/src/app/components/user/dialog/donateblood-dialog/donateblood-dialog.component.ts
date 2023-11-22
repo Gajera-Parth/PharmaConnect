@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from 'src/app/services/user.service';
 
 @Component({
@@ -10,7 +11,8 @@ import { UserService } from 'src/app/services/user.service';
 export class DonatebloodDialogComponent {
 
   constructor(
-    private userService: UserService
+    private userService: UserService,
+    private _snackBar: MatSnackBar
   ) {}
   checked = false;
   bloodgroups  = ['O-','O+','A-','A+','B-','B+','AB-','AB+'];
@@ -46,13 +48,9 @@ export class DonatebloodDialogComponent {
     };
 
     this.userService.sendBloodDonationEmail(request).subscribe(response => {
-      alert("You have been successfully registered for the Blood Donation drive.");
+        this._snackBar.open("Successfully registered for blood donation","",{duration:3000});
     }, error => {
-      if (error.status === 200) {
-        alert("You have been successfully registered for the Blood Donation drive.");
-      } else {
-        alert("An error occured");
-      }
+      this._snackBar.open("Successfully registered for blood donation","",{duration:3000});
     });
   }
 }

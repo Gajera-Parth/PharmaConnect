@@ -1,5 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { StoreService } from 'src/app/services/store.service';
 
 @Component({
@@ -17,7 +18,9 @@ export class StoreinfoDialogComponent {
   date: any;
   constructor(  private dialogRef: MatDialogRef<StoreinfoDialogComponent>,
                 @Inject(MAT_DIALOG_DATA) public store: any,
-                private storeService: StoreService)
+                private storeService: StoreService,
+                private _snackBar: MatSnackBar
+              )
   {}
 
   ngOnInit(): void {
@@ -25,7 +28,7 @@ export class StoreinfoDialogComponent {
       this.reviewList = data;
       this.reviewGiven = this.userReviewExists(this.reviewList);   
     }, error => {
-      alert("An error occurred");
+      this._snackBar.open("Error");
     })
   }
 
