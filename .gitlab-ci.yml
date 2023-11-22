@@ -78,7 +78,7 @@ deploy:
     - ssh -i $ID_RSA -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker run -d -p 8073:8080 --name my-app docker.io/rameezparkar23/pharmaconnect:$CI_COMMIT_SHORT_SHA"
   environment:
     name: production
-    url: http://172.17.0.29:8073
+    url: http://172.17.3.127:8073
   only:
     - main
 
@@ -114,6 +114,6 @@ deploy-frontend:
     - ssh -i $ID_RSA -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker run -d -p 8074:4200 --name frontend-app docker.io/rameezparkar23/pharmaconnect:$CI_COMMIT_SHORT_SHA-frontend"
   environment:
     name: production-frontend
-    url: http://172.17.0.29:8074
+    url: http://172.17.3.127:8074
   only:
     - main

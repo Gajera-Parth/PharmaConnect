@@ -53,7 +53,7 @@ export class LoginComponent implements OnInit {
           console.log("No support. Use a fallback such as browser cookies or store on the server.");
         }
         if (this.role === "ROLE_USER") {
-          this.router.navigate(['user', 'user-dashboard']);
+          this.router.navigate(['user', 'about-medicine']);
         } else {
           this.router.navigate(['store', 'dashboard']);
         }

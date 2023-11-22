@@ -9,6 +9,7 @@ export const userAuthGuard: CanActivateFn = (route, state) => {
   return false;
 };
 
+
 export const storeAuthGuard: CanActivateFn = (route, state) => {
   if (localStorage.getItem('token') &&
     localStorage.getItem('storeId')) {

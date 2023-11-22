@@ -26,8 +26,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService {
 
-    private final UserDao userRepository;
-    private final PasswordEncoder passwordEncoder;
+    private  UserDao userRepository;
+    private  PasswordEncoder passwordEncoder;
 
     public User save(User newUser) {
         if (newUser.getUserId() == null) {
@@ -48,7 +48,7 @@ public class UserService implements UserDetailsService {
 
         if (validateUserDetails(requestMap)) {
             Optional<User> optional = userRepository.findByEmail(requestMap.get("email"));
-    
+
             if (optional.isPresent()) {
                 User user = optional.get();
                 user.setAddress(requestMap.get("address"));
@@ -58,21 +58,21 @@ public class UserService implements UserDetailsService {
                 //user.setPassword(passwordEncoder.encode(requestMap.get("password")));
                 user.setPassword(optional.get().getPassword());
                 user.setPhone(requestMap.get("phone"));
-    
+
                 // Parse updatedAt and createdAt using DateTimeFormatter.ISO_LOCAL_DATE_TIME
                 try {
                     LocalDateTime updatedDateTime = LocalDateTime.parse(requestMap.get("updatedAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
                     LocalDateTime createdDateTime = LocalDateTime.parse(requestMap.get("createdAt"), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-    
+
                     user.setUpdatedAt(updatedDateTime);
                     user.setCreatedAt(createdDateTime);
                 } catch (DateTimeParseException e) {
                     return new ResponseEntity<>("{\"message\":\"Invalid date format.\"}", HttpStatus.BAD_REQUEST);
                 }
-    
+
                 user.setZipcode(requestMap.get("zipcode"));
                 userRepository.save(user);
-    
+
                 return new ResponseEntity<>("{\"message\":\"User Details Updated Successfully\"}", HttpStatus.OK);
             } else {
                 return new ResponseEntity<>("{\"message\":\"User not found in the database.\"}", HttpStatus.BAD_REQUEST);

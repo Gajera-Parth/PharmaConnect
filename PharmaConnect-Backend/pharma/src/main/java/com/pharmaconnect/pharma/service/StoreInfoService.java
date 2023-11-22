@@ -36,25 +36,24 @@ public Store findByStoreId(Long storeId) {
     return null;
 }
 
-    public List<DrugDetailsForSpecificStore> findDrugDetailsForSpecificStore(Long storeId) {
-        return storeDrugPriceDao.findAll().stream()
-            .filter(price -> price.getStoreDrugPriceId().getStoreId().equals(storeId))
-            .map(price -> {
-                Drugs drug = drugsDao.findByDrugId(price.getStoreDrugPriceId().getDrugId());
-                return new DrugDetailsForSpecificStore(
-                        drug.getDrugId(),
-                        drug.getDrug_name(),
-                        drug.getCode(),
-                        drug.getUnit_price(),
-                        drug.getCompany_name(),
-                        drug.getProduction_date(),
-                        drug.getExpiration_date(),
-                        drug.getPrescription(),
-                        drug.getDescription(),
-                        price.getQuantity()
-                );
-            })
-            .collect(Collectors.toList());
+    public List<DrugDetailsForSpecificStore> findDrugDetailsForSpecificStore(Long storeId){
+        List<DrugDetailsForSpecificStore> drugDetailsForSpecificStore=new ArrayList<DrugDetailsForSpecificStore>();
+        // List<Drugs> drugs=new ArrayList<Drugs>();
+        List<StoreDrugPrice> storeDrugPrices = storeDrugPriceDao.findAll();
+
+        for (StoreDrugPrice storeDrugPrice : storeDrugPrices) {
+            if (storeDrugPrice.getStoreDrugPriceId().getStoreId().longValue()==storeId) {
+                // Access the StoreDrug entity and perform operations
+                Drugs drug=new Drugs();
+                Integer drugId = storeDrugPrice.getStoreDrugPriceId().getDrugId();
+                Integer quantity=storeDrugPrice.getQuantity();
+                drug=drugsDao.findByDrugId(drugId);
+                drugDetailsForSpecificStore.add(new DrugDetailsForSpecificStore(drugId, drug.getDrug_name(), drug.getCode(), storeDrugPrice.getUnit_price(), drug.getCompany_name(), drug.getProduction_date(), drug.getExpiration_date(), drug.getPrescription(), drug.getDescription(), quantity));
+                //drugsforSpecificStore.add(drugId);             
+            }
+        }
+
+        return drugDetailsForSpecificStore;
     }
 
     public List<StoreDetailsForSpecificDrug> findStoreDetailsForSpecificDrug(Long drugId) {

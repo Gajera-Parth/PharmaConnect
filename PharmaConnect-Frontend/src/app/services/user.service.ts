@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -20,23 +21,23 @@ export class UserService {
   }
 
   getAllDrugs(): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/store/drug/getAllDrugs`);
+    return this.http.get<any>(`${environment.apiUrl}/store/drug/getAllDrugs`);
   }
 
   getStoresForMedicines(drugId: number): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/store/availableStoresFor/${drugId}`);
+    return this.http.get<any>(`${environment.apiUrl}/store/availableStoresForDrug/${drugId}`);
   }
 
   sendBloodDonationEmail(data: any): Observable<any> {
-    return this.http.post<any>(`http://localhost:8080/user/sendMail`, data);
+    return this.http.post<any>(`${environment.apiUrl}/user/sendMail`, data);
   }
 
   getUserBookings(emailId: string | null): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/reservation/user/reserved-bookings/${emailId}`);
+    return this.http.get<any>(`${environment.apiUrl}/reservation/user/reserved-bookings/${emailId}`);
   }
 
   getUserProfile(requestBody: any, token: string | null): Observable<any> {
-    return this.http.post<any>(`http://localhost:8080/user/profile`, requestBody, {
+    return this.http.post<any>(`${environment.apiUrl}/user/profile`, requestBody, {
       headers: {
         "Authorization": "Bearer " + token
       }
@@ -44,14 +45,22 @@ export class UserService {
   }
 
   updateUserProfile(requestBody: any): Observable<any> {
-    return this.http.post<any>(`http://localhost:8080/user/update/profile`, requestBody);
+    return this.http.post<any>(`${environment.apiUrl}/user/update/profile`, requestBody);
   }
 
   reserveMedicine(requestBody: any): Observable<any> {
-    return this.http.post<any>(`http://localhost:8080/reservation/user/drug-reserve`, requestBody);
+    return this.http.post<any>(`${environment.apiUrl}/reservation/user/drug-reserve`, requestBody);
   }
 
   getReservedBookings(userEmail: string | null): Observable<any> {
-    return this.http.get<any>(`http://localhost:8080/reservation/user/reserved-bookings/${userEmail}`);
+    return this.http.get<any>(`${environment.apiUrl}/reservation/user/reserved-bookings/${userEmail}`);
+  }
+
+  updatePassword(requestBody: any, token: string | null): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}/user/update/password`, requestBody, {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
   }
 }

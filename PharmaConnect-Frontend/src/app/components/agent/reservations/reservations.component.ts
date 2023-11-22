@@ -14,12 +14,16 @@ export class ReservationsComponent implements OnInit {
   ngOnInit() {
     const storeId = localStorage.getItem("storeId");
     this.storeService.getStorePurchases(storeId).subscribe(response => {
-      this.reservationData = response[0].storeReservationDetails.filter((x: any) => x.status.toLowerCase() === "hold");
+      this.reservationData = response[0].storeReservationDetails.filter((x: any) => x.status.toLowerCase() === "waiting");
     }, error => {
       alert("An error occured");
     });
   }
   completePurchase(reservationId: any) {
-    console.log(reservationId);
+    this.storeService.completePurchase(reservationId).subscribe(response => {
+      alert(response.message);
+    }, error => {
+      alert("An error occured");
+    })
   }
 }

@@ -52,13 +52,13 @@ import { FindStoresComponent } from './components/user/find-stores/find-stores.c
 import { StoreListItemComponent } from './components/user/find-stores/store-list-item/store-list-item.component';
 import { MedDialogComponent } from './components/user/dialog/med-dialog/med-dialog.component';
 import { BloodDonationComponent } from './components/user/blood-donation/blood-donation.component';
-import { BuyDialogComponent } from './components/user/dialog/buy-dialog/buy-dialog.component';
 import { DonatebloodDialogComponent } from './components/user/dialog/donateblood-dialog/donateblood-dialog.component';
 import { UserProfileComponent } from './components/user/profile/profile.component';
 import { ReservationsComponent } from './components/agent/reservations/reservations.component';
 import { PaginatedTableReservationsComponent } from './components/common-components/paginated-table-reservations/paginated-table.component';
 import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import { StoreinfoDialogComponent } from './components/user/dialog/storeinfo-dialog/storeinfo-dialog.component';
 
 @NgModule({
     declarations: [
@@ -88,11 +88,11 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
         UserProfileComponent,
         MedDialogComponent,
         BloodDonationComponent,
-        BuyDialogComponent,
         DonatebloodDialogComponent,
         FindStoresComponent,
         StoreListItemComponent,
-        ReservationsComponent
+        ReservationsComponent,
+        StoreinfoDialogComponent
     ],
     providers: [{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { hasBackdrop: false } }],
     bootstrap: [AppComponent],
@@ -128,7 +128,7 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
         MatRadioModule,
         MatProgressSpinnerModule,
         NgxMaterialTimepickerModule,
-        MatCheckboxModule
+        MatCheckboxModule,
     ]
 })
 export class AppModule { }

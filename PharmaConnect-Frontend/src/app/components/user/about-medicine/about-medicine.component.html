@@ -21,7 +21,7 @@
                     </mat-card-title>
                     <mat-card-subtitle>
                         <div>{{drug.company_name}}</div>
-                        <a class="learn-more" (click)="LearnMore(drug)">Learn More</a>
+                        <a class="more-info" (click)="LearnMore(drug)">Learn More</a>
                     </mat-card-subtitle>
                 </div>
                 <div class="right">
@@ -58,6 +58,7 @@
                     </mat-card-title>
                     <mat-card-subtitle>
                         <div>{{store.address}}, {{store.zipcode}}</div>
+                        <div><a class="more-info" (click)="KnowMore(store)">Know More</a></div>
                     </mat-card-subtitle>
                 </div>
                 <div class="right">
@@ -79,27 +80,14 @@
             </mat-card-header>
             <mat-card-content class="dashboard-card-content">
                 <hr/>
-                <div class="store-section">
-                    <mat-icon aria-hidden="false" aria-label="Manager icon" fontIcon="manager"></mat-icon>
-                    <p>{{store.manager_name}}</p>
-                </div>
-                <div class="store-section">
-                    <mat-icon aria-hidden="false" aria-label="Email icon" fontIcon="email"></mat-icon>
-                    <p>{{store.email}}</p>
-                </div>
-                <div class="store-section">
-                    <mat-icon aria-hidden="false" aria-label="Phone icon" fontIcon="phone"></mat-icon>
-                    <p>{{store.phone}}</p>
-                </div>
-                <hr/>
                 <div class="store-section" style="align-items: center;">
                     <div>
                         <mat-label>Quantity</mat-label>
-                        <input type="number" matInput class="input-box-margins" style="width: 5em;" [(ngModel)]="store.bookQuantity">
+                        <input type="number" matInput class="input-box-margins" min="1" style="width: 5em;" [(ngModel)]="store.bookQuantity">
                     </div>
                     <div>
                         <mat-label>Reserve for (in mins.)</mat-label>
-                        <input type="number" matInput class="input-box-margins" style="width: 10em;" [(ngModel)]="store.lockAcquiredTime">
+                        <input type="number" matInput class="input-box-margins" min="10" style="width: 10em;" [(ngModel)]="store.lockAcquiredTime">
                     </div>
                     <button mat-raised-button color="primary" (click)="reserveDrug(store)">Reserve</button>
                 </div>
