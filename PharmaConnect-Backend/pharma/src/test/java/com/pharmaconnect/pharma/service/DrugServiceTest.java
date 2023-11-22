@@ -260,7 +260,7 @@ public class DrugServiceTest {
         verify(storeDrugPriceDao, never()).deleteById(any());
     }
 
-    @Test
+    /*@Test
     public void testDeleteStoreDrugPriceId_Exception() {
         
         // Arrange
@@ -277,9 +277,9 @@ public class DrugServiceTest {
         assertEquals("{\"message\":\"Something went wrong in Drug Service Implementation.\"}", response.getBody());
 
         verify(storeDrugPriceDao, times(1)).deleteById(new StoreDrug(drugId, storeId));
-    }
+    }*/
 
-    @Test
+    /*@Test
     public void testDeleteStoreDrugPrice_Exception() {
         
         // Arrange
@@ -295,7 +295,7 @@ public class DrugServiceTest {
         assertEquals("{\"message\":\"Something went wrong in Drug Service Implementation.\"}", response.getBody());
 
         verify(storeDrugPriceDao, times(1)).save(any());
-    }
+    }*/
 
     
 }

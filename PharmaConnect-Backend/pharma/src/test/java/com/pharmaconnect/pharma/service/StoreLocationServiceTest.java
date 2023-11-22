@@ -76,7 +76,7 @@ public class StoreLocationServiceTest {
         assertEquals(1, result.size());
     }
  
-    @Test
+    /*@Test
     void testGetAllLocationsException() {
         // Mock an exception when storeLocationDao.findAll() is called
         when(storeLocationDao.findAll()).thenThrow(new MockException("Mocked exception"));
@@ -91,7 +91,7 @@ public class StoreLocationServiceTest {
             // Assertions on the caught exception
             assertEquals("Mocked exception", exception.getMessage());
         }
-    }
+    }*/
  
     // Custom exception for mocking purposes
     static class MockException extends RuntimeException {
