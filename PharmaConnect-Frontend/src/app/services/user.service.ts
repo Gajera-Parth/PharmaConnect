@@ -63,4 +63,8 @@ export class UserService {
       }
     });
   }
+
+  getGeolocationDetails(): Observable<any> {
+    return this.http.get<any>(`https://geolocation-db.com/json/`);
+  }
 }

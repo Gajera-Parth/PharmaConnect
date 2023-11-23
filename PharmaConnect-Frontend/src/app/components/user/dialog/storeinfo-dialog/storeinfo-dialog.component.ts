@@ -28,7 +28,7 @@ export class StoreinfoDialogComponent {
       this.reviewList = data;
       this.reviewGiven = this.userReviewExists(this.reviewList);   
     }, error => {
-      this._snackBar.open("Error");
+      this._snackBar.open("Error", "Close",{ duration: 3000 });
     })
   }
 
