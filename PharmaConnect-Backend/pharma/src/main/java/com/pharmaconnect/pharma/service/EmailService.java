@@ -52,7 +52,7 @@ public class EmailService {
         return javaMailSender.createMimeMessage();
     }
 
-    private void setMimeMessageContent(MimeMessage mimeMessage, String recipient, String subject, String emailBody)
+    void setMimeMessageContent(MimeMessage mimeMessage, String recipient, String subject, String emailBody)
             throws MessagingException {
         MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
         helper.setFrom(sender);
