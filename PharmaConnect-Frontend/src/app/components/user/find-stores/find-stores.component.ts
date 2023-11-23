@@ -8,7 +8,7 @@ import { UserService } from 'src/app/services/user.service';
   styleUrls: ['./find-stores.component.sass']
 })
 export class FindStoresComponent implements OnInit {
-  currentLocation: GeolocationPosition;
+  currentLocation: any;
   medicalStores: any[] = [];
   isLoading = false;
   filterBy = "POPULARITY";
@@ -23,27 +23,13 @@ export class FindStoresComponent implements OnInit {
   }
 
   getCurrentLocationDetails() {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition((position) => {
-        this.currentLocation = position;
-        this.getMedicalStores();
-        this.isLoading = false;
-      }, (error: GeolocationPositionError) => {
-        switch(error.code) {
-          case error.PERMISSION_DENIED:
-            alert("User denied the request for Geolocation.");
-            break;
-          case error.POSITION_UNAVAILABLE:
-            alert("Location information is unavailable.");
-            break;
-          case error.TIMEOUT:
-            alert("The request to get user location timed out.");
-            break;
-        }
-      });
-    } else {
-      alert("Geolocation services not available on this browser.");
-    }
+    this.userService.getGeolocationDetails().subscribe(response => {
+      this.currentLocation = response;
+      this.getMedicalStores();
+      this.isLoading = false;
+    }, error => {
+      alert("An error occured.");
+    });
   }
 
   getMedicalStores() {
@@ -56,8 +42,8 @@ export class FindStoresComponent implements OnInit {
       "locationRestriction": {
           "circle": {
               "center": {
-                  "latitude": this.currentLocation.coords.latitude,
-                  "longitude": this.currentLocation.coords.longitude
+                  "latitude": this.currentLocation.latitude,
+                  "longitude": this.currentLocation.longitude
               },
               "radius": 20000.0
           }
